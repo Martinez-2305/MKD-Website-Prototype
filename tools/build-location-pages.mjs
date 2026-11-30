@@ -629,7 +629,27 @@ ${incCards.join('\n')}
   </div>
 </section>
 
-<!-- PRICES -->
+${t.seoSection ? `<!-- LOCAL SEO (only on towns that set seoSection) -->
+<section class="section" id="local-seo">
+  <div class="wrap">
+    <h2 class="section-title">${t.seoSection.heading}</h2>
+    <div class="lp-intro-grid">
+      <div class="lp-prose">
+${t.seoSection.paragraphs.map(p => `        <p>${p}</p>`).join('\n')}
+      </div>
+      <div class="lp-aside">
+        <div class="lp-note">
+          <h3>${t.seoSection.asideTitle}</h3>
+          <ul>
+${t.seoSection.aside.map(i => `            <li>${i}</li>`).join('\n')}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+` : ''}<!-- PRICES -->
 <section class="section" id="prices">
   <div class="wrap">
     <h2 class="section-title">Three packages, <em>prices published</em></h2>

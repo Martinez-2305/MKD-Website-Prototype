@@ -451,10 +451,31 @@ export const TOWNS = [
     meeting:
       'I am based in Epsom. Most projects run over phone and video, and I can meet in person in Surbiton if you prefer.',
 
+    // Ongoing SEO, from the SEO Retainer terms on pricing.html and seo-services.html.
+    seoSection: {
+      heading: 'Local SEO <em>in Surbiton</em>',
+      paragraphs: [
+        'A new website gives you the SEO groundwork. The SEO Retainer is the ongoing work that builds on it, at £199 a month. Each month I review your Google Search Console and Bing Webmaster Tools data to see which searches bring clicks and which sit just off page one. Then I publish one new page aimed at the best opportunity, or rewrite an existing one if that will move faster, run a technical pass and keep your Google Business Profile active with posts and review management.',
+        'You get a plain-English report showing clicks, enquiries and what changes next month. <strong>I do not promise rankings</strong>, because nobody outside Google controls them. I promise the work, and if a month passes without it, that month is free.',
+        'It is available with a Growth or Bookings &amp; Ordering site, or on a site I did not build after a free audit. <a href="seo-services.html">More about my local SEO services</a>.',
+      ],
+      asideTitle: 'The SEO Retainer at a glance',
+      aside: [
+        '£199 a month, and I am not VAT registered',
+        'A 3-month first term, then rolling monthly with 30 days&rsquo; notice',
+        'Up to 1 hour of site changes a month included',
+        'Free audit first for a site I did not build',
+      ],
+    },
+
     faqs: [
       {
         q: 'Should my site target Surbiton or Kingston?',
         a: 'Target the areas you genuinely serve. If that is both, the site can cover both with separate pages on the Growth package, each written for the searches people make there.',
+      },
+      {
+        q: 'Do you offer ongoing SEO for Surbiton businesses?',
+        a: 'Yes. The SEO Retainer is £199 a month: a monthly review of your search data, one new or improved page, a technical pass, Google Business Profile posts and review management, and a plain-English report. The first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. I do not promise rankings, only the work, and if a month passes without it, that month is free. <a href="seo-services.html">More about local SEO</a>.',
       },
     ],
 
