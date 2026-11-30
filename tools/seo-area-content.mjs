@@ -36,7 +36,7 @@ export const SEO_AREAS = [
     introHeading: 'Local SEO <em>for Epsom businesses</em>',
     intro: [
       'Local SEO is not a trick or a single setting. It is a site Google understands, pages for the services and areas you cover, a complete Google Business Profile, and steady improvement every month.',
-      'Epsom, Ewell and Stoneleigh are searched for separately, and so are the villages around them. If you cover several, your site should say so plainly, on pages written for those searches, rather than one page with a list of place names at the bottom.',
+      'Epsom, Ewell and Stoneleigh are searched for separately, and so are the villages around them. If you cover several, your site should say so plainly, on pages written for those searches, rather than one page with a list of place names at the bottom. It is the same approach I use for <a href="web-design-byfleet.html">SEO in Byfleet and West Byfleet</a>, two neighbouring villages that people search for separately.',
       '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers, in your own Search Console: which searches you appear for, how many people click, and how many enquiries arrive.',
     ],
     whoFor: [

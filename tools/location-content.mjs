@@ -558,7 +558,7 @@ export const TOWNS = [
     intro: [
       'Epsom has a broad mix of businesses: trades and home services, cleaning companies, hospitality, healthcare and professional practices, from the town centre out to Ewell, Stoneleigh and the streets around the Downs.',
       'One of the sites on this page is for an Epsom business. St Paul&rsquo;s Cleaning Services serve Epsom and the surrounding towns. I built their website and set up their Google Business Profile. Over two months the site&rsquo;s enquiry form brought in 10 enquiries, and at least two have already become booked jobs. Their director&rsquo;s own words are on the card above.',
-      'For most Epsom businesses the site needs a page for each main service, clear coverage of the areas you serve, such as Ewell, Stoneleigh, Tadworth or Ashtead, and a quick way to call or send an enquiry. Location and service pages come with the <a href="pricing.html">Growth package</a>.',
+      'For most Epsom businesses the site needs a page for each main service, clear coverage of the areas you serve, such as Ewell, Stoneleigh, Tadworth or Ashtead, and a quick way to call or send an enquiry. Location and service pages come with the <a href="pricing.html">Growth package</a>. If your business is further into Surrey, around Reigate or Redhill, my page on <a href="web-design-reigate.html">web design in Reigate</a> covers that area.',
     ],
     whoFor: [
       'Trades and home services',
@@ -617,7 +617,7 @@ export const TOWNS = [
     intro: [
       'C&amp;S Cleaning Services is based in Sutton and cleans the communal areas of blocks of flats across Surrey and South West London. They had no website and no Google presence. I built their logo, their website and their Google Business Profile, aimed at the building managers and landlords who award that work.',
       'In the first three months after launch the site went from no Google presence to over 5,000 search impressions and around 50 clicks, and it is generating enquiries. <a href="case-study-cs-cleaning.html">The case study has the details</a>.',
-      'For most Sutton businesses the website design follows the same pattern: a clear home page, a page for each main service, pages for the parts of the borough you actually cover, and a quick way to call or send an enquiry. Location and service pages come with the <a href="pricing.html">Growth package</a>.',
+      'For most Sutton businesses the website design follows the same pattern: a clear home page, a page for each main service, pages for the parts of the borough you actually cover, and a quick way to call or send an enquiry. Location and service pages come with the <a href="pricing.html">Growth package</a>. If your business is in Cheam village rather than central Sutton, I have a separate page on <a href="web-design-cheam.html">web design in Cheam</a>, including a client registered there.',
     ],
     whoFor: [
       'Trades and home services across the borough',
