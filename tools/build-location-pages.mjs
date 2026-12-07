@@ -129,16 +129,16 @@ const PROJECTS = {
   },
 };
 
-/* 40% offer on Starter and Growth, first 5 bookings only. Update this as
+/* 40% offer on all three packages, first 5 bookings only. Update this as
    bookings come in, along with the "places left" figure on pricing.html and
-   index.html. When it reaches 0, take the offer off and restore £499 / £999. */
+   index.html. When it reaches 0, take the offer off and restore £499 / £999 / £1,995. */
 const OFFER_PLACES_LEFT = 5;
 
 /* Shared FAQs, answered from pricing.html. Town FAQs come first. */
 const SHARED_FAQS = [
   {
     q: 'How much does a website cost?',
-    a: 'Three packages, all published. <strong>£299</strong> for Starter (usually £499), a proven template styled to your brand. <strong>£599</strong> for Growth (usually £999), a custom design with location and service pages. <strong>£1,995</strong> for Bookings &amp; Ordering, which adds bookings or payments. Starter and Growth are 40% off for the first 5 bookings, and any package can be paid in six interest-free monthly payments. Ongoing SEO is optional and separate, at £199 a month. I am not VAT registered, so the price you see is the price you pay. <a href="pricing.html">See the full pricing</a>.',
+    a: 'Three packages, all published. <strong>£299</strong> for Starter (usually £499), a proven template styled to your brand. <strong>£599</strong> for Growth (usually £999), a custom design with location and service pages. <strong>£1,197</strong> for Bookings &amp; Ordering (usually £1,995), which adds bookings or payments. All three are 40% off for the first 5 bookings, and any package can be paid in six interest-free monthly payments. Ongoing SEO is optional and separate, at £199 a month. I am not VAT registered, so the price you see is the price you pay. <a href="pricing.html">See the full pricing</a>.',
   },
   {
     q: 'I already have a website. Can you redesign it?',
@@ -216,7 +216,7 @@ const tierDesign = `      <div class="lp-inc-card">
           <p>Designed around your business rather than templated. Up to 10 pages, including location and service pages aimed at the searches your customers make. Live in 3 to 4 weeks.</p>
         </div>
         <div class="lp-tier">
-          <h4>Bookings &amp; Ordering <span>&middot; £1,995 &middot; custom design</span></h4>
+          <h4>Bookings &amp; Ordering <span>&middot; £1,197, usually £1,995 &middot; custom design</span></h4>
           <p>Everything in Growth, plus a booking system or ordering, and Stripe payments. Live in 4 to 6 weeks.</p>
         </div>
       </div>`;
@@ -491,7 +491,7 @@ function page(t) {
         offers: [
           { '@type': 'Offer', name: 'Starter Site', price: '299', priceCurrency: 'GBP' },
           { '@type': 'Offer', name: 'Growth Site', price: '599', priceCurrency: 'GBP' },
-          { '@type': 'Offer', name: 'Bookings & Ordering Site', price: '1995', priceCurrency: 'GBP' },
+          { '@type': 'Offer', name: 'Bookings & Ordering Site', price: '1197', priceCurrency: 'GBP' },
         ],
       },
     ],
@@ -656,7 +656,7 @@ ${t.seoSection.aside.map(i => `            <li>${i}</li>`).join('\n')}
     <p class="section-intro">The same prices for every town I work in. Copywriting and the SEO groundwork are included in all three, and any package can be paid in six interest-free monthly payments.</p>
     <div class="offer-bar">
       <p class="offer-bar-tag">Limited offer</p>
-      <p class="offer-bar-text"><strong>40% off Starter and Growth, for the first 5 bookings only.</strong> Once the places are gone, the prices go back up.</p>
+      <p class="offer-bar-text"><strong>40% off every package, for the first 5 bookings only.</strong> Once the places are gone, the prices go back up.</p>
       <p class="offer-bar-places"><strong>${OFFER_PLACES_LEFT}</strong>places left</p>
       <a href="#enquire" class="offer-bar-cta">Claim your place</a>
     </div>
@@ -691,8 +691,8 @@ ${t.seoSection.aside.map(i => `            <li>${i}</li>`).join('\n')}
       </div>
       <div class="lp-plan">
         <h3>Bookings &amp; Ordering Site</h3>
-        <p class="lp-price">£1,995</p>
-        <p class="price-monthly">or <strong>£332.50 a month</strong> for 6 months, interest-free</p>
+        <p class="lp-price"><span class="price-was"><span class="visually-hidden">Usually </span>£1,995</span>£1,197<span class="price-save">40% off</span></p>
+        <p class="price-monthly">or <strong>£199.50 a month</strong> for 6 months, interest-free</p>
         <p>For businesses taking orders, bookings or payments online.</p>
         <ul>
           <li>Custom design, plus booking or ordering system</li>
@@ -911,7 +911,7 @@ ${keys.map(k => projectCard(k, 2)).join('\n')}
       <div class="lp-prose">
         <h2 class="section-title">Want a website <em>like these?</em></h2>
         <p>Tell me a little about your business and what you need. I&rsquo;ll reply personally, usually the same day, with the next steps and which package fits.</p>
-        <p>Prices are published up front: <strong>£299</strong>, <strong>£599</strong> or <strong>£1,995</strong> (Starter and Growth are 40% off for the first 5 bookings), with the copy written for you and the SEO groundwork included. <a href="pricing.html">See what each package includes</a>.</p>
+        <p>Prices are published up front: <strong>£299</strong>, <strong>£599</strong> or <strong>£1,197</strong> (all three are 40% off for the first 5 bookings), with the copy written for you and the SEO groundwork included. <a href="pricing.html">See what each package includes</a>.</p>
       </div>
 ${enquiryCard('portfolio', 'New enquiry from the portfolio page', 'Portfolio page')}
     </div>
