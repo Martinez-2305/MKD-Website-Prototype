@@ -8,10 +8,10 @@
  * Submits in place, and only shows success once Formspree confirms it
  * accepted the enquiry. Without JS each form still posts the normal way.
  *
- * Analytics: the site has no analytics installed yet. The events below go to
- * GA4 (gtag) or Tag Manager (dataLayer) as soon as either is added. They carry
- * the form id, the page and the enquiry type, never the visitor's name, email
- * or message.
+ * Analytics: events go to GA4 (gtag), which js/consent.js loads only after the
+ * visitor accepts cookies; before that, nothing is sent. enquiry_form_submit_success
+ * is a GA4 key event. Events carry the form id, the page and the enquiry type,
+ * never the visitor's name, email or message.
  */
 (function () {
   const FALLBACK = 'Sorry, your enquiry could not be sent. Please try again, or email me at <a href="mailto:contact@martkamdigital.com">contact@martkamdigital.com</a>.';
