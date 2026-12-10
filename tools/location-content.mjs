@@ -184,7 +184,7 @@ export const TOWNS = [
       'Web design, with local SEO groundwork included, for businesses in Kingston upon Thames, South West London.',
 
     crumb: 'Web design in Kingston',
-    h1: 'Web design for Kingston businesses',
+    h1: 'Web design for Kingston upon Thames businesses',
     benefit: 'Clear, fast websites for shops, trades and service businesses across Kingston upon Thames.',
     heroCopy:
       'Whether you run a shop in the town centre, a van covering the borough, or a clinic or studio taking bookings, I build a site that explains what you do, shows your work and makes it easy to get in touch. The copy and SEO groundwork are included.',
@@ -219,6 +219,23 @@ export const TOWNS = [
     meeting:
       'I am based in Epsom. Most projects run over phone and video. If you would rather meet in person in Kingston, tell me and I will arrange it.',
 
+    // Ongoing SEO, from the SEO Retainer terms on pricing.html and seo-services.html.
+    seoSection: {
+      heading: 'Local SEO <em>in Kingston upon Thames</em>',
+      paragraphs: [
+        'A new website gives you the SEO groundwork. The SEO Retainer is the ongoing work that builds on it, at £199 a month. Each month I review your Google Search Console and Bing Webmaster Tools data to see which searches bring clicks and which sit just off page one. Then I publish one new page aimed at the best opportunity, or rewrite an existing one if that will move faster, run a technical pass and keep your Google Business Profile active with posts and review management.',
+        'You get a plain-English report showing clicks, enquiries and what changes next month. <strong>I do not promise rankings</strong>, because nobody outside Google controls them. I promise the work, and if a month passes without it, that month is free.',
+        'It is available with a Growth or Bookings &amp; Ordering site, or on a site I did not build after a free audit. <a href="seo-services.html">More about my local SEO services</a>, and nearby, my page on <a href="web-design-surbiton.html">local SEO in Surbiton</a>.',
+      ],
+      asideTitle: 'The SEO Retainer at a glance',
+      aside: [
+        '£199 a month, and I am not VAT registered',
+        'A 3-month first term, then rolling monthly with 30 days&rsquo; notice',
+        'Up to 1 hour of site changes a month included',
+        'Free audit first for a site I did not build',
+      ],
+    },
+
     faqs: [
       {
         q: 'Do you work with trades and service businesses, or only shops?',
@@ -227,6 +244,10 @@ export const TOWNS = [
       {
         q: 'Do you cover Surbiton, New Malden and the rest of the borough?',
         a: 'Yes. I work across the Royal Borough of Kingston upon Thames, including Surbiton, New Malden, Tolworth and Chessington, and with businesses in Richmond and Wimbledon. Most of the work runs over phone and video.',
+      },
+      {
+        q: 'Do you offer ongoing SEO for Kingston upon Thames businesses?',
+        a: 'Yes. The SEO Retainer is £199 a month: a monthly review of your search data, one new or improved page, a technical pass, Google Business Profile posts and review management, and a plain-English report. The first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. I do not promise rankings, only the work, and if a month passes without it, that month is free. <a href="seo-services.html">More about local SEO</a>.',
       },
     ],
 
