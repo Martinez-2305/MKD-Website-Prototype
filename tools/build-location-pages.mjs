@@ -397,6 +397,7 @@ document.querySelectorAll('.faq-btn').forEach(btn => {
 });
 </script>
 <script src="js/menu-a11y.js" defer></script>
+<script src="js/consent.js" defer></script>
 <script src="js/enquiry-form.js" defer></script>`;
 
 /* The short enquiry form: identical everywhere; form_source says where it was sent from. */
