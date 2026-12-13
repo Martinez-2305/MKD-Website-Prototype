@@ -14,10 +14,13 @@
  * tool never loads; with both empty, no banner is shown at all.
  */
 (function () {
-  var GA4_ID = '';      // GA4 Measurement ID, e.g. 'G-XXXXXXXXXX'
+  var GA4_ID = 'G-6CDVY5X27E';  // GA4 Measurement ID
   var CLARITY_ID = '';  // Microsoft Clarity project ID, e.g. 'abcd1234ef'
 
   var KEY = 'mk-consent-v1';
+  // The banner names only the tools that are switched on.
+  var TOOL_LIST = [GA4_ID && 'Google Analytics', CLARITY_ID && 'Microsoft Clarity'].filter(Boolean);
+  var TOOLS = TOOL_LIST.join(' and '), TOOL_COUNT = TOOL_LIST.length;
   var ACCEPT = 'accepted', REJECT = 'rejected';
   if (!GA4_ID && !CLARITY_ID) return;
 
@@ -75,7 +78,7 @@
       banner.setAttribute('role', 'region');
       banner.setAttribute('aria-label', 'Cookie choices');
       banner.innerHTML =
-        '<p class="cc-text"><strong>Can I use analytics cookies?</strong> With your permission, Google Analytics and Microsoft Clarity show me how people use this site, so I can improve it. Nothing loads unless you accept. <a href="privacy-policy.html#cookies">Cookie policy</a></p>' +
+        '<p class="cc-text"><strong>Can I use analytics cookies?</strong> With your permission, ' + TOOLS + ' show' + (TOOL_COUNT === 1 ? 's' : '') + ' me how people use this site, so I can improve it. Nothing loads unless you accept. <a href="privacy-policy.html#cookies">Cookie policy</a></p>' +
         '<div class="cc-btns"><button type="button" class="cc-btn" data-cc="reject">Reject</button><button type="button" class="cc-btn" data-cc="accept">Accept</button></div>';
       document.body.appendChild(banner);
       banner.addEventListener('click', function (e) {
