@@ -30,17 +30,17 @@ export const TOWNS = [
 
     title: 'Web Design Woking | Websites with Local SEO | MartKam Digital',
     description:
-      'Web design for Woking businesses, with local SEO groundwork in every build. Copy written for you, published prices from £299, and one person doing the work.',
+      'Web design for Woking businesses, with local SEO setup in every build. Copy written for you, published prices from £299, and one person doing the work.',
     ogDescription:
-      'Websites for Woking businesses, with the copy and local SEO groundwork included. Prices published up front.',
+      'Websites for Woking businesses, with the copy and local SEO setup included. Prices published up front.',
     schemaDescription:
-      'Web design, with local SEO groundwork included, for businesses in Woking, Surrey.',
+      'Web design, with local SEO setup included, for businesses in Woking, Surrey.',
 
     crumb: 'Web design in Woking',
     h1: 'Web design for Woking and the villages around it',
     benefit: 'A website that says clearly what you do, and brings in enquiries from people searching nearby.',
     heroCopy:
-      'I design and build websites for businesses across Woking and the villages around it. Every site includes the words, the SEO groundwork and a contact form that reaches you, and the prices are published before you get in touch.',
+      'I design and build websites for businesses across Woking and the villages around it. Every site includes the words, the SEO setup and a contact form that reaches you, and the prices are published before you get in touch.',
     role: 'Based in Epsom, building websites for Woking businesses',
 
     projects: ['cs', 'stpauls', 'modernus'],
@@ -61,7 +61,7 @@ export const TOWNS = [
     intro: [
       'Most of the businesses I work with sell a service: trades, cleaning, decorating, clinics and small professional firms. Their website has three jobs. Tell a visitor straight away what you do and where you work. Show enough proof to earn their trust. Make contacting you easy on a phone.',
       'For a Woking business that usually means a clear home page, a page for each main service, and pages for the areas you actually cover, whether that is the town centre, Horsell, Knaphill, Goldsworth Park or the Byfleets. Location and service pages come with the <a href="pricing.html">Growth package</a>, because they are the pages that match what people type into Google.',
-      'I write the copy for you from one 30-minute call, so there is no blank page waiting for you. Then I set up the SEO groundwork: page titles, descriptions, headings, schema, a sitemap submitted to Google Search Console, and your Google Business Profile set up or tidied.',
+      'I write the copy for you from one 30-minute call, so there is no blank page waiting for you. Then I set up the SEO setup: page titles, descriptions, headings, schema, a sitemap submitted to Google Search Console, and your Google Business Profile set up or tidied.',
     ],
     whoFor: [
       'Trades and home services taking calls and quote requests',
@@ -72,6 +72,23 @@ export const TOWNS = [
     meeting:
       'I am based in Epsom. Most projects run over phone and video, and the one call that has to happen is the 30-minute content call. If you would rather meet in person in Woking, tell me and I will arrange it.',
 
+    // Ongoing SEO, from the SEO Retainer terms on pricing.html and seo-services.html.
+    seoSection: {
+      heading: 'Local SEO <em>in Woking</em>',
+      paragraphs: [
+        'A new website gives you the SEO setup. The SEO Retainer is the ongoing work that builds on it, at £199 a month. Each month I review your Google Search Console and Bing Webmaster Tools data to see which searches bring clicks and which sit just off page one. Then I publish one new page aimed at the best opportunity, or rewrite an existing one if that will move faster, run a technical pass and keep your Google Business Profile active with posts and review management.',
+        'You get a plain-English report showing clicks, enquiries and what changes next month. <strong>I do not promise rankings</strong>, because nobody outside Google controls them. I promise the work, and if a month passes without it, that month is free.',
+        'It is available with a Growth or Bookings &amp; Ordering site, or on a site I did not build after a free audit. <a href="seo-services.html">More about my local SEO services</a>, and nearby, my page on <a href="web-design-byfleet.html">local SEO in Byfleet and West Byfleet</a>.',
+      ],
+      asideTitle: 'The SEO Retainer at a glance',
+      aside: [
+        '£199 a month, and I am not VAT registered',
+        'A 3-month first term, then rolling monthly with 30 days&rsquo; notice',
+        'Up to 1 hour of site changes a month included',
+        'Free audit first for a site I did not build',
+      ],
+    },
+
     faqs: [
       {
         q: 'Do you work with businesses across the Borough of Woking?',
@@ -80,6 +97,10 @@ export const TOWNS = [
       {
         q: 'Should my site have a page for every area I cover?',
         a: 'Only for areas you genuinely serve and can say something useful about. A page per village with the name swapped is thin content, and Google treats it that way. On the Growth package I plan these pages from keyword research, so each one targets searches people actually make.',
+      },
+      {
+        q: 'Do you offer ongoing SEO for Woking businesses?',
+        a: 'Yes. The SEO Retainer is £199 a month: a monthly review of your search data, one new or improved page, a technical pass, Google Business Profile posts and review management, and a plain-English report. The first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. I do not promise rankings, only the work, and if a month passes without it, that month is free. <a href="seo-services.html">More about local SEO</a>.',
       },
     ],
 
@@ -177,17 +198,17 @@ export const TOWNS = [
 
     title: 'Web Design Kingston upon Thames | Local SEO | MartKam Digital',
     description:
-      'Web design for Kingston upon Thames businesses: shops, trades, clinics and service firms. Copy and local SEO groundwork included, prices published from £299.',
+      'Web design for Kingston upon Thames businesses: shops, trades, clinics and service firms. Copy and local SEO setup included, prices published from £299.',
     ogDescription:
-      'Websites for shops, trades and service businesses in Kingston upon Thames, with local SEO groundwork included.',
+      'Websites for shops, trades and service businesses in Kingston upon Thames, with local SEO setup included.',
     schemaDescription:
-      'Web design, with local SEO groundwork included, for businesses in Kingston upon Thames, South West London.',
+      'Web design, with local SEO setup included, for businesses in Kingston upon Thames, South West London.',
 
     crumb: 'Web design in Kingston',
-    h1: 'Web design for Kingston businesses',
+    h1: 'Web design for Kingston upon Thames businesses',
     benefit: 'Clear, fast websites for shops, trades and service businesses across Kingston upon Thames.',
     heroCopy:
-      'Whether you run a shop in the town centre, a van covering the borough, or a clinic or studio taking bookings, I build a site that explains what you do, shows your work and makes it easy to get in touch. The copy and SEO groundwork are included.',
+      'Whether you run a shop in the town centre, a van covering the borough, or a clinic or studio taking bookings, I build a site that explains what you do, shows your work and makes it easy to get in touch. The copy and SEO setup are included.',
     role: 'Based in Epsom, building websites for Kingston businesses',
 
     projects: ['modernus', 'cs', 'stpauls'],
@@ -208,7 +229,7 @@ export const TOWNS = [
     intro: [
       'Kingston businesses are not all shopfronts. Plenty of people searching here want a plumber in Surbiton, a cleaner in New Malden or a decorator in Tolworth, and the businesses that serve them run from a van or a small office rather than a high street unit.',
       'The website has a different job in each case. A trade needs quick calls and quote requests from a phone. A clinic, salon or studio usually needs bookings, which the <a href="web-design-for-ecommerce.html">Bookings &amp; Ordering package</a> covers. A shop or café needs its opening hours, location and Google Business Profile kept right as much as it needs a website.',
-      'In every case I write the copy with you on a single call, build the site by hand rather than on a page builder, and set up the SEO groundwork so Google can understand what you do and where you do it.',
+      'In every case I write the copy with you on a single call, build the site by hand rather than on a page builder, and set up the SEO setup so Google can understand what you do and where you do it.',
     ],
     whoFor: [
       'Trades and home services covering Kingston, Surbiton and New Malden',
@@ -219,6 +240,23 @@ export const TOWNS = [
     meeting:
       'I am based in Epsom. Most projects run over phone and video. If you would rather meet in person in Kingston, tell me and I will arrange it.',
 
+    // Ongoing SEO, from the SEO Retainer terms on pricing.html and seo-services.html.
+    seoSection: {
+      heading: 'Local SEO <em>in Kingston upon Thames</em>',
+      paragraphs: [
+        'A new website gives you the SEO setup. The SEO Retainer is the ongoing work that builds on it, at £199 a month. Each month I review your Google Search Console and Bing Webmaster Tools data to see which searches bring clicks and which sit just off page one. Then I publish one new page aimed at the best opportunity, or rewrite an existing one if that will move faster, run a technical pass and keep your Google Business Profile active with posts and review management.',
+        'You get a plain-English report showing clicks, enquiries and what changes next month. <strong>I do not promise rankings</strong>, because nobody outside Google controls them. I promise the work, and if a month passes without it, that month is free.',
+        'It is available with a Growth or Bookings &amp; Ordering site, or on a site I did not build after a free audit. <a href="seo-services.html">More about my local SEO services</a>, and nearby, my page on <a href="web-design-surbiton.html">local SEO in Surbiton</a>.',
+      ],
+      asideTitle: 'The SEO Retainer at a glance',
+      aside: [
+        '£199 a month, and I am not VAT registered',
+        'A 3-month first term, then rolling monthly with 30 days&rsquo; notice',
+        'Up to 1 hour of site changes a month included',
+        'Free audit first for a site I did not build',
+      ],
+    },
+
     faqs: [
       {
         q: 'Do you work with trades and service businesses, or only shops?',
@@ -227,6 +265,10 @@ export const TOWNS = [
       {
         q: 'Do you cover Surbiton, New Malden and the rest of the borough?',
         a: 'Yes. I work across the Royal Borough of Kingston upon Thames, including Surbiton, New Malden, Tolworth and Chessington, and with businesses in Richmond and Wimbledon. Most of the work runs over phone and video.',
+      },
+      {
+        q: 'Do you offer ongoing SEO for Kingston upon Thames businesses?',
+        a: 'Yes. The SEO Retainer is £199 a month: a monthly review of your search data, one new or improved page, a technical pass, Google Business Profile posts and review management, and a plain-English report. The first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. I do not promise rankings, only the work, and if a month passes without it, that month is free. <a href="seo-services.html">More about local SEO</a>.',
       },
     ],
 
@@ -245,17 +287,17 @@ export const TOWNS = [
 
     title: 'Web Design Wimbledon | Local SEO | MartKam Digital',
     description:
-      'Web design for businesses in Wimbledon and across Merton, with copy and local SEO groundwork included. Published prices from £299.',
+      'Web design for businesses in Wimbledon and across Merton, with copy and local SEO setup included. Published prices from £299.',
     ogDescription:
-      'Websites for Wimbledon and Merton businesses, with copy and local SEO groundwork included.',
+      'Websites for Wimbledon and Merton businesses, with copy and local SEO setup included.',
     schemaDescription:
-      'Web design, with local SEO groundwork included, for businesses in Wimbledon, South West London.',
+      'Web design, with local SEO setup included, for businesses in Wimbledon, South West London.',
 
     crumb: 'Web design in Wimbledon',
     h1: 'Web design for Wimbledon Village, the town centre and Merton',
     benefit: 'A website that tells local customers what you do and where, and makes getting in touch simple.',
     heroCopy:
-      'I build websites for businesses in Wimbledon Village, the town centre and the rest of Merton. The copy is written for you, the SEO groundwork is included, and the prices are published up front.',
+      'I build websites for businesses in Wimbledon Village, the town centre and the rest of Merton. I write the words, set up what Google needs, and you can see every price before we talk.',
     role: 'Based in Epsom, building websites for Wimbledon businesses',
 
     projects: ['modernus', 'stpauls', 'cs'],
@@ -306,17 +348,17 @@ export const TOWNS = [
 
     title: 'Web Design Guildford | Local SEO | MartKam Digital',
     description:
-      'Web design for Guildford businesses, with copy and local SEO groundwork included. Published prices from £299, and one person doing the work.',
+      'Web design for Guildford businesses, with copy and local SEO setup included. Published prices from £299, and one person doing the work.',
     ogDescription:
-      'Websites for Guildford businesses, with copy and local SEO groundwork included.',
+      'Websites for Guildford businesses, with copy and local SEO setup included.',
     schemaDescription:
-      'Web design, with local SEO groundwork included, for businesses in Guildford, Surrey.',
+      'Web design, with local SEO setup included, for businesses in Guildford, Surrey.',
 
     crumb: 'Web design in Guildford',
     h1: 'Web design for Guildford businesses',
     benefit: 'A clear, credible website that explains what you do and turns visits into enquiries.',
     heroCopy:
-      'I build websites for businesses in Guildford and the villages around it, from trades and cleaning firms to clinics and professional practices. Copy and SEO groundwork are included in every package.',
+      'I build websites for businesses in Guildford and the villages around it, from trades and cleaning firms to clinics and professional practices. Copy and SEO setup are included in every package.',
     role: 'Based in Epsom, building websites for Guildford businesses',
 
     projects: ['cs', 'stpauls', 'modernus'],
@@ -335,7 +377,7 @@ export const TOWNS = [
     introHeading: 'Built for how your <em>customers decide</em>',
     intro: [
       'Many Guildford businesses sell to people who compare two or three firms before they pick up the phone, whether that is a homeowner choosing a trade or another business choosing a supplier. The site has to answer their questions before they ask: what you do, where you work, what it costs or how pricing works, and what past customers said.',
-      'The website design itself follows from that: clear service pages, your prices or how pricing works, proof from past clients, and a quick way to get in touch. If you cover more than the town itself, such as Godalming, Cranleigh or the villages along the A3, the Growth package adds pages for those areas, planned from keyword research rather than guesswork. The local SEO groundwork is included either way.',
+      'The website design itself follows from that: clear service pages, your prices or how pricing works, proof from past clients, and a quick way to get in touch. If you cover more than the town itself, such as Godalming, Cranleigh or the villages along the A3, the Growth package adds pages for those areas, planned from keyword research rather than guesswork. The local SEO setup is included either way.',
     ],
     whoFor: [
       'Trades and home services',
@@ -367,17 +409,17 @@ export const TOWNS = [
 
     title: 'Web Design Richmond upon Thames | Local SEO | MartKam Digital',
     description:
-      'Web design for businesses in Richmond, Twickenham and across the borough, with copy and local SEO groundwork included. Published prices from £299.',
+      'Web design for businesses in Richmond, Twickenham and across the borough, with copy and local SEO setup included. Published prices from £299.',
     ogDescription:
-      'Websites for Richmond upon Thames businesses, with copy and local SEO groundwork included.',
+      'Websites for Richmond upon Thames businesses, with copy and local SEO setup included.',
     schemaDescription:
-      'Web design, with local SEO groundwork included, for businesses in Richmond upon Thames, South West London.',
+      'Web design, with local SEO setup included, for businesses in Richmond upon Thames, South West London.',
 
     crumb: 'Web design in Richmond',
     h1: 'Web design for Richmond, Kew and Twickenham businesses',
     benefit: 'A website that works for regular customers and first-time visitors alike.',
     heroCopy:
-      'I build websites for shops, hospitality and service businesses in Richmond, Twickenham, Kew and Teddington. The copy is written for you, the SEO groundwork is included, and the prices are published.',
+      'I build websites for shops, hospitality and service businesses in Richmond, Twickenham, Kew and Teddington, with your Google Business Profile set up to match, so regulars and visitors find the same information.',
     role: 'Based in Epsom, building websites for Richmond businesses',
 
     projects: ['modernus', 'stpauls', 'cs'],
@@ -396,6 +438,23 @@ export const TOWNS = [
     meeting:
       'I am based in Epsom. Most projects run over phone and video, and I can meet in person in Richmond if you prefer.',
 
+    // Ongoing SEO, from the SEO Retainer terms on pricing.html and seo-services.html.
+    seoSection: {
+      heading: 'Local SEO <em>in Richmond upon Thames</em>',
+      paragraphs: [
+        'A new website gives you the SEO setup. The SEO Retainer is the ongoing work that builds on it, at £199 a month. Each month I review your Google Search Console and Bing Webmaster Tools data to see which searches bring clicks and which sit just off page one. Then I publish one new page aimed at the best opportunity, or rewrite an existing one if that will move faster, run a technical pass and keep your Google Business Profile active with posts and review management.',
+        'You get a plain-English report showing clicks, enquiries and what changes next month. <strong>I do not promise rankings</strong>, because nobody outside Google controls them. I promise the work, and if a month passes without it, that month is free.',
+        'It is available with a Growth or Bookings &amp; Ordering site, or on a site I did not build after a free audit. <a href="seo-services.html">More about my local SEO services</a>, and nearby, my page on <a href="web-design-kingston.html">web design in Kingston upon Thames</a>.',
+      ],
+      asideTitle: 'The SEO Retainer at a glance',
+      aside: [
+        '£199 a month, and I am not VAT registered',
+        'A 3-month first term, then rolling monthly with 30 days&rsquo; notice',
+        'Up to 1 hour of site changes a month included',
+        'Free audit first for a site I did not build',
+      ],
+    },
+
     faqs: [
       {
         q: 'Is a Google Business Profile more important than a website?',
@@ -404,6 +463,10 @@ export const TOWNS = [
       {
         q: 'Do you cover Twickenham, Kew and the rest of the borough?',
         a: 'Yes. I work across the London Borough of Richmond upon Thames, and in neighbouring Kingston and Wimbledon.',
+      },
+      {
+        q: 'Do you offer ongoing SEO for Richmond businesses?',
+        a: 'Yes. The SEO Retainer is £199 a month: a monthly review of your search data, one new or improved page, a technical pass, Google Business Profile posts and review management, and a plain-English report. The first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. I do not promise rankings, only the work, and if a month passes without it, that month is free. <a href="seo-services.html">More about local SEO</a>.',
       },
     ],
 
@@ -422,17 +485,17 @@ export const TOWNS = [
 
     title: 'Web Design Surbiton | Local SEO | MartKam Digital',
     description:
-      'Web design for Surbiton businesses, with copy and local SEO groundwork included. Published prices from £299.',
+      'Web design for Surbiton businesses, with copy and local SEO setup included. Published prices from £299.',
     ogDescription:
-      'Websites for Surbiton businesses, with copy and local SEO groundwork included.',
+      'Websites for Surbiton businesses, with copy and local SEO setup included.',
     schemaDescription:
-      'Web design, with local SEO groundwork included, for businesses in Surbiton, South West London.',
+      'Web design, with local SEO setup included, for businesses in Surbiton, South West London.',
 
     crumb: 'Web design in Surbiton',
     h1: 'Web design for Surbiton businesses',
     benefit: 'A fast, clear website that makes it easy for local customers to choose you.',
     heroCopy:
-      'I build websites for independents and service businesses in Surbiton, Tolworth, Berrylands and the Dittons. The copy is written for you and the SEO groundwork is included.',
+      'I build websites for independents and service businesses in Surbiton, Tolworth, Berrylands and the Dittons, from £299, with the writing done for you.',
     role: 'Based in Epsom, building websites for Surbiton businesses',
 
     projects: ['modernus', 'cs', 'stpauls'],
@@ -455,7 +518,7 @@ export const TOWNS = [
     seoSection: {
       heading: 'Local SEO <em>in Surbiton</em>',
       paragraphs: [
-        'A new website gives you the SEO groundwork. The SEO Retainer is the ongoing work that builds on it, at £199 a month. Each month I review your Google Search Console and Bing Webmaster Tools data to see which searches bring clicks and which sit just off page one. Then I publish one new page aimed at the best opportunity, or rewrite an existing one if that will move faster, run a technical pass and keep your Google Business Profile active with posts and review management.',
+        'A new website gives you the SEO setup. The SEO Retainer is the ongoing work that builds on it, at £199 a month. Each month I review your Google Search Console and Bing Webmaster Tools data to see which searches bring clicks and which sit just off page one. Then I publish one new page aimed at the best opportunity, or rewrite an existing one if that will move faster, run a technical pass and keep your Google Business Profile active with posts and review management.',
         'You get a plain-English report showing clicks, enquiries and what changes next month. <strong>I do not promise rankings</strong>, because nobody outside Google controls them. I promise the work, and if a month passes without it, that month is free.',
         'It is available with a Growth or Bookings &amp; Ordering site, or on a site I did not build after a free audit. <a href="seo-services.html">More about my local SEO services</a>.',
       ],
@@ -494,17 +557,17 @@ export const TOWNS = [
 
     title: 'Web Design Reigate | Local SEO | MartKam Digital',
     description:
-      'Web design for businesses in Reigate, Redhill and across the borough, with copy and local SEO groundwork included. Published prices from £299.',
+      'Web design for businesses in Reigate, Redhill and across the borough, with copy and local SEO setup included. Published prices from £299.',
     ogDescription:
-      'Websites for Reigate and Redhill businesses, with copy and local SEO groundwork included.',
+      'Websites for Reigate and Redhill businesses, with copy and local SEO setup included.',
     schemaDescription:
-      'Web design, with local SEO groundwork included, for businesses in Reigate, Surrey.',
+      'Web design, with local SEO setup included, for businesses in Reigate, Surrey.',
 
     crumb: 'Web design in Reigate',
     h1: 'Web design for Reigate businesses',
     benefit: 'A website that turns your local reputation into enquiries from people who have not heard of you yet.',
     heroCopy:
-      'I build websites for businesses in Reigate, Redhill and the surrounding area. The copy is written for you, the SEO groundwork is included, and the prices are published.',
+      'I build websites for businesses in Reigate, Redhill and the surrounding area, often for firms that have run on word of mouth for years and now want to be found by new customers too.',
     role: 'Based in Epsom, building websites for Reigate businesses',
 
     projects: ['stpauls', 'cs', 'modernus'],
@@ -627,7 +690,7 @@ export const TOWNS = [
     h1: 'Web design for Sutton businesses',
     benefit: 'A clear, fast website and local SEO for businesses across Sutton and the borough.',
     heroCopy:
-      'I build websites and handle local SEO for businesses in Sutton, Cheam, Carshalton, Wallington and Belmont. The copy is written for you, the SEO groundwork is included, and the prices are published.',
+      'I build websites and handle local SEO for businesses in Sutton, Cheam, Carshalton, Wallington and Belmont, including one Sutton client who went from no Google presence to thousands of search appearances.',
     role: 'Based in Epsom, building websites for Sutton businesses',
 
     projects: ['cs', 'modernus', 'stpauls'],
@@ -686,7 +749,7 @@ export const TOWNS = [
     h1: 'Web design for Cheam businesses',
     benefit: 'A website that turns a word-of-mouth reputation into enquiries from people searching nearby.',
     heroCopy:
-      'I build websites and handle local SEO for businesses in Cheam Village, North Cheam and the surrounding area. The copy is written for you, the SEO groundwork is included, and the prices are published.',
+      'I build websites and handle local SEO for businesses in Cheam Village, North Cheam and the surrounding area, for businesses with a good local name who want to reach people who have not heard of them yet.',
     role: 'Based in Epsom, building websites for Cheam businesses',
 
     projects: ['modernus', 'cs', 'stpauls'],

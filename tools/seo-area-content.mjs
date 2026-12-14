@@ -51,9 +51,9 @@ export const SEO_AREAS = [
     resultsHeading: 'Results <em>from a local client</em>',
     resultsIntro: [
       'St Paul&rsquo;s Cleaning Services serve Epsom and the surrounding towns. Over two months their site brought in 10 enquiries through its form, and at least two have already become booked jobs. Their director&rsquo;s own words are on the card below.',
-      'C&amp;S Cleaning Services, a Sutton contractor, went from no Google presence to over 5,000 search impressions and around 50 clicks within three months, and the site is generating enquiries.',
     ],
-    projects: ['stpauls', 'cs'],
+    // One client per area page: the Epsom client.
+    projects: ['stpauls'],
 
     webDesignPage: { href: 'web-design-epsom.html', label: 'Epsom case studies &amp; prices', note: 'Need a website too? Packages, prices and Epsom work' },
 
@@ -93,7 +93,7 @@ export const SEO_AREAS = [
     role: 'Based in Epsom, running SEO across South West London',
     searchExamples: 'from &ldquo;electrician Wimbledon&rdquo; to &ldquo;end of tenancy cleaning Raynes Park&rdquo;',
     heroProof:
-      'C&amp;S Cleaning Services, who clean communal blocks across Wimbledon, went from no Google presence to over 5,000 search impressions and around 50 clicks within three months, and the site is generating enquiries.',
+      'C&amp;S Cleaning Services, who clean communal blocks across Wimbledon, went from no Google presence to over 5,000 appearances in Google search and around 50 clicks within three months, and the site is generating enquiries.',
     heroProofLink: { href: 'case-study-cs-cleaning.html', label: 'Read the case study' },
 
     introHeading: 'Local SEO <em>for Wimbledon businesses</em>',
@@ -111,12 +111,12 @@ export const SEO_AREAS = [
     areas:
       'Wimbledon Village, Wimbledon town centre, South Wimbledon, Raynes Park, Merton Park, Morden, Colliers Wood, Southfields and the rest of South West London and Surrey. I am based in Epsom, so meeting in person is easy if you would like to. Most of the work runs over phone and video.',
 
-    resultsHeading: 'Real numbers, <em>from real clients</em>',
+    resultsHeading: 'Real numbers, <em>from a real client</em>',
     resultsIntro: [
-      'C&amp;S Cleaning Services clean the communal areas of blocks across Wimbledon, Epsom, Sutton and Kingston. They went from no Google presence to over 5,000 search impressions and around 50 clicks within three months, and the site is generating enquiries.',
-      'Modernus Decoration Projects work across Central and South West London. Their director&rsquo;s own words are on the card below.',
+      'C&amp;S Cleaning Services clean the communal areas of blocks across Wimbledon, Epsom, Sutton and Kingston. They went from no Google presence to over 5,000 appearances in Google search and around 50 clicks within three months, and the site is generating enquiries.',
     ],
-    projects: ['cs', 'modernus'],
+    // One client per area page: C&S clean blocks across Wimbledon.
+    projects: ['cs'],
 
     webDesignPage: { href: 'web-design-wimbledon.html', label: 'Web design in Wimbledon', note: 'Need a website too? Packages and prices for Wimbledon businesses' },
 
