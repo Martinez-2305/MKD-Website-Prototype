@@ -175,3 +175,44 @@ main:focus { outline: none; }
   .tl-item { padding: 8px 12px; }
   .nav-cta { flex-shrink: 0; }
 }
+
+/* ===== FONTS (2027 redesign preview): Plus Jakarta Sans for headings, Inter
+   for text, on every page. The pages were written for 'Fraunces' and
+   'DM Sans', so those names now load the new files; to go back, delete this
+   block and restore the old font files in the page heads. ===== */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 800;font-display:swap;src:url('../fonts/jakarta-latin.woff2') format('woff2');}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:500 800;font-display:swap;src:url('../fonts/jakarta-latin.woff2') format('woff2');}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url('../fonts/inter-latin.woff2') format('woff2');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500 800;font-display:swap;src:url('../fonts/jakarta-latin.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url('../fonts/inter-latin.woff2') format('woff2');}
+h1, h2 { font-weight:800 !important; letter-spacing:-0.02em; }
+h3 { font-weight:700; }
+/* the old serif headings used italic for emphasis; the new type stays upright */
+h1 em, h2 em, h3 em, .section-title em, .faq-title em { font-style:normal; }
+
+/* Mobile menu: one item per line on every page. pricing, privacy-policy and
+   terms never had this rule, so their menu items wrapped side by side. */
+.mob-menu-inner { display:flex; flex-direction:column; align-items:center; gap:4px; }
+
+/* ===== COOKIE CONSENT BANNER (js/consent.js) =====
+   Accept and Reject carry equal weight; nothing loads until Accept. */
+.cc-banner {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 600;
+  max-width: 760px; margin: 0 auto;
+  display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap;
+  background: #18181b; color: #f4f4f5; border: 1px solid #3f3f46; border-radius: 16px;
+  padding: 18px 20px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+  font-size: 0.9rem; line-height: 1.55;
+}
+.cc-banner[hidden] { display: none; }
+.cc-text { flex: 1 1 320px; margin: 0; }
+.cc-text a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.cc-btns { display: flex; gap: 10px; flex: 0 0 auto; }
+.cc-btn {
+  font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+  min-width: 104px; min-height: 44px; padding: 10px 20px; border-radius: 999px;
+  background: #fff; color: #18181b; border: 1px solid #fff;
+}
+.cc-btn:hover { background: #e4e4e7; }
+.cc-btn:focus-visible { outline: 2px solid #ef3b3b; outline-offset: 3px; }
+@media (max-width: 520px) { .cc-btns { width: 100%; } .cc-btn { flex: 1; } }
