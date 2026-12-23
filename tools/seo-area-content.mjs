@@ -38,7 +38,7 @@ export const SEO_AREAS = [
     intro: [
       'Local SEO is not a trick or a single setting. It is a site Google understands, pages for the services and areas you cover, a complete Google Business Profile, and steady improvement every month.',
       'Epsom, Ewell and Stoneleigh are searched for separately, and so are the villages around them. If you cover several, your site should say so plainly, on pages written for those searches, rather than one page with a list of place names at the bottom. It is the same approach I use for <a href="web-design-byfleet.html">SEO in Byfleet and West Byfleet</a>, two neighbouring villages that people search for separately.',
-      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers: which searches you appear for and how many people click, from Google Search Console, and how many enquiries arrive through your website.',
+      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers: which searches you appear for and how many people click, from Google Search Console (Google&rsquo;s free tool showing how people find your site), and how many enquiries arrive through your website.',
     ],
     whoFor: [
       'Trades and home services covering Epsom and Ewell',
@@ -101,7 +101,7 @@ export const SEO_AREAS = [
     intro: [
       'Local SEO is a list of specific jobs: making sure Google understands what you do and where, building pages that answer the searches people really make, keeping your Google Business Profile complete and active, and fixing problems, such as slow pages and broken links, that stop pages being found.',
       'Wimbledon Village, the town centre, South Wimbledon and Raynes Park are searched for by name, and so are the neighbouring parts of Merton. If you cover several, your site should say so plainly, on pages written for those searches.',
-      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers: which searches you appear for and how many people click, from Google Search Console, and how many enquiries arrive through your website.',
+      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers: which searches you appear for and how many people click, from Google Search Console (Google&rsquo;s free tool showing how people find your site), and how many enquiries arrive through your website.',
     ],
     whoFor: [
       'Trades and home services across Wimbledon and Merton',
