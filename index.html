@@ -522,7 +522,8 @@ main section[id], #prices { scroll-margin-top:72px; }
 .hf-error { font-size:0.8125rem; color:var(--red-on-light); }
 .hf-alert { background:#FEF2F2; color:#991B1B; border-radius:12px; padding:12px 14px; font-size:0.875rem; }
 .hf-alert a { text-decoration:underline; }
-.hf-hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+/* Spam trap: fully hidden so browser autofill and password managers never fill it */
+.hf-hp { display:none !important; }
 .hf-submit { font:inherit; font-size:1.0625rem; font-weight:600; background:var(--bg); color:#fff; border:0; border-radius:999px; padding:16px 24px; cursor:pointer; transition:background .2s; }
 .hf-submit:hover { background:#27272A; }
 .hf-submit:disabled { opacity:0.7; cursor:wait; }
@@ -675,7 +676,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
         <input type="hidden" name="form_source" value="Homepage hero">
         <div class="hf-hp" aria-hidden="true">
           <label for="hf-gotcha">Leave this field empty</label>
-          <input type="text" name="_gotcha" id="hf-gotcha" tabindex="-1" autocomplete="off">
+          <input type="text" name="_gotcha" id="hf-gotcha" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" style="display:none">
         </div>
         <div class="hf-alert" id="hf-alert" role="alert" hidden></div>
         <div class="hf-field">
@@ -1115,7 +1116,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
         <input type="hidden" name="form_source" value="Homepage contact section">
         <div class="hf-hp" aria-hidden="true">
           <label for="cf-gotcha">Leave this field empty</label>
-          <input type="text" name="_gotcha" id="cf-gotcha" tabindex="-1" autocomplete="off">
+          <input type="text" name="_gotcha" id="cf-gotcha" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" style="display:none">
         </div>
         <div class="hf-alert" role="alert" hidden></div>
         <div class="hf-field">
