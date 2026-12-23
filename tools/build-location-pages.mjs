@@ -338,7 +338,7 @@ const enquiryCard = (formId, subject, source) => `    <div class="hf-card" id="e
         <input type="hidden" name="form_source" value="${source}">
         <div class="hf-hp" aria-hidden="true">
           <label for="hf-gotcha">Leave this field empty</label>
-          <input type="text" name="_gotcha" id="hf-gotcha" tabindex="-1" autocomplete="off">
+          <input type="text" name="_gotcha" id="hf-gotcha" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" style="display:none">
         </div>
         <div class="hf-alert" id="hf-alert" role="alert" hidden></div>
         <div class="hf-field">
