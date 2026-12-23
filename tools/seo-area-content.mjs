@@ -38,7 +38,7 @@ export const SEO_AREAS = [
     intro: [
       'Local SEO is not a trick or a single setting. It is a site Google understands, pages for the services and areas you cover, a complete Google Business Profile, and steady improvement every month.',
       'Epsom, Ewell and Stoneleigh are searched for separately, and so are the villages around them. If you cover several, your site should say so plainly, on pages written for those searches, rather than one page with a list of place names at the bottom. It is the same approach I use for <a href="web-design-byfleet.html">SEO in Byfleet and West Byfleet</a>, two neighbouring villages that people search for separately.',
-      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers, in Google&rsquo;s free tool showing how people find your site (Search Console), set up in your name: which searches you appear for, how many people click, and how many enquiries arrive.',
+      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers, in Google&rsquo;s free tool showing how people find your site (Search Console): which searches you appear for, how many people click, and how many enquiries arrive.',
     ],
     whoFor: [
       'Trades and home services covering Epsom and Ewell',
@@ -70,7 +70,7 @@ export const SEO_AREAS = [
       },
       {
         q: 'How do I choose an SEO consultant in Epsom?',
-        a: 'Look for published prices, reports you can check yourself in your own Search Console, and someone who will not guarantee rankings, because nobody outside Google can. Ask who actually does the work and how often you will hear from them. With me it is one person, based in Epsom, and a plain-English report every month.',
+        a: 'Look for published prices, reports with numbers taken straight from Google Search Console, and someone who will not guarantee rankings, because nobody outside Google can. Ask who actually does the work and how often you will hear from them. With me it is one person, based in Epsom, and a plain-English report every month.',
       },
     ],
   },
@@ -101,7 +101,7 @@ export const SEO_AREAS = [
     intro: [
       'Local SEO is a list of specific jobs: making sure Google understands what you do and where, building pages that answer the searches people really make, keeping your Google Business Profile complete and active, and fixing problems, such as slow pages and broken links, that stop pages being found.',
       'Wimbledon Village, the town centre, South Wimbledon and Raynes Park are searched for by name, and so are the neighbouring parts of Merton. If you cover several, your site should say so plainly, on pages written for those searches.',
-      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers, in Google&rsquo;s free tool showing how people find your site (Search Console), set up in your name: which searches you appear for, how many people click, and how many enquiries arrive.',
+      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers, in Google&rsquo;s free tool showing how people find your site (Search Console): which searches you appear for, how many people click, and how many enquiries arrive.',
     ],
     whoFor: [
       'Trades and home services across Wimbledon and Merton',

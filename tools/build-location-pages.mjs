@@ -827,7 +827,7 @@ const SEO_FAQS = [
   },
   {
     q: 'What is the difference between the SEO setup and monthly SEO?',
-    a: 'The setup is included in every website I build: page titles and descriptions, behind-the-scenes details that help Google understand your site, telling Google your site is ready, Search Console in your name and your Google Business Profile. Monthly SEO is the ongoing work after launch: research, new and improved pages, checks, local listings and a report.',
+    a: 'The setup is included in every website I build: page titles and descriptions, behind-the-scenes details that help Google understand your site, telling Google your site is ready, Search Console set up and your Google Business Profile. Monthly SEO is the ongoing work after launch: research, new and improved pages, checks, local listings and a report.',
   },
   {
     q: 'Can I buy Google Business Profile optimisation on its own?',
@@ -972,7 +972,7 @@ ${enquiryCard('seo_hero', 'New SEO enquiry from the SEO services page', 'SEO ser
       <div class="lp-prose">
         <p>Most of the businesses I work with sell a service in a particular area: trades, cleaning companies, clinics, salons and professional practices. Their customers do not know the business name yet. They search for the job and the place, and pick from what they find.</p>
         <p>Local SEO is how you become one of those results. It is not a trick or a setting. It is research into what people search for, pages that answer those searches properly, a Google Business Profile that is complete and active, and checks that stop good pages being missed. It works in small places as well as large ones: my page on <a href="web-design-byfleet.html">SEO in Byfleet and West Byfleet</a> shows how it applies to two neighbouring villages that people search for by name.</p>
-        <p><strong>I do not promise a ranking position</strong>, because nobody outside Google controls that. I promise the work, and you can check the numbers yourself in Google&rsquo;s free tool showing how people find your site (Search Console), set up in your name.</p>
+        <p><strong>I do not promise a ranking position</strong>, because nobody outside Google controls that. I promise the work, and the numbers in your report come straight from Google&rsquo;s free tool showing how people find your site (Search Console).</p>
       </div>
       <div class="lp-aside">
         <div class="lp-note">
@@ -1047,7 +1047,7 @@ ${projectCard('cs')}
         <ul>
           <li>Page titles, descriptions and headings</li>
           <li>Behind-the-scenes details that help Google understand your site</li>
-          <li>Telling Google your site is ready, with Search Console in your name</li>
+          <li>Telling Google your site is ready, through Google Search Console</li>
           <li>Google Business Profile set up or tidied</li>
           <li>Pages for your services and towns on Growth</li>
         </ul>
@@ -1358,7 +1358,7 @@ ${a.projects.map(k => projectCard(k)).join('\n')}
         <ul>
           <li>Page titles, descriptions and headings</li>
           <li>Behind-the-scenes details that help Google understand your site</li>
-          <li>Telling Google your site is ready, with Search Console in your name</li>
+          <li>Telling Google your site is ready, through Google Search Console</li>
           <li>Google Business Profile set up or tidied</li>
         </ul>
       </div>
