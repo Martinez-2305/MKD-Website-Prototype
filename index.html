@@ -361,6 +361,9 @@ body > nav {
 .hero h1 .red { color:var(--red); }
 .hero-lede { font-size:1.25rem; line-height:1.65; color:var(--soft); max-width:38em; }
 .hero-btns { display:flex; flex-wrap:wrap; gap:14px; }
+.hero-alt { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; font-size:0.9375rem; line-height:1.5; color:var(--soft); }
+.hero-alt a { color:#fff; font-weight:600; text-decoration:underline; text-decoration-color:var(--red-text); text-underline-offset:3px; padding:4px 0; }
+.hero-alt-sep { color:var(--muted); }
 .hero-by { display:flex; align-items:center; gap:14px; }
 .hero-by img { width:56px; height:56px; border-radius:50%; object-fit:cover; object-position:50% 15%; border:2px solid var(--line-2); flex-shrink:0; }
 .hero-by p { font-size:0.9375rem; line-height:1.5; color:var(--muted); }
@@ -578,6 +581,16 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
   .hero h1 { font-size:2.4rem; line-height:1.12; }
   .hero-lede { font-size:1.125rem; }
   .hero-btns .btn { width:100%; }
+  .hero-alt { justify-content:center; text-align:center; }
+  .hero-alt-sep { display:none; }
+}
+/* Small phones: keep the main button on the first screen (checked at 390 x 760) */
+@media (max-width:420px) {
+  .promo { font-size:0.8125rem; padding:8px 16px; gap:0 8px; }
+  .hero { padding-top:20px; }
+  .hero-copy { gap:20px; }
+  .hero h1 { font-size:2.125rem; }
+  .hero-lede { font-size:1.0625rem; line-height:1.6; }
   .sec-title { font-size:2rem; line-height:1.18; }
   .reviews-grid, .how-grid, .strip-grid, .regions, .steps { grid-template-columns:minmax(0,1fr); }
   .hf-card { padding:24px; }
@@ -595,7 +608,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
 
 <!-- PROMO BAR: New Year launch offer. Remove after 28 February 2027. -->
 <div class="promo">
-  <span><strong>New Year launch offer:</strong> Starter websites &pound;349 until 28 February 2027, then &pound;499. Bookings &amp; Ordering &pound;1,197 until 28 February 2027, then &pound;1,995.</span>
+  <span><strong>New Year offer:</strong> websites from &pound;349 until 28 February.</span>
   <a href="#pricing">See what&rsquo;s included</a>
 </div>
 
@@ -622,7 +635,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
     <a href="pricing.html" class="tl-item" data-section="pricing">Pricing</a>
     <a href="#contact" class="tl-item" data-section="contact">Contact</a>
   </div>
-  <a href="#contact" class="nav-cta">Start your project</a>
+  <a href="#contact" class="nav-cta">Get a free quote</a>
   <button class="ham-btn" id="hamBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
     <span></span><span></span><span></span>
   </button>
@@ -644,7 +657,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
     </div>
     <a href="pricing.html" class="mob-item">Pricing</a>
     <a href="#contact" class="mob-item">Contact</a>
-    <a href="#contact" class="mob-cta">Start your project</a>
+    <a href="#contact" class="mob-cta">Get a free quote</a>
   </div>
 </div>
 
@@ -658,8 +671,9 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
       <h1>Websites that attract customers. <span class="red">SEO that keeps them coming.</span></h1>
       <p class="hero-lede">I&rsquo;m Martin, an Epsom-based web designer offering website design and local SEO for businesses across Surrey and South West London. Every site is set up around bookings, orders or enquiries, with a fixed price written up front, and you own it outright.</p>
       <div class="hero-btns">
-        <a href="#enquire" class="btn btn--red" id="heroCta">Start your project</a>
+        <a href="#enquire" class="btn btn--red" id="heroCta">Get a free quote</a>
       </div>
+      <p class="hero-alt"><a href="#enquire" data-preselect="Free website audit">Already have a website? Get a free audit.</a><span class="hero-alt-sep" aria-hidden="true">&middot;</span><a href="tel:+447456848388">Or call 07456 848388</a></p>
       <div class="hero-by">
         <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital">
         <p><strong>Martin Kaminski</strong><br>You work with me from the first call to the monthly report.</p>
@@ -789,6 +803,44 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
   </div>
 </section>
 
+<!-- SERVICES -->
+<section class="sec sec--raised" id="services">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="eyebrow">Services</p>
+        <h2 class="sec-title">Three things, done properly.</h2>
+        <p class="sec-intro">For small businesses across Epsom, Surrey and South West London.</p>
+      </div>
+      <a href="services.html" class="text-link">See all services &rarr;</a>
+    </div>
+    <div class="srv-grid">
+      <div class="srv">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg>
+        <h3>Bookings and ordering websites</h3>
+        <p>Your own booking or ordering system with Stripe payments. No platform fees, no third-party app between you and your customers.</p>
+        <a href="web-design-for-ecommerce.html" class="text-link">Bookings and ordering &rarr;</a>
+      </div>
+      <div class="srv">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <h3>Websites that bring enquiries</h3>
+        <p>Fast, hand-coded websites that work well on phones, with pages aimed at what your customers search for.</p>
+        <a href="services.html" class="text-link">Website design &rarr;</a>
+      </div>
+      <div class="srv" id="srv-seo">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <h3>SEO, Google profile and AI search</h3>
+        <p>Ongoing local SEO and digital marketing to grow your visibility on Google, Google Maps and AI tools like ChatGPT and Copilot, reported monthly.</p>
+        <a href="seo-services.html" class="text-link">SEO services &rarr;</a>
+      </div>
+    </div>
+    <div class="srv-extra">
+      <p>Built for: <a href="web-design-for-cleaning-companies.html">cleaning contractors</a>, <a href="web-design-for-trades.html">trades and construction</a> and <a href="web-design-for-ecommerce.html">ordering and e-commerce</a>.</p>
+      <p>Local SEO by area: <a href="web-design-byfleet.html">Byfleet &amp; West Byfleet</a>, <a href="seo-epsom.html">Epsom</a> and <a href="seo-wimbledon.html">Wimbledon</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- HOW IT WORKS -->
 <section class="sec sec--white" id="how">
   <div class="wrap">
@@ -897,7 +949,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
   </div>
 </section>
 
-<!-- ABOUT (above Services on purpose) -->
+<!-- ABOUT -->
 <section class="sec sec--raised" id="about">
   <div class="wrap about-grid">
     <div class="about-photo">
@@ -917,44 +969,6 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
         <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>In person nearby, phone and video everywhere else</li>
       </ul>
       <a href="about.html" class="text-link">More about me and how I work &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="sec sec--white" id="services">
-  <div class="wrap">
-    <div class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow">Services</p>
-        <h2 class="sec-title">Three things, done properly.</h2>
-        <p class="sec-intro">For small businesses across Epsom, Surrey and South West London.</p>
-      </div>
-      <a href="services.html" class="text-link">See all services &rarr;</a>
-    </div>
-    <div class="srv-grid">
-      <div class="srv">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3"/></svg>
-        <h3>Bookings and ordering websites</h3>
-        <p>Your own booking or ordering system with Stripe payments. No platform fees, no third-party app between you and your customers.</p>
-        <a href="web-design-for-ecommerce.html" class="text-link">Bookings and ordering &rarr;</a>
-      </div>
-      <div class="srv">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <h3>Websites that bring enquiries</h3>
-        <p>Fast, hand-coded websites that work well on phones, with pages aimed at what your customers search for.</p>
-        <a href="services.html" class="text-link">Website design &rarr;</a>
-      </div>
-      <div class="srv" id="srv-seo">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <h3>SEO, Google profile and AI search</h3>
-        <p>Ongoing local SEO and digital marketing to grow your visibility on Google, Google Maps and AI tools like ChatGPT and Copilot, reported monthly.</p>
-        <a href="seo-services.html" class="text-link">SEO services &rarr;</a>
-      </div>
-    </div>
-    <div class="srv-extra">
-      <p>Built for: <a href="web-design-for-cleaning-companies.html">cleaning contractors</a>, <a href="web-design-for-trades.html">trades and construction</a> and <a href="web-design-for-ecommerce.html">ordering and e-commerce</a>.</p>
-      <p>Local SEO by area: <a href="web-design-byfleet.html">Byfleet &amp; West Byfleet</a>, <a href="seo-epsom.html">Epsom</a> and <a href="seo-wimbledon.html">Wimbledon</a>.</p>
     </div>
   </div>
 </section>
@@ -1231,12 +1245,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
 <script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 
 <script>
-// JUMP LINKS (#contact, #pricing, ...): render every section before the
-// browser scrolls, so it aims at real heights (see the cv-all rule).
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[href^="#"]');
-  if (a && a.getAttribute('href').length > 1) document.documentElement.classList.add('cv-all');
-}, true);
+// JUMP LINKS (#contact, #pricing, ...) are handled in js/menu-a11y.js.
 
 // HERO BUTTON: jump to the hero form and put the cursor in the name field
 document.getElementById("heroCta").addEventListener("click", () => {

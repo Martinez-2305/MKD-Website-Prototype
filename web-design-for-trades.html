@@ -204,7 +204,7 @@
     <a href="pricing.html" class="tl-item">Pricing</a>
     <a href="/#contact" class="tl-item">Contact</a>
   </div>
-  <a href="/#contact" class="nav-cta">Start your project</a>
+  <a href="#enquire" class="nav-cta">Get a free quote</a>
   <button class="ham-btn" id="hamBtn" aria-label="Open menu">
     <span></span><span></span><span></span>
   </button>
@@ -226,7 +226,7 @@
     </div>
     <a href="pricing.html" class="mob-item">Pricing</a>
     <a href="/#contact" class="mob-item">Contact</a>
-    <a href="/#contact" class="mob-cta">Start your project</a>
+    <a href="#enquire" class="mob-cta">Get a free quote</a>
   </div>
 </div>
 
@@ -247,7 +247,7 @@
     <p class="hero-benefit">The job goes to whoever they can find and trust.</p>
     <p>Builders, electricians, plumbers, roofers, landscapers. I build websites that turn up when someone nearby searches for the job you do, and that give them a reason to ring you rather than the next name down.</p>
     <div class="hero-btns">
-      <a href="/#contact" class="btn-primary">Start your project</a>
+      <a href="#enquire" class="btn-primary">Get a free quote</a>
       <a href="pricing.html" class="btn-outline">See the prices</a>
     </div>
   </div>
@@ -261,7 +261,7 @@
     </div>
     <div class="local-intro-grid">
       <div class="fade-up fade-up-d1">
-        <p>A burst pipe, a leaking roof, a rewire that will not wait. Nobody asks around for a recommendation any more. They get out a phone and search, and they call one of the first names they find.</p>
+        <p>A burst pipe, a leaking roof, a rewire that will not wait. Even people who get a recommendation look you up first. They get out a phone and search, and they call one of the first names they find.</p>
         <p><strong>Being good at the work is not the same as being findable.</strong> Plenty of trades with twenty years behind them are invisible online, while a newer outfit with a decent website and a filled-in Google profile takes the calls.</p>
         <p>The fix is not complicated. It is a site that loads fast on a phone, says plainly what you do and where, and turns up when someone nearby searches for it.</p>
       </div>
@@ -344,6 +344,60 @@
   </div>
   </section>
 
+<!-- ENQUIRY FORM -->
+<section class="section sector-enquire">
+  <div class="wrap">
+    <div class="hf-card" id="enquire">
+      <h2 id="hf-title">Tell me about your project</h2>
+      <p class="hf-desc" id="hf-desc">Need a new website or help getting found on Google? Send me a few details and I&rsquo;ll reply personally with the next steps.</p>
+      <form id="heroForm" class="js-enquiry" data-form-id="sector_trades" action="https://formspree.io/f/meepbpqw" method="POST" aria-labelledby="hf-title" aria-describedby="hf-desc">
+        <input type="hidden" name="_subject" value="New enquiry from the Trades and Construction page">
+        <input type="hidden" name="form_source" value="Sector page: Trades and Construction">
+        <div class="hf-hp" aria-hidden="true">
+          <label for="hf-gotcha">Leave this field empty</label>
+          <input type="text" name="_gotcha" id="hf-gotcha" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" style="display:none">
+        </div>
+        <div class="hf-alert" id="hf-alert" role="alert" hidden></div>
+        <div class="hf-field">
+          <label for="hf-name">Your name</label>
+          <input type="text" name="name" id="hf-name" autocomplete="name" autocapitalize="words" required aria-describedby="hf-name-error">
+          <p class="hf-error" id="hf-name-error" hidden></p>
+        </div>
+        <div class="hf-field">
+          <label for="hf-email">Email address</label>
+          <input type="email" name="email" id="hf-email" autocomplete="email" spellcheck="false" required aria-describedby="hf-email-error">
+          <p class="hf-error" id="hf-email-error" hidden></p>
+        </div>
+        <div class="hf-field">
+          <label for="hf-phone">Phone number <span class="hf-opt">(optional)</span></label>
+          <input type="tel" name="phone" id="hf-phone" autocomplete="tel" inputmode="tel" maxlength="30">
+        </div>
+        <div class="hf-field">
+          <label for="hf-service">What do you need help with?</label>
+          <select name="service" id="hf-service" required aria-describedby="hf-service-error">
+            <option value="" disabled selected>Please choose&hellip;</option>
+            <option>Free website audit</option>
+            <option>New website</option>
+            <option>Website redesign</option>
+            <option>Bookings or ordering website</option>
+            <option>SEO / Google visibility</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="hf-error" id="hf-service-error" hidden></p>
+        </div>
+        <div class="hf-field">
+          <label for="hf-message">Tell me a little about your project <span class="hf-opt">(optional)</span></label>
+          <textarea name="message" id="hf-message" rows="2" maxlength="2000"></textarea>
+        </div>
+        <button type="submit" class="hf-submit">Send my enquiry</button>
+        <p class="hf-reassure">No obligation. Your message comes directly to Martin.</p>
+        <p class="hf-privacy">How I use your details: <a href="privacy-policy.html">Privacy Policy</a></p>
+      </form>
+      <p class="hf-success" id="hf-success" tabindex="-1" hidden>Thanks, your enquiry has been sent. I&rsquo;ll reply personally to the email address you provided.</p>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="wrap">
@@ -351,7 +405,7 @@
       <div class="faq-left fade-up">
         <h2 class="faq-title">Common questions<br><em>from trades and contractors</em></h2>
         <p class="faq-subtitle">Something else on your mind? Twenty minutes on the phone, no charge and no obligation.</p>
-        <a href="/#contact" class="faq-contact-cta">Ask me anything &rarr;</a>
+        <a href="#enquire" class="faq-contact-cta">Ask me anything &rarr;</a>
       </div>
       <div class="faq-list fade-up fade-up-d2">
         <div class="faq-item">
@@ -369,7 +423,7 @@
             <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
           </button>
           <div class="faq-body"><div class="faq-body-inner">
-            <p class="faq-answer">Builders, electricians, plumbers, roofers, landscapers, decorators and the rest. The work is the same shape whatever the trade: a page for each job you do, pages for the towns where you want more work, and proof that you are the real thing. If you are not sure, the <a href="/#contact">20-minute call</a> will settle it in a couple of minutes.</p>
+            <p class="faq-answer">Builders, electricians, plumbers, roofers, landscapers, decorators and the rest. The work is the same shape whatever the trade: a page for each job you do, pages for the towns where you want more work, and proof that you are the real thing. If you are not sure, the <a href="#enquire">20-minute call</a> will settle it in a couple of minutes.</p>
           </div></div>
         </div>
         <div class="faq-item">
@@ -408,7 +462,7 @@
 <section class="cta-banner">
   <h2>Tell me what you do<br><em>and where you do it.</em></h2>
   <p>Twenty minutes on the phone, no charge. What the trade is, which towns you cover, and where the work comes from now. Fixed price and fixed scope in writing after that.</p>
-  <a href="/#contact" class="btn-cta">Start your project</a>
+  <a href="#enquire" class="btn-cta">Get a free quote</a>
 </section>
 </main>
 
@@ -524,5 +578,6 @@ document.querySelectorAll('.faq-btn').forEach(btn => {
 </script>
 <script src="js/menu-a11y.js" defer></script>
 <script src="js/consent.js" defer></script>
+<script src="js/enquiry-form.js" defer></script>
 </body>
 </html>

@@ -202,7 +202,7 @@
     <a href="pricing.html" class="tl-item">Pricing</a>
     <a href="/#contact" class="tl-item">Contact</a>
   </div>
-  <a href="/#contact" class="nav-cta">Start your project</a>
+  <a href="#enquire" class="nav-cta">Get a free quote</a>
   <button class="ham-btn" id="hamBtn" aria-label="Open menu">
     <span></span><span></span><span></span>
   </button>
@@ -224,7 +224,7 @@
     </div>
     <a href="pricing.html" class="mob-item">Pricing</a>
     <a href="/#contact" class="mob-item">Contact</a>
-    <a href="/#contact" class="mob-cta">Start your project</a>
+    <a href="#enquire" class="mob-cta">Get a free quote</a>
   </div>
 </div>
 
@@ -244,7 +244,7 @@
     <h1>Take the order<br><em>while the phone is engaged.</em></h1>
     <p>Takeaways, restaurants, salons, clinics and shops. I build websites that take orders, bookings and card payments on their own, so the sale does not depend on somebody being free to answer.</p>
     <div class="hero-btns">
-      <a href="/#contact" class="btn-primary">Start your project</a>
+      <a href="#enquire" class="btn-primary">Get a free quote</a>
       <a href="pricing.html" class="btn-outline">See the prices</a>
     </div>
   </div>
@@ -310,7 +310,7 @@
     <div class="srv-grid">
       <div class="srv-card fade-up">
         <h3>Your menu or service list</h3>
-        <p>Presented properly, with professional image treatment, so it reads like somewhere worth ordering from rather than a PDF someone scanned in.</p>
+        <p>Presented properly, with help getting good photos, so it reads like somewhere worth ordering from rather than a PDF someone scanned in.</p>
       </div>
       <div class="srv-card fade-up fade-up-d2">
         <h3>Stripe payments</h3>
@@ -341,6 +341,60 @@
   </div>
   </section>
 
+<!-- ENQUIRY FORM -->
+<section class="section sector-enquire">
+  <div class="wrap">
+    <div class="hf-card" id="enquire">
+      <h2 id="hf-title">Tell me about your project</h2>
+      <p class="hf-desc" id="hf-desc">Need a new website or help getting found on Google? Send me a few details and I&rsquo;ll reply personally with the next steps.</p>
+      <form id="heroForm" class="js-enquiry" data-form-id="sector_ecommerce" action="https://formspree.io/f/meepbpqw" method="POST" aria-labelledby="hf-title" aria-describedby="hf-desc">
+        <input type="hidden" name="_subject" value="New enquiry from the Ordering and E-commerce page">
+        <input type="hidden" name="form_source" value="Sector page: Ordering and E-commerce">
+        <div class="hf-hp" aria-hidden="true">
+          <label for="hf-gotcha">Leave this field empty</label>
+          <input type="text" name="_gotcha" id="hf-gotcha" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore data-form-type="other" style="display:none">
+        </div>
+        <div class="hf-alert" id="hf-alert" role="alert" hidden></div>
+        <div class="hf-field">
+          <label for="hf-name">Your name</label>
+          <input type="text" name="name" id="hf-name" autocomplete="name" autocapitalize="words" required aria-describedby="hf-name-error">
+          <p class="hf-error" id="hf-name-error" hidden></p>
+        </div>
+        <div class="hf-field">
+          <label for="hf-email">Email address</label>
+          <input type="email" name="email" id="hf-email" autocomplete="email" spellcheck="false" required aria-describedby="hf-email-error">
+          <p class="hf-error" id="hf-email-error" hidden></p>
+        </div>
+        <div class="hf-field">
+          <label for="hf-phone">Phone number <span class="hf-opt">(optional)</span></label>
+          <input type="tel" name="phone" id="hf-phone" autocomplete="tel" inputmode="tel" maxlength="30">
+        </div>
+        <div class="hf-field">
+          <label for="hf-service">What do you need help with?</label>
+          <select name="service" id="hf-service" required aria-describedby="hf-service-error">
+            <option value="" disabled selected>Please choose&hellip;</option>
+            <option>Free website audit</option>
+            <option>New website</option>
+            <option>Website redesign</option>
+            <option>Bookings or ordering website</option>
+            <option>SEO / Google visibility</option>
+            <option>Not sure yet</option>
+          </select>
+          <p class="hf-error" id="hf-service-error" hidden></p>
+        </div>
+        <div class="hf-field">
+          <label for="hf-message">Tell me a little about your project <span class="hf-opt">(optional)</span></label>
+          <textarea name="message" id="hf-message" rows="2" maxlength="2000"></textarea>
+        </div>
+        <button type="submit" class="hf-submit">Send my enquiry</button>
+        <p class="hf-reassure">No obligation. Your message comes directly to Martin.</p>
+        <p class="hf-privacy">How I use your details: <a href="privacy-policy.html">Privacy Policy</a></p>
+      </form>
+      <p class="hf-success" id="hf-success" tabindex="-1" hidden>Thanks, your enquiry has been sent. I&rsquo;ll reply personally to the email address you provided.</p>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="wrap">
@@ -348,7 +402,7 @@
       <div class="faq-left fade-up">
         <h2 class="faq-title">Common questions<br><em>about ordering and payments</em></h2>
         <p class="faq-subtitle">Something else on your mind? Twenty minutes on the phone, no charge and no obligation.</p>
-        <a href="/#contact" class="faq-contact-cta">Ask me anything &rarr;</a>
+        <a href="#enquire" class="faq-contact-cta">Ask me anything &rarr;</a>
       </div>
       <div class="faq-list fade-up fade-up-d2">
         <div class="faq-item">
@@ -405,7 +459,7 @@
 <section class="cta-banner">
   <h2>Twenty minutes on the phone,<br><em>no charge.</em></h2>
   <p>What you sell, how people order it now, and where it gets stuck. I will tell you whether it is the &pound;1,197 build or a quoted shop, and put a fixed scope in writing either way.</p>
-  <a href="/#contact" class="btn-cta">Start your project</a>
+  <a href="#enquire" class="btn-cta">Get a free quote</a>
 </section>
 </main>
 
@@ -521,5 +575,6 @@ document.querySelectorAll('.faq-btn').forEach(btn => {
 </script>
 <script src="js/menu-a11y.js" defer></script>
 <script src="js/consent.js" defer></script>
+<script src="js/enquiry-form.js" defer></script>
 </body>
 </html>

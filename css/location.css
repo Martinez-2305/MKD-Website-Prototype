@@ -254,6 +254,9 @@ body > footer {
   content-visibility:auto;
   contain-intrinsic-size:auto 900px;
 }
+/* Jump links (#enquire, #prices, ...) add cv-all first (js/menu-a11y.js), so
+   every section is laid out and the browser scrolls to the real position. */
+html.cv-all main > section, html.cv-all body > footer { content-visibility:visible !important; }
 
 /* Icon system: inline SVG replaces emoji iconography */
 .srv-icon svg,.pcard-icon svg{width:30px;height:30px;color:var(--red-text);}
@@ -285,6 +288,16 @@ body > footer {
 .btn-hero-primary { display:inline-block; background:var(--red); color:#fff; font-size:0.9rem; font-weight:600; padding:14px 28px; border-radius:100px; transition:background .2s; }
 .btn-hero-primary:hover { background:var(--red-mid); }
 .hero-jump { display:none; margin-bottom:28px; }
+/* New Year offer line under the subheading (town pages) */
+.hero-offer { margin:0 0 16px; font-size:0.95rem; line-height:1.5; max-width:560px; }
+.hero-offer a { display:inline-block; color:var(--ink); background:rgba(227,27,35,0.14); border:1px solid rgba(227,27,35,0.5); border-radius:12px; padding:10px 14px; transition:border-color .2s; }
+.hero-offer a:hover { border-color:var(--red-text); }
+.hero-offer strong { color:var(--red-text); font-weight:700; }
+/* Free audit and phone links under the hero button (town and SEO pages) */
+.hero-alt { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0 0 24px; font-size:0.9rem; line-height:1.5; }
+.hero-alt a { color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--red-text); text-underline-offset:3px; padding:4px 0; }
+.hero-alt a:hover { color:#fff; }
+.hero-alt-sep { opacity:0.5; }
 .hero-trust { max-width:560px; padding-top:20px; border-top:1px solid rgba(245,234,234,0.14); }
 .hero-by { display:flex; align-items:center; gap:16px; }
 .hero-by-photo { width:clamp(64px, 5.2vw, 104px); height:clamp(64px, 5.2vw, 104px); border-radius:50%; flex-shrink:0; object-fit:cover; object-position:50% 15%; border:2px solid rgba(227,27,35,0.55); }
@@ -299,6 +312,8 @@ body > footer {
 .lp a:focus-visible, .lp button:focus-visible { outline:2px solid var(--red-text); outline-offset:3px; border-radius:4px; }
 
 /* ENQUIRY FORM: cream card, dark text (same as the homepage) */
+/* sector pages: the form in its own section, centred */
+.sector-enquire .hf-card { max-width:600px; margin:0 auto; border:1px solid rgba(245,234,234,0.14); }
 .hf-card { background:var(--ivory); color:var(--ivory-ink); border-radius:18px; padding:26px 28px 22px; scroll-margin-top:84px; }
 .hf-card h2 { font-family:var(--serif); font-size:1.45rem; font-weight:400; line-height:1.2; color:var(--ivory-ink); margin-bottom:6px; }
 .hf-desc { font-size:0.86rem; color:var(--ivory-muted); line-height:1.55; margin-bottom:14px; }
@@ -424,7 +439,7 @@ body > footer {
   .hero-grid { grid-template-columns:minmax(0,1fr); gap:36px; padding:0 24px; }
   .hero-intro, .hf-card { width:100%; max-width:600px; }
   .hero-intro h1 { font-size:clamp(2rem, 7vw, 2.8rem); }
-  .hero-jump { display:inline-block; }
+  .hero-jump { display:inline-block; margin-bottom:14px; }
   .lp-intro-grid, .lp-inc-grid, .lp-related-grid { grid-template-columns:1fr; gap:28px; }
   .lp-plans, .lp-cols3, .lp-steps { grid-template-columns:1fr; }
   .work { padding:64px 0 72px; }
@@ -436,6 +451,8 @@ body > footer {
 @media(max-width:480px){
   .hero-grid { padding:0 16px; gap:32px; }
   .hero-jump { display:block; text-align:center; }
+  .hero-alt { justify-content:center; text-align:center; }
+  .hero-alt-sep { display:none; }
   .hf-card { padding:22px 18px 18px; border-radius:16px; }
   .lp .wrap { padding:0 16px; }
 }

@@ -270,7 +270,7 @@ export const TOWNS = [
     h1: 'Web design for Epsom businesses',
     benefit: 'Local case studies and published prices, for businesses in Epsom and Ewell.',
     heroCopy:
-      'This page shows the work I have done for local businesses and what each package costs. For an overview of everything I offer, start with my main page on <a href="/">web design in Epsom</a>. I work with businesses in Epsom, Ewell, Stoneleigh and Tadworth, and because I am based here, meeting in person is easy.',
+      'I build websites that help Epsom and Ewell businesses get more enquiries. I write the words, set up your Google listing and give you a fixed price before we start. I&rsquo;m based here, so meeting in person is easy.',
     role: 'Based in Epsom, working with local businesses',
 
     relatedAreas: ['sutton', 'cheam', 'kingston', 'reigate'],

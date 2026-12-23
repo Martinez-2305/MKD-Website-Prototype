@@ -173,4 +173,22 @@
   }
 
   document.querySelectorAll('form.js-enquiry').forEach(setup);
+
+  // Links such as "Already have a website? Get a free audit." carry
+  // data-preselect="Free website audit": choose that option in the form they
+  // jump to, then put the cursor in the name field once the scroll has landed.
+  document.addEventListener('click', e => {
+    const link = e.target.closest && e.target.closest('a[data-preselect]');
+    if (!link) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    const form = target && (target.matches('form') ? target : target.querySelector('form.js-enquiry'));
+    if (!form) return;
+    const select = form.elements.namedItem('service');
+    const wanted = link.getAttribute('data-preselect');
+    if (select && Array.prototype.some.call(select.options, o => o.text === wanted)) {
+      select.value = wanted;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    setTimeout(() => { const n = form.elements.namedItem('name'); if (n) n.focus({ preventScroll: true }); }, 400);
+  });
 })();
