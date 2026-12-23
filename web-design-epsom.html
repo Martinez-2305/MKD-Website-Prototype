@@ -61,7 +61,7 @@
           "name": "Can we meet in person in Epsom?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. I am based in Epsom, so I can come to you or meet somewhere in town. Most of the work still happens over phone and video, but the first call or the photo session can easily be in person."
+            "text": "Yes. I am based in Epsom, so I can come to you or meet somewhere in town. Most of the work still happens over phone and video, but the first call can easily be in person."
           }
         },
         {
@@ -100,21 +100,26 @@
         {
           "@type": "Offer",
           "name": "Starter Site",
-          "price": "299",
-          "priceCurrency": "GBP"
+          "price": "349",
+          "priceCurrency": "GBP",
+          "priceValidUntil": "2027-02-28",
+          "description": "New Year launch offer: £349 until 28 February 2027, then £499."
         },
         {
           "@type": "Offer",
           "name": "Growth Site",
           "price": "599",
-          "priceCurrency": "GBP"
+          "priceCurrency": "GBP",
+          "priceValidUntil": "2027-02-28",
+          "description": "New Year launch offer: £599 until 28 February 2027, then £999."
         },
         {
           "@type": "Offer",
           "name": "Bookings & Ordering Site",
           "price": "1197",
-          "description": "New Year launch price until 28 February 2027",
-          "priceCurrency": "GBP"
+          "priceCurrency": "GBP",
+          "priceValidUntil": "2027-02-28",
+          "description": "New Year launch offer: £1,197 until 28 February 2027, then £1,995."
         }
       ]
     }
@@ -247,11 +252,16 @@
           <p class="hf-error" id="hf-email-error" hidden></p>
         </div>
         <div class="hf-field">
+          <label for="hf-phone">Phone number <span class="hf-opt">(optional)</span></label>
+          <input type="tel" name="phone" id="hf-phone" autocomplete="tel" inputmode="tel" maxlength="30">
+        </div>
+        <div class="hf-field">
           <label for="hf-service">What do you need help with?</label>
           <select name="service" id="hf-service" required aria-describedby="hf-service-error">
             <option value="" disabled selected>Please choose&hellip;</option>
             <option>New website</option>
             <option>Website redesign</option>
+            <option>Bookings or ordering website</option>
             <option>SEO / Google visibility</option>
             <option>Not sure yet</option>
           </select>
@@ -302,17 +312,17 @@
     <div class="lp-intro-grid">
       <div class="lp-prose">
         <p>Every price is on the site, so you know the cost before we speak. The words on the page are written for you in all three packages, and the setup Google needs to find you is included.</p>
-        <p><strong>Starter, £299</strong> (usually £499): a proven template styled to your brand, up to 5 pages, live in 2 to 3 weeks. Good for a new business that needs somewhere credible to send people.</p>
-        <p><strong>Growth, £599</strong> (usually £999): a custom design with up to 10 pages, including pages for the parts of Epsom and Ewell you cover, planned from keyword research. A photo session at your business is included, and Epsom is on my doorstep.</p>
-        <p><strong>Bookings &amp; Ordering, £1,197</strong> (New Year launch price until 28 February 2027): everything in Growth, plus bookings or online ordering with card payments.</p>
+        <p><strong>Starter, £349 until 28 February 2027, then £499</strong>: a simple design, styled to your brand, up to 5 pages, live in 2 to 3 weeks. Good for a new business that needs somewhere credible to send people.</p>
+        <p><strong>Growth, £599 until 28 February 2027, then £999</strong>: custom designed, with up to 10 pages, including pages for the parts of Epsom and Ewell you cover, planned around what your customers type into Google.</p>
+        <p><strong>Bookings &amp; Ordering, £1,197 until 28 February 2027, then £1,995</strong>: everything in Growth, plus bookings or online ordering with card payments.</p>
       </div>
       <div class="lp-aside">
         <div class="lp-note">
           <h3>Paying for it</h3>
           <ul>
-            <li>Starter and Growth are 40% off for the first 5 bookings</li>
+            <li>New Year launch offer on all three packages until 28 February 2027</li>
             <li>Half to book, the rest at launch, or six interest-free monthly payments</li>
-            <li>Care Plan after launch: £20 a month, free for the first year on Growth</li>
+            <li>Domain, hosting and up to 1 hour of changes a month included for the first 12 months</li>
             <li>Not VAT registered, so there is nothing to add</li>
           </ul>
         </div>
@@ -351,7 +361,7 @@
             <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
           </button>
           <div class="faq-body" id="faq-0"><div class="faq-body-inner">
-            <p class="faq-answer">Yes. I am based in Epsom, so I can come to you or meet somewhere in town. Most of the work still happens over phone and video, but the first call or the photo session can easily be in person.</p>
+            <p class="faq-answer">Yes. I am based in Epsom, so I can come to you or meet somewhere in town. Most of the work still happens over phone and video, but the first call can easily be in person.</p>
           </div></div>
         </div>
         <div class="faq-item">
@@ -384,7 +394,7 @@
         <h2>More for Epsom businesses</h2>
         <ul>
           <li><a href="/">Web design in Epsom</a><span>My main page: everything I offer</span></li>
-          <li><a href="seo-epsom.html">SEO in Epsom</a><span>Ongoing local SEO, from £199 a month</span></li>
+          <li><a href="seo-epsom.html">SEO in Epsom</a><span>Ongoing local SEO, from £150 a month</span></li>
           <li><a href="case-study-st-pauls-cleaning.html">St Paul&rsquo;s case study</a><span>The Epsom client in full</span></li>
         </ul>
       </div>
@@ -451,7 +461,7 @@
         <li><a href="web-design-byfleet.html">SEO in Byfleet &amp; West Byfleet</a></li>
         <li><a href="seo-epsom.html">SEO in Epsom</a></li>
         <li><a href="seo-wimbledon.html">SEO in Wimbledon</a></li>
-        <li><a href="pricing.html#seo-retainer">SEO prices</a></li>
+        <li><a href="pricing.html#seo">SEO prices</a></li>
       </ul>
     </div>
     <div class="footer-col">

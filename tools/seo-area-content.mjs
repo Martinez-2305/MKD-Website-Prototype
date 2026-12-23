@@ -9,6 +9,7 @@
  * Same fact policy as location-content.mjs: no invented clients or results,
  * no ranking promises, first person, no em dashes.
  */
+import { SEO_TERMS } from './offer-terms.mjs';
 
 export const SEO_AREAS = [
   {
@@ -18,11 +19,11 @@ export const SEO_AREAS = [
     geoRegion: 'GB-SRY',
     title: 'SEO Services in Epsom | Local SEO for Small Businesses | MartKam Digital',
     description:
-      'Local SEO for Epsom and Ewell businesses, from an SEO consultant based in Epsom. Keyword research, a new page every month and plain-English reports. From £199 a month.',
+      'Local SEO for Epsom and Ewell businesses, from an SEO consultant based in Epsom. A new or improved page every month, local listings and plain-English reports. From £150 a month.',
     ogDescription:
-      'Local SEO for Epsom and Ewell businesses, from a consultant based in Epsom. From £199 a month, with reports you can check.',
+      'Local SEO for Epsom and Ewell businesses, from a consultant based in Epsom. From £150 a month, with reports you can check.',
     schemaDescription:
-      'Local SEO for small businesses in Epsom and Ewell, Surrey: keyword research, new and improved pages every month, Google Business Profile management and plain-English reporting.',
+      'Local SEO for small businesses in Epsom and Ewell, Surrey: research into what customers search for, new and improved pages every month, Google Business Profile posts, local listings and plain-English reporting.',
     h1: 'SEO services in Epsom',
     benefit: 'Be one of the businesses on the first page when someone in Epsom searches for what you do.',
     heroCopy:
@@ -37,7 +38,7 @@ export const SEO_AREAS = [
     intro: [
       'Local SEO is not a trick or a single setting. It is a site Google understands, pages for the services and areas you cover, a complete Google Business Profile, and steady improvement every month.',
       'Epsom, Ewell and Stoneleigh are searched for separately, and so are the villages around them. If you cover several, your site should say so plainly, on pages written for those searches, rather than one page with a list of place names at the bottom. It is the same approach I use for <a href="web-design-byfleet.html">SEO in Byfleet and West Byfleet</a>, two neighbouring villages that people search for separately.',
-      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers, in your own Search Console: which searches you appear for, how many people click, and how many enquiries arrive.',
+      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers: which searches you appear for and how many people click, from Google Search Console (Google&rsquo;s free tool showing how people find your site), and how many enquiries arrive through your website.',
     ],
     whoFor: [
       'Trades and home services covering Epsom and Ewell',
@@ -60,16 +61,16 @@ export const SEO_AREAS = [
     faqs: [
       {
         q: 'How much does local SEO cost in Epsom?',
-        a: 'The SEO Retainer is <strong>£199 a month</strong>, with a 3-month first term, then 30 days&rsquo; notice. I am not VAT registered, so that is the full price. The SEO setup is included in every website I build, and an audit of a site I did not build is free. <a href="pricing.html#seo-retainer">Full SEO Retainer terms</a>.',
+        a: `${SEO_TERMS} I am not VAT registered, so that is the full price. The basics that help Google find you are included in every website I build. <a href="pricing.html#seo">Full terms</a>.`,
       },
       { q: 'How long does SEO take to work?', a: 'SHARED_TIME' },
       {
         q: 'Do I need a new website for SEO?',
-        a: 'Not always. If your current site can be worked with, the free audit will say so, and the retainer is the same £199 a month. A Starter site is built on a template, so it moves up to Growth first. If your site is holding you back, I will say so plainly and recommend a rebuild.',
+        a: 'Not always. If your current site can be worked with, the free audit will say so, and monthly SEO is £199 a month, with up to 1 hour of changes a month included, a 3-month first term, then 30 days&rsquo; notice. If I built your site, on any package, it is £150 a month. If your site is holding you back, I will say so plainly and recommend a rebuild.',
       },
       {
         q: 'How do I choose an SEO consultant in Epsom?',
-        a: 'Look for published prices, reports you can check yourself in your own Search Console, and someone who will not guarantee rankings, because nobody outside Google can. Ask who actually does the work and how often you will hear from them. With me it is one person, based in Epsom, and a plain-English report every month.',
+        a: 'Look for published prices, reports with numbers taken straight from Google Search Console, and someone who will not guarantee rankings, because nobody outside Google can. Ask who actually does the work and how often you will hear from them. With me it is one person, based in Epsom, and a plain-English report every month.',
       },
     ],
   },
@@ -81,11 +82,11 @@ export const SEO_AREAS = [
     geoRegion: 'GB-MRT',
     title: 'SEO Agency in Wimbledon | Local SEO Services | MartKam Digital',
     description:
-      'Local SEO for Wimbledon and Merton businesses: keyword research, a new page every month, Google Business Profile and plain-English reports. From £199 a month.',
+      'Local SEO for Wimbledon and Merton businesses: a new or improved page every month, Google Business Profile posts, local listings and plain-English reports. From £150 a month.',
     ogDescription:
-      'Local SEO for Wimbledon and Merton businesses. From £199 a month, with reports you can check yourself.',
+      'Local SEO for Wimbledon and Merton businesses. From £150 a month, with reports you can check yourself.',
     schemaDescription:
-      'Local SEO for small businesses in Wimbledon and the London Borough of Merton: keyword research, new and improved pages every month, Google Business Profile management and plain-English reporting.',
+      'Local SEO for small businesses in Wimbledon and the London Borough of Merton: research into what customers search for, new and improved pages every month, Google Business Profile posts, local listings and plain-English reporting.',
     h1: 'SEO services in Wimbledon',
     benefit: 'Be one of the businesses on the first page when someone in Wimbledon searches for what you do.',
     heroCopy:
@@ -98,9 +99,9 @@ export const SEO_AREAS = [
 
     introHeading: 'Local SEO <em>for Wimbledon businesses</em>',
     intro: [
-      'Local SEO is a list of specific jobs: making sure Google understands what you do and where, building pages that answer the searches people really make, keeping your Google Business Profile complete and active, and fixing the technical problems that stop pages being found.',
+      'Local SEO is a list of specific jobs: making sure Google understands what you do and where, building pages that answer the searches people really make, keeping your Google Business Profile complete and active, and fixing problems, such as slow pages and broken links, that stop pages being found.',
       'Wimbledon Village, the town centre, South Wimbledon and Raynes Park are searched for by name, and so are the neighbouring parts of Merton. If you cover several, your site should say so plainly, on pages written for those searches.',
-      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers, in your own Search Console: which searches you appear for, how many people click, and how many enquiries arrive.',
+      '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers: which searches you appear for and how many people click, from Google Search Console (Google&rsquo;s free tool showing how people find your site), and how many enquiries arrive through your website.',
     ],
     whoFor: [
       'Trades and home services across Wimbledon and Merton',
@@ -123,16 +124,16 @@ export const SEO_AREAS = [
     faqs: [
       {
         q: 'How much does local SEO cost in Wimbledon?',
-        a: 'The SEO Retainer is <strong>£199 a month</strong>, the same as everywhere I work, with a 3-month first term, then 30 days&rsquo; notice. I am not VAT registered, so that is the full price. The SEO setup is included in every website I build, and an audit of a site I did not build is free. <a href="pricing.html#seo-retainer">Full SEO Retainer terms</a>.',
+        a: `${SEO_TERMS} I am not VAT registered, so that is the full price. The basics that help Google find you are included in every website I build. <a href="pricing.html#seo">Full terms</a>.`,
       },
       { q: 'How long does SEO take to work?', a: 'SHARED_TIME' },
       {
         q: 'Do you have clients in Wimbledon?',
-        a: 'C&amp;S Cleaning Services, one of my clients, clean communal blocks across Wimbledon, and their site is set up to be found for that work. They are based in Sutton, and I will not claim a Wimbledon-based client I do not have. I am based in Epsom and work with businesses across South West London and Surrey.',
+        a: 'Two of my clients work in Wimbledon, though neither is based there. Deep Cleaning by Renata clean homes in the area, and C&amp;S Cleaning Services look after communal areas in blocks of flats.',
       },
       {
         q: 'Do I need a new website for SEO?',
-        a: 'Not always. If your current site can be worked with, the free audit will say so, and the retainer is the same £199 a month. A Starter site is built on a template, so it moves up to Growth first. If your site is holding you back, I will say so plainly and recommend a rebuild.',
+        a: 'Not always. If your current site can be worked with, the free audit will say so, and monthly SEO is £199 a month, with up to 1 hour of changes a month included, a 3-month first term, then 30 days&rsquo; notice. If I built your site, on any package, it is £150 a month. If your site is holding you back, I will say so plainly and recommend a rebuild.',
       },
     ],
   },
