@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { TOWNS } from './location-content.mjs';
 import { SEO_AREAS } from './seo-area-content.mjs';
 import { TOWN_PAGES } from './town-sections.mjs';
+import { PRICE_SENTENCE, SEO_NAME, SEO_TERMS, SEO_MONTHLY, OFFER_END_ISO } from './offer-terms.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://www.martkamdigital.com';
@@ -64,8 +65,8 @@ const SERVICE_LINKS = {
   cleaning: { href: 'web-design-for-cleaning-companies.html', label: 'Websites for cleaning companies', note: 'Domestic, commercial and communal cleaning' },
   ecommerce: { href: 'web-design-for-ecommerce.html', label: 'Bookings, ordering and payments', note: 'For sites that take bookings, orders or payments' },
   services: { href: 'services.html', label: 'All services', note: 'Web design, local SEO and Google Business Profile' },
-  pricing: { href: 'pricing.html', label: 'Packages and prices', note: 'Everything in each package, the Care Plan and the SEO Retainer' },
-  seo: { href: 'seo-services.html', label: 'Local SEO services', note: 'Keyword research, monthly pages and plain-English reporting' },
+  pricing: { href: 'pricing.html', label: 'Packages and prices', note: 'Everything in each package, the Care Plan and monthly SEO' },
+  seo: { href: 'seo-services.html', label: 'Local SEO services', note: 'Research, monthly pages and plain-English reporting' },
   casestudy: { href: 'case-study-cs-cleaning.html', label: 'C&amp;S Cleaning Services case study', note: 'The first three months after launch, with the numbers' },
 };
 
@@ -102,7 +103,7 @@ const PROJECTS = {
     img: 'work-modernus',
     alt: 'Home page of the Modernus Decoration Projects website',
     brief: 'A decorating firm running entirely on word of mouth. The brief was an online presence that matched the standard of the finished work.',
-    outcome: 'Three months to 6 December 2026: <strong>over 5,000 appearances in Google search</strong> and <strong>26 clicks</strong>, four in five of those impressions from the area and service pages.',
+    outcome: 'Three months to 6 December 2026: <strong>over 5,000 appearances in Google search</strong> and <strong>26 clicks</strong>, four in five of those appearances from the area and service pages.',
     quote: '&ldquo;We relied on word of mouth for years but never had a proper online presence. MartKam built us a website and got us ranking on Google. Within weeks we were getting enquiries from customers we&rsquo;d never have reached before.&rdquo;',
     attrib: 'Kamil &middot; Director',
     links: [{ href: 'https://modernusdecorationprojects.co.uk/', label: 'Visit the live site', ext: true }, { href: 'case-study-modernus.html', label: 'Read the case study' }],
@@ -130,29 +131,6 @@ const PROJECTS = {
     links: [{ href: 'https://talkingtv.co.uk/', label: 'Visit the live site', ext: true }],
   },
 };
-
-/* 40% offer on Starter and Growth, first 5 bookings only. Bookings & Ordering:
-   £1,197 New Year launch price until 28 Feb 2027 (no "was" price). Update this as
-   bookings come in, along with the "places left" figure on pricing.html and
-   index.html. When it reaches 0, take the offer off and restore £499 / £999 / £1,995. */
-const OFFER_PLACES_LEFT = 5;
-
-/* Shared FAQs, answered from pricing.html. Town FAQs come first. */
-const SHARED_FAQS = [
-  {
-    q: 'How much does a website cost?',
-    a: 'Three packages, all published. <strong>£299</strong> for Starter and <strong>£599</strong> for Growth, 40% off the usual £499 and £999 for the first 5 bookings. <strong>£1,197</strong> for Bookings &amp; Ordering, its New Year launch price until 28 February 2027. Any package can be paid in six interest-free monthly payments. Ongoing SEO is optional, at £199 a month, and I am not VAT registered. <a href="pricing.html">See the full pricing</a>.',
-  },
-  {
-    q: 'What do I need to prepare?',
-    a: 'Very little. I write the words from one 30-minute call: you talk about the business, I write the pages. Send your photos and any logins I need around that call. Professional photos are included on Growth and Bookings &amp; Ordering: one session at your business within 15 miles of Epsom, up to 20 edited photos. On Starter, send your own or I can use quality stock at no extra cost.',
-  },
-  {
-    q: 'How long does it take?',
-    a: 'Two to three weeks on Starter, three to four on Growth, four to six on Bookings &amp; Ordering. The site will be live within 30 days of the clock starting (45 on Bookings &amp; Ordering), or you do not pay the balance until it is. The clock starts once I have your deposit, the content call is done and I have your photos and logins.',
-  },
-];
-
 
 const stripTags = s => String(s).replace(/<[^>]*>/g, '');
 const decode = s => String(s)
@@ -188,41 +166,6 @@ ${p.links.map(l => `            <a href="${l.href}"${l.ext ? ' target="_blank" r
       </article>`;
 };
 
-const tierDesign = `      <div class="lp-inc-card">
-        <h3>Web design</h3>
-        <p>Every package includes the design, the build, the words on the page and the setup Google needs to find you. What changes is how much is designed from scratch and what the site has to do.</p>
-        <div class="lp-tier">
-          <h4>Starter <span>&middot; £299, usually £499 &middot; template</span></h4>
-          <p>A proven template styled to your brand: the layout is pre-set, and the colours, type, images and words are yours. Up to 5 pages, live in 2 to 3 weeks.</p>
-        </div>
-        <div class="lp-tier">
-          <h4>Growth <span>&middot; £599, usually £999 &middot; custom design</span></h4>
-          <p>Designed around your business rather than templated. Up to 10 pages, including location and service pages aimed at the searches your customers make. Live in 3 to 4 weeks.</p>
-        </div>
-        <div class="lp-tier">
-          <h4>Bookings &amp; Ordering <span>&middot; £1,197 launch price &middot; custom design</span></h4>
-          <p>Everything in Growth, plus a booking system or online ordering, with card payments through Stripe. Live in 4 to 6 weeks.</p>
-        </div>
-      </div>`;
-
-const tierSeo = `      <div class="lp-inc-card">
-        <h3>Local SEO</h3>
-        <p>Two separate things, priced separately so you can see what you are paying for.</p>
-        <div class="lp-tier">
-          <h4>SEO setup <span>&middot; included in every build</span></h4>
-          <p>The behind-the-scenes setup Google needs to understand your site: page titles and descriptions, clear headings, structured data and a sitemap, with Google&rsquo;s free Search Console report set up in your name. Your Google Business Profile set up or cleaned up. Growth adds keyword research, so every page is written for the searches your customers make.</p>
-        </div>
-        <div class="lp-tier">
-          <h4>SEO Retainer <span>&middot; £199 a month, ongoing</span></h4>
-          <p>After launch: a monthly review of your search data, one new page or a rewrite of an existing one, a check for anything broken or slow, Google Business Profile posts and review management, and a report in plain English. Up to 1 hour of site changes a month is included too. It is optional: start it at launch, later, or not at all. Available with Growth and Bookings &amp; Ordering, or on a site I did not build after a free audit. <a href="seo-services.html">More about my SEO services</a>.</p>
-        </div>
-        <div class="lp-tier">
-          <h4>What I promise, and what I do not</h4>
-          <p>I do not promise rankings, or a position by a date. I promise the monthly work, and if a month passes without it, that month is free.</p>
-        </div>
-      </div>`;
-
-
 /* SEO in the nav and footer. The same markup is copied into the hand-written
    pages (index, about, services, pricing and so on), so if the list changes,
    change it there too. */
@@ -246,7 +189,7 @@ const SEO_FOOTER_COL = (tag = 'h3') => `    <div class="footer-col">
       <${tag}>SEO Services</${tag}>
       <ul>
 ${SEO_LINKS.map(([h, l]) => `        <li><a href="${h}">${l}</a></li>`).join('\n')}
-        <li><a href="pricing.html#seo-retainer">SEO prices</a></li>
+        <li><a href="pricing.html#seo">SEO prices</a></li>
       </ul>
     </div>`;
 
@@ -409,11 +352,16 @@ const enquiryCard = (formId, subject, source) => `    <div class="hf-card" id="e
           <p class="hf-error" id="hf-email-error" hidden></p>
         </div>
         <div class="hf-field">
+          <label for="hf-phone">Phone number <span class="hf-opt">(optional)</span></label>
+          <input type="tel" name="phone" id="hf-phone" autocomplete="tel" inputmode="tel" maxlength="30">
+        </div>
+        <div class="hf-field">
           <label for="hf-service">What do you need help with?</label>
           <select name="service" id="hf-service" required aria-describedby="hf-service-error">
             <option value="" disabled selected>Please choose&hellip;</option>
             <option>New website</option>
             <option>Website redesign</option>
+            <option>Bookings or ordering website</option>
             <option>SEO / Google visibility</option>
             <option>Not sure yet</option>
           </select>
@@ -623,15 +571,14 @@ function page(t) {
         areaServed: { '@type': 'Place', name: `${t.fullName}, ${t.region}` },
         provider: { '@id': `${BASE}/#business` },
         offers: [
-          { '@type': 'Offer', name: 'Starter Site', price: '299', priceCurrency: 'GBP' },
-          { '@type': 'Offer', name: 'Growth Site', price: '599', priceCurrency: 'GBP' },
-          { '@type': 'Offer', name: 'Bookings & Ordering Site', price: '1197', description: 'New Year launch price until 28 February 2027', priceCurrency: 'GBP' },
+          { '@type': 'Offer', name: 'Starter Site', price: '349', priceCurrency: 'GBP', priceValidUntil: OFFER_END_ISO, description: 'New Year launch offer: £349 until 28 February 2027, then £499.' },
+          { '@type': 'Offer', name: 'Growth Site', price: '599', priceCurrency: 'GBP', priceValidUntil: OFFER_END_ISO, description: 'New Year launch offer: £599 until 28 February 2027, then £999.' },
+          { '@type': 'Offer', name: 'Bookings & Ordering Site', price: '1197', priceCurrency: 'GBP', priceValidUntil: OFFER_END_ISO, description: 'New Year launch offer: £1,197 until 28 February 2027, then £1,995.' },
         ],
       },
     ],
   };
 
-  const incCards = [tierSeo];
   const areaLinks = t.relatedAreas.filter(s => AREA_PAGES[s] && s !== t.slug);
 
   return `<!DOCTYPE html>
@@ -838,7 +785,7 @@ ${keys.map(k => projectCard(k, 2)).join('\n')}
       <div class="lp-prose">
         <h2 class="section-title">Want a website <em>like these?</em></h2>
         <p>Tell me a little about your business and what you need. I&rsquo;ll reply personally within one working day with the next steps and which package fits.</p>
-        <p>Prices are published up front: <strong>£299</strong>, <strong>£599</strong> or <strong>£1,197</strong> (Starter and Growth are 40% off for the first 5 bookings, and Bookings &amp; Ordering is at its New Year launch price), with the copy written for you and the SEO setup included. <a href="pricing.html">See what each package includes</a>.</p>
+        <p>Prices are published up front. ${PRICE_SENTENCE} The words are written for you, and your domain and hosting are included for the first 12 months. <a href="pricing.html">See what each package includes</a>.</p>
       </div>
 ${enquiryCard('portfolio', 'New enquiry from the portfolio page', 'Portfolio page')}
     </div>
@@ -854,20 +801,21 @@ ${footerBlock()}
 }
 
 /* Local SEO services (seo-services.html). Everything here must match
-   pricing.html: the SEO Retainer (£199/month), the SEO setup in every build,
-   standalone Google Business Profile (£149 one-off), and SEO for sites I did
-   not build (free audit first). */
+   pricing.html: monthly SEO, "Get found on Google (SEO)" (£150 a month if I
+   built the site, £100 first month on Growth and Bookings & Ordering; £199 after
+   a free audit if I did not), the basics in every build, and standalone Google
+   Business Profile (£149 one-off). Wording shared via offer-terms.mjs. */
 /* Shared by the SEO hub and the seo-<town> pages, so the answer cannot drift. */
 const SEO_TIME_ANSWER = 'Early movement, such as new searches your site starts appearing for, often shows within weeks. Results that bring in steady enquiries usually take 3 to 6 months, depending on your competition and how much there is to build. As one real example, C&amp;S Cleaning Services, a new site with no history, went from no Google presence to over 5,000 appearances in Google search and around 50 clicks within three months, and the site is generating enquiries. I do not promise a ranking by a date.';
 
 const SEO_FAQS = [
   {
     q: 'Do you guarantee rankings?',
-    a: 'No, and nobody honest can. Rankings depend on your competitors, your area, your reviews and changes Google makes without warning. What I promise is the monthly work: if a month passes without it, that month is free.',
+    a: 'No. Google decides who appears where, and your competitors keep changing their sites too. But the right work, kept up every month, can move you higher. That means a page for each service and town you cover, helpful articles that answer customers&rsquo; questions, listings in local directories, and links from other trusted websites. Each month I check what is working and improve what isn&rsquo;t. It takes time, but your site can start to show up higher when people search for what you do. What I promise is the monthly work: if a month passes without it, that month is free.',
   },
   {
     q: 'How much does local SEO cost in Surrey?',
-    a: 'The SEO Retainer is <strong>£199 a month</strong>, the same wherever you are in Surrey or South West London. The first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. The SEO setup is included in every website I build, a standalone Google Business Profile setup is £149 one-off, and an audit of a site I did not build is free. I am not VAT registered, so the price you see is the price you pay. <a href="pricing.html#seo-retainer">Full SEO Retainer terms</a>.',
+    a: `The same wherever you are in Surrey or South West London. ${SEO_TERMS} The basics that help Google find you are included in every website I build, and a standalone Google Business Profile setup is £149, one-off. I am not VAT registered, so the price you see is the price you pay. <a href="pricing.html#seo">Full terms</a>.`,
   },
   {
     q: 'How long does SEO take to work?',
@@ -875,11 +823,11 @@ const SEO_FAQS = [
   },
   {
     q: 'Can you do SEO on a website you did not build?',
-    a: 'Yes, after a free audit. I look at the site and tell you plainly whether it can be worked with. If it can, the SEO Retainer is the same £199 a month, as long as I can make changes to the site. If it is holding you back, I will recommend a rebuild instead.',
+    a: 'Yes, after a free audit. I look at the site and tell you plainly whether it can be worked with. If it can, it is £199 a month, as long as I can make changes to the site, with up to 1 hour of changes a month included. The first term is 3 months, then 30 days&rsquo; notice. If the site is holding you back, I will recommend a rebuild instead.',
   },
   {
-    q: 'What is the difference between the SEO setup and the SEO Retainer?',
-    a: 'The setup is included in every website I build: titles, descriptions, headings, schema, a sitemap, Search Console in your name and your Google Business Profile. The retainer is the ongoing monthly work after launch: research, new and improved pages, technical checks and a report.',
+    q: 'What is the difference between the SEO setup and monthly SEO?',
+    a: 'The setup is included in every website I build: page titles and descriptions, behind-the-scenes details that help Google understand your site, telling Google your site is ready, Search Console in your name and your Google Business Profile. Monthly SEO is the ongoing work after launch: research, new and improved pages, checks, local listings and a report.',
   },
   {
     q: 'Can I buy Google Business Profile optimisation on its own?',
@@ -887,11 +835,11 @@ const SEO_FAQS = [
   },
   {
     q: 'How long is the contract?',
-    a: 'The first term is 3 months for any SEO work, including on a site I did not build. That is a point to review the work and the numbers together, not a deadline for results. After that it rolls monthly with 30 days&rsquo; notice.',
+    a: 'If I built your website, there is no minimum term. You can cancel at any time by telling me at least 2 weeks before your next payment. For a website I did not build, the first term is 3 months, then it rolls monthly with 30 days&rsquo; notice.',
   },
   {
     q: 'Are changes to my site included?',
-    a: 'Yes, up to 1 hour a month of changes such as text, prices, opening hours, photos and small page tweaks. Beyond that it is £45 an hour, and new pages beyond the monthly one are £195 each.',
+    a: 'If I built your website, monthly SEO does not add more hours: the 1 hour of changes a month that comes with your website, and later with the Care Plan, is the total. For a website I did not build, up to 1 hour of changes a month is included in the £199. Beyond that it is £45 an hour, and new pages beyond the monthly one are £195 each.',
   },
 ];
 
@@ -914,12 +862,13 @@ function seoPage() {
         '@id': `${url}#service`,
         name: 'Local SEO services for small businesses',
         serviceType: 'Search engine optimisation',
-        description: 'Keyword research, new and improved pages every month, technical checks, Google Business Profile management and plain-English reporting for small businesses.',
+        description: 'Monthly SEO for small businesses: research into what customers search for, new and improved pages, checks for problems, Google Business Profile posts, local listings and plain-English reports.',
         url,
         provider: { '@id': `${BASE}/#business` },
         areaServed: [{ '@type': 'Place', name: 'Surrey' }, { '@type': 'Place', name: 'South West London' }, { '@type': 'Country', name: 'United Kingdom' }],
         offers: [
-          { '@type': 'Offer', name: 'SEO Retainer', price: '199', priceCurrency: 'GBP', description: 'Monthly' },
+          { '@type': 'Offer', name: `${SEO_NAME}, website built by MartKam Digital`, price: '150', priceCurrency: 'GBP', description: 'Monthly. First month £100 on Growth and Bookings and Ordering. No minimum term.' },
+          { '@type': 'Offer', name: `${SEO_NAME}, website built elsewhere`, price: '199', priceCurrency: 'GBP', description: 'Monthly, after a free audit. 3-month first term, then 30 days’ notice.' },
           { '@type': 'Offer', name: 'Google Business Profile setup and optimisation', price: '149', priceCurrency: 'GBP', description: 'One-off' },
           { '@type': 'Offer', name: 'SEO audit for an existing website', price: '0', priceCurrency: 'GBP' },
         ],
@@ -933,12 +882,12 @@ function seoPage() {
   };
 
   const monthly = [
-    ['Search data reviewed', 'Google Search Console and Bing Webmaster Tools: which searches bring clicks, which pages sit just off page one, and where competitors are taking traffic.'],
-    ['A new or improved page', 'One new page aimed at the best opportunity that review turns up, or an existing page rewritten, whichever will move faster.'],
-    ['Search campaigns', 'Pages planned in runs around one goal at a time, such as a service you want more of or an area you want to be known in.'],
-    ['Technical pass', 'Page speed, indexing, broken links and structured data checked and fixed.'],
-    ['Google Business Profile', 'Posts and review management, so the profile stays active and matches the site.'],
-    ['A report you can read', 'Clicks, enquiries and what changes next month, in plain English. Up to 1 hour of site changes a month is included too.'],
+    ['Month one', 'Research into what your customers search for, checks on your site, and one existing page improved.'],
+    ['From month two', 'One new page each month, or an existing page improved, whichever will help most.'],
+    ['Checking for problems', 'Slow pages, broken links and anything stopping Google from adding your pages, found and fixed.'],
+    ['Your Google listing', 'A post every month and help with your reviews, so your profile stays active and matches the site.'],
+    ['Local listings and links', 'One local directory listing, or one request to a relevant local website to link to yours, each month.'],
+    ['A report you can read', 'How many people found you, the enquiries that came in, and what happens next month, in plain English.'],
   ];
 
   return `<!DOCTYPE html>
@@ -951,7 +900,7 @@ function seoPage() {
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
 <title>Local SEO Services in Surrey for Small Businesses | MartKam Digital</title>
-<meta name="description" content="Local SEO services for small businesses: keyword research, new and improved pages every month, Google Business Profile optimisation and plain-English reports. From £199 a month.">
+<meta name="description" content="Local SEO services for small businesses: new and improved pages every month, Google Business Profile posts, local listings and plain-English reports. From £150 a month.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${url}">
 <script type="application/ld+json">
@@ -961,7 +910,7 @@ ${JSON.stringify(graph, null, 2)}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="Local SEO services for small businesses | MartKam Digital">
-<meta property="og:description" content="Keyword research, monthly pages and plain-English reports, from £199 a month. No ranking promises; the work is guaranteed.">
+<meta property="og:description" content="Monthly pages, local listings and plain-English reports, from £150 a month. No ranking promises; the work is guaranteed.">
 <meta property="og:image" content="${BASE}/img/og-image-2026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -993,7 +942,7 @@ ${navBlock('seo')}
       <p class="lp-crumbs"><a href="/">Home</a><span aria-hidden="true">&rsaquo;</span><a href="services.html">Services</a><span aria-hidden="true">&rsaquo;</span>Local SEO services</p>
       <h1>Local SEO services for small businesses</h1>
       <p class="lp-benefit">More of the people searching for what you do, finding your business rather than someone else&rsquo;s.</p>
-      <p class="hero-lede">I research what your customers type into Google, then build and improve the pages that answer those searches, month after month. You see exactly what was done and what it changed. Based in Epsom, working with businesses across Surrey, South West London and the rest of the UK.</p>
+      <p class="hero-lede">I research what your customers type into Google, then build and improve the pages that answer those searches, month after month. You see exactly what was done and what it changed. I&rsquo;m based in Epsom, and I can work with businesses anywhere in the UK by phone and video.</p>
       <a href="#enquire" class="btn-hero-primary hero-jump">Start your project</a>
       <div class="hero-trust">
         <div class="hero-by">
@@ -1022,8 +971,8 @@ ${enquiryCard('seo_hero', 'New SEO enquiry from the SEO services page', 'SEO ser
     <div class="lp-intro-grid">
       <div class="lp-prose">
         <p>Most of the businesses I work with sell a service in a particular area: trades, cleaning companies, clinics, salons and professional practices. Their customers do not know the business name yet. They search for the job and the place, and pick from what they find.</p>
-        <p>Local SEO is how you become one of those results. It is not a trick or a setting. It is research into what people search for, pages that answer those searches properly, a Google Business Profile that is complete and active, and the technical work that stops good pages being missed. It works in small places as well as large ones: my page on <a href="web-design-byfleet.html">SEO in Byfleet and West Byfleet</a> shows how it applies to two neighbouring villages that people search for by name.</p>
-        <p><strong>I do not promise a ranking position</strong>, because nobody outside Google controls that. I promise the work, and you can check the numbers yourself in your own Search Console.</p>
+        <p>Local SEO is how you become one of those results. It is not a trick or a setting. It is research into what people search for, pages that answer those searches properly, a Google Business Profile that is complete and active, and checks that stop good pages being missed. It works in small places as well as large ones: my page on <a href="web-design-byfleet.html">SEO in Byfleet and West Byfleet</a> shows how it applies to two neighbouring villages that people search for by name.</p>
+        <p><strong>I do not promise a ranking position</strong>, because nobody outside Google controls that. I promise the work, and you can check the numbers yourself in Google&rsquo;s free tool showing how people find your site (Search Console), set up in your name.</p>
       </div>
       <div class="lp-aside">
         <div class="lp-note">
@@ -1051,7 +1000,7 @@ ${enquiryCard('seo_hero', 'New SEO enquiry from the SEO services page', 'SEO ser
 <section class="section lp-inc" id="monthly">
   <div class="wrap">
     <h2 class="section-title">What happens <em>each month</em></h2>
-    <p class="section-intro">On the SEO Retainer, this is the work every month, without fail. If a month passes without it, that month is free.</p>
+    <p class="section-intro">${SEO_MONTHLY} If a month passes without that work, that month is free.</p>
     <div class="lp-cols3">
 ${monthly.map(([h, p]) => `      <div class="lp-box"><h3>${h}</h3><p>${p}</p></div>`).join('\n')}
     </div>
@@ -1069,8 +1018,8 @@ ${monthly.map(([h, p]) => `      <div class="lp-box"><h3>${h}</h3><p>${p}</p></d
 ${projectCard('cs')}
       <article class="work-card"><div class="work-body">
         <h3 class="work-client">The first three months</h3>
-        <div class="work-sector">From Google Search Console</div>
-        <p class="work-outcome"><strong>Over 5,000</strong> search impressions</p>
+        <div class="work-sector">From Search Console</div>
+        <p class="work-outcome"><strong>Over 5,000</strong> times they appeared on Google</p>
         <p class="work-outcome"><strong>Around 50</strong> clicks to the site</p>
         <p class="work-outcome"><strong>Enquiries</strong> coming in through the site</p>
         <div class="work-links"><a href="case-study-cs-cleaning.html">Read the full case study &rarr;</a></div>
@@ -1096,22 +1045,22 @@ ${projectCard('cs')}
         <p class="lp-price">Included</p>
         <p>In every website I build, on every package.</p>
         <ul>
-          <li>Titles, descriptions, headings and schema</li>
-          <li>Sitemap submitted, Search Console in your name</li>
-          <li>Google Business Profile set up or cleaned up</li>
-          <li>Keyword research and location pages on Growth</li>
+          <li>Page titles, descriptions and headings</li>
+          <li>Behind-the-scenes details that help Google understand your site</li>
+          <li>Telling Google your site is ready, with Search Console in your name</li>
+          <li>Google Business Profile set up or tidied</li>
+          <li>Pages for your services and towns on Growth</li>
         </ul>
       </div>
       <div class="lp-plan is-pick">
         <p class="lp-plan-flag">The ongoing work</p>
-        <h3>SEO Retainer</h3>
-        <p class="lp-price">£199<span style="font-size:1rem;"> a month</span></p>
-        <p>With a Growth or Bookings &amp; Ordering site I built, or on your existing site after a free audit.</p>
+        <h3>Get found on Google (SEO)</h3>
+        <p class="lp-price">£150<span style="font-size:1rem;"> a month</span></p>
+        <p>If I built your website, on any package. The first month is £100 on Growth and Bookings &amp; Ordering.</p>
         <ul>
           <li>Everything in &ldquo;each month&rdquo; above</li>
-          <li>Up to 1 hour of site changes a month</li>
-          <li>3-month first term, as a review point</li>
-          <li>Then rolling monthly, 30 days&rsquo; notice</li>
+          <li>No minimum term</li>
+          <li>Cancel at any time, with 2 weeks&rsquo; notice before your next payment</li>
         </ul>
       </div>
       <div class="lp-plan">
@@ -1125,7 +1074,7 @@ ${projectCard('cs')}
         </ul>
       </div>
     </div>
-    <p class="lp-small"><strong>Existing website I did not build?</strong> The audit is free. I will tell you plainly whether the site can be worked with; if it can, the retainer is the same £199 a month, with the same 3-month first term. <strong>On a Starter site</strong>, the site is built on a template, so it needs rebuilding from scratch first: that is the move up to Growth, the difference between the two prices (£300 while the offer runs). <a href="pricing.html#seo-retainer">Full SEO Retainer terms</a>.</p>
+    <p class="lp-small"><strong>Existing website I did not build?</strong> The audit is free. I will tell you plainly whether the site can be worked with; if it can, it is £199 a month, with up to 1 hour of changes a month included, a 3-month first term, then 30 days&rsquo; notice. <a href="pricing.html#seo">Full terms</a>.</p>
   </div>
 </section>
 
@@ -1232,7 +1181,8 @@ function seoAreaPage(a) {
         areaServed: { '@type': 'Place', name: `${a.town}, ${a.region}` },
         provider: { '@id': `${BASE}/#business` },
         offers: [
-          { '@type': 'Offer', name: 'SEO Retainer', price: '199', priceCurrency: 'GBP', description: 'Monthly' },
+          { '@type': 'Offer', name: `${SEO_NAME}, website built by MartKam Digital`, price: '150', priceCurrency: 'GBP', description: 'Monthly. First month £100 on Growth and Bookings and Ordering. No minimum term.' },
+          { '@type': 'Offer', name: `${SEO_NAME}, website built elsewhere`, price: '199', priceCurrency: 'GBP', description: 'Monthly, after a free audit. 3-month first term, then 30 days’ notice.' },
           { '@type': 'Offer', name: 'SEO audit for an existing website', price: '0', priceCurrency: 'GBP' },
         ],
       },
@@ -1245,11 +1195,12 @@ function seoAreaPage(a) {
   };
 
   const included = [
-    ['Keyword research', `On the searches your customers actually use, ${a.searchExamples}.`],
-    ['Service and area pages', 'Written for those searches, one page per service or area worth winning, not one page with a list of place names.'],
-    ['Google Business Profile', 'Set up properly, with the right categories and service areas, then kept active with posts and review management.'],
-    ['A technical pass every month', 'Page speed, indexing, broken links and structured data checked and fixed.'],
-    ['A plain-English report', 'Clicks, enquiries and what is changing next, every month, without needing a call to explain it.'],
+    ['Finding out what customers type into Google', `The searches your customers actually use, ${a.searchExamples}.`],
+    ['Pages for your services and towns', 'Written for those searches, one page per service or area worth winning, not one page with a list of place names.'],
+    ['Google Business Profile', 'Set up properly, with the right categories and service areas, then kept active with posts and help with reviews.'],
+    ['Local listings and links', 'One local directory listing, or one request to a relevant local website to link to yours, each month.'],
+    ['Checking for problems', 'Slow pages, broken links and anything stopping Google from adding your pages, found and fixed every month.'],
+    ['A plain-English report', 'How many people found you, the enquiries that came in, and what happens next, every month.'],
   ];
 
   return `<!DOCTYPE html>
@@ -1366,7 +1317,7 @@ ${included.map(([h, p]) => `      <div class="lp-box"><h3>${h}</h3><p>${p}</p></
 <section class="section" id="monthly">
   <div class="wrap">
     <h2 class="section-title">How the monthly work <em>runs</em></h2>
-    <p class="section-intro">Each month I review your Search Console and Bing data, publish one new page or rewrite an existing one where the data says it will move faster, run the technical checks and send the report. If a month passes without that work, that month is free.</p>
+    <p class="section-intro">Month one is research, checks and one existing page improved. From month two, there is one new page each month, or an existing page improved. ${SEO_MONTHLY} If a month passes without that work, that month is free.</p>
   </div>
 </section>
 
@@ -1391,14 +1342,13 @@ ${a.projects.map(k => projectCard(k)).join('\n')}
     <div class="lp-plans">
       <div class="lp-plan is-pick">
         <p class="lp-plan-flag">The ongoing work</p>
-        <h3>SEO Retainer</h3>
-        <p class="lp-price">£199<span style="font-size:1rem;"> a month</span></p>
-        <p>With a Growth or Bookings &amp; Ordering site I built, or on your existing site after a free audit.</p>
+        <h3>Get found on Google (SEO)</h3>
+        <p class="lp-price">£150<span style="font-size:1rem;"> a month</span></p>
+        <p>${SEO_TERMS}</p>
         <ul>
-          <li>Keyword research, one new or improved page a month</li>
-          <li>Technical pass and Google Business Profile posts</li>
-          <li>Up to 1 hour of site changes a month</li>
-          <li>3-month first term, then 30 days&rsquo; notice</li>
+          <li>One new or improved page a month</li>
+          <li>Checks for problems and Google Business Profile posts</li>
+          <li>One local listing or link request a month</li>
         </ul>
       </div>
       <div class="lp-plan">
@@ -1406,9 +1356,10 @@ ${a.projects.map(k => projectCard(k)).join('\n')}
         <p class="lp-price">Included</p>
         <p>In every website I build, on every package.</p>
         <ul>
-          <li>Titles, descriptions, headings and schema</li>
-          <li>Sitemap submitted, Search Console in your name</li>
-          <li>Google Business Profile set up or cleaned up</li>
+          <li>Page titles, descriptions and headings</li>
+          <li>Behind-the-scenes details that help Google understand your site</li>
+          <li>Telling Google your site is ready, with Search Console in your name</li>
+          <li>Google Business Profile set up or tidied</li>
         </ul>
       </div>
       <div class="lp-plan">
@@ -1418,11 +1369,11 @@ ${a.projects.map(k => projectCard(k)).join('\n')}
         <ul>
           <li>A plain answer on whether the site can be worked with</li>
           <li>What is holding it back, in writing</li>
-          <li>No obligation to start the retainer</li>
+          <li>No obligation to start monthly SEO</li>
         </ul>
       </div>
     </div>
-    <p class="lp-small"><a href="pricing.html#seo-retainer">Full SEO Retainer terms</a> &middot; <a href="seo-services.html">Everything about my SEO services</a>.</p>
+    <p class="lp-small"><a href="pricing.html#seo">Full SEO terms</a> &middot; <a href="seo-services.html">Everything about my SEO services</a>.</p>
   </div>
 </section>
 

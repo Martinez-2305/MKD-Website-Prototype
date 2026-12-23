@@ -20,7 +20,7 @@
  * price, faq, links. See townSection() for the fields each one takes.
  */
 
-const LAUNCH = 'New Year launch price until 28 February 2027';
+import { until, SEO_TERMS, SEO_ASIDE } from './offer-terms.mjs';
 
 export const TOWN_PAGES = {
   /* ------------------------------------------------------------ EPSOM
@@ -44,15 +44,15 @@ export const TOWN_PAGES = {
         type: 'price', heading: 'What a website costs <em>for an Epsom business</em>',
         paragraphs: [
           'Every price is on the site, so you know the cost before we speak. The words on the page are written for you in all three packages, and the setup Google needs to find you is included.',
-          '<strong>Starter, £299</strong> (usually £499): a proven template styled to your brand, up to 5 pages, live in 2 to 3 weeks. Good for a new business that needs somewhere credible to send people.',
-          '<strong>Growth, £599</strong> (usually £999): a custom design with up to 10 pages, including pages for the parts of Epsom and Ewell you cover, planned from keyword research. A photo session at your business is included, and Epsom is on my doorstep.',
-          '<strong>Bookings &amp; Ordering, £1,197</strong> (' + LAUNCH + '): everything in Growth, plus bookings or online ordering with card payments.',
+          `<strong>Starter, ${until('starter')}</strong>: a simple design, styled to your brand, up to 5 pages, live in 2 to 3 weeks. Good for a new business that needs somewhere credible to send people.`,
+          `<strong>Growth, ${until('growth')}</strong>: custom designed, with up to 10 pages, including pages for the parts of Epsom and Ewell you cover, planned around what your customers type into Google.`,
+          `<strong>Bookings &amp; Ordering, ${until('bookings')}</strong>: everything in Growth, plus bookings or online ordering with card payments.`,
         ],
         asideTitle: 'Paying for it',
         aside: [
-          'Starter and Growth are 40% off for the first 5 bookings',
+          'New Year launch offer on all three packages until 28 February 2027',
           'Half to book, the rest at launch, or six interest-free monthly payments',
-          'Care Plan after launch: £20 a month, free for the first year on Growth',
+          'Domain, hosting and up to 1 hour of changes a month included for the first 12 months',
           'Not VAT registered, so there is nothing to add',
         ],
       },
@@ -72,13 +72,13 @@ export const TOWN_PAGES = {
       { type: 'faq', heading: 'Questions from<br><em>Epsom businesses</em>' },
       {
         type: 'links', groups: [
-          { heading: 'More for Epsom businesses', items: [['/', 'Web design in Epsom', 'My main page: everything I offer'], ['seo-epsom.html', 'SEO in Epsom', 'Ongoing local SEO, from £199 a month'], ['case-study-st-pauls-cleaning.html', 'St Paul&rsquo;s case study', 'The Epsom client in full']] },
+          { heading: 'More for Epsom businesses', items: [['/', 'Web design in Epsom', 'My main page: everything I offer'], ['seo-epsom.html', 'SEO in Epsom', 'Ongoing local SEO, from £150 a month'], ['case-study-st-pauls-cleaning.html', 'St Paul&rsquo;s case study', 'The Epsom client in full']] },
           { heading: 'Nearby towns', items: [['web-design-sutton.html', 'Web design in Sutton', 'Where C&amp;S Cleaning are based'], ['web-design-cheam.html', 'Web design in Cheam', 'Village businesses next door'], ['web-design-reigate.html', 'Web design in Reigate', 'Further into Surrey']] },
         ],
       },
     ],
     faqs: [
-      { q: 'Can we meet in person in Epsom?', a: 'Yes. I am based in Epsom, so I can come to you or meet somewhere in town. Most of the work still happens over phone and video, but the first call or the photo session can easily be in person.' },
+      { q: 'Can we meet in person in Epsom?', a: 'Yes. I am based in Epsom, so I can come to you or meet somewhere in town. Most of the work still happens over phone and video, but the first call can easily be in person.' },
       { q: 'Do you cover Ewell, Stoneleigh and Ashtead too?', a: 'Yes, and Tadworth, Epsom Downs and Leatherhead. On the Growth package, if you serve several of these, the site gets a page for each one you genuinely cover, written for the searches people make there.' },
       { q: 'Do you have a client in Epsom I can look at?', a: 'Yes: St Paul&rsquo;s Cleaning Services, an Epsom domestic cleaner. Their site brought in 10 enquiries in its first two months, and two became booked jobs. The case study and their live site are linked on this page.' },
     ],
@@ -198,7 +198,7 @@ export const TOWN_PAGES = {
 
   /* ------------------------------------------------------------ GUILDFORD */
   guildford: {
-    proof: 'Every price is on my pricing page before you get in touch: from £299 for a Starter site, with 40% off Starter and Growth for the first 5 bookings. <a href="pricing.html">See the prices</a>',
+    proof: `Every price is on my pricing page before you get in touch: Starter is ${until('starter')}, with the New Year launch offer on all three packages. <a href="pricing.html">See the prices</a>`,
     sections: [
       {
         type: 'cards', heading: 'Guildford customers <em>compare before they call</em>',
@@ -269,16 +269,16 @@ export const TOWN_PAGES = {
           ['Horley', 'Towards Gatwick, in the south of the borough'],
           ['Banstead', 'In the north, towards Epsom and Sutton'],
         ],
-        after: 'On the Growth package, pages for the areas you cover are planned from keyword research, so each one targets searches people actually make.',
+        after: 'On the Growth package, pages for the areas you cover are planned around what people type into Google, so each one targets searches people actually make.',
       },
       {
         type: 'price', heading: 'Prices, <em>before we speak</em>',
         paragraphs: [
-          'Starter is £299 and Growth is £599, both 40% off for the first 5 bookings. Bookings &amp; Ordering, for businesses that take bookings or payments online, is £1,197 at its ' + LAUNCH.replace('New Year launch price', 'New Year launch price,') + '.',
+          `Starter is ${until('starter')}. Growth is ${until('growth')}. Bookings &amp; Ordering, for businesses that take bookings or payments online, is ${until('bookings')}.`,
           'Any of them can be spread over six interest-free monthly payments, and I am not VAT registered.',
         ],
         asideTitle: 'In every package',
-        aside: ['The words on the page, written for you', 'The setup Google needs to find you', 'Your Google Business Profile set up or cleaned up', 'A walkthrough call when it goes live'],
+        aside: ['The words on the page, written for you', 'The setup Google needs to find you', 'Your Google Business Profile set up or cleaned up', 'Your domain, hosting and up to 1 hour of changes a month for the first 12 months', 'A walkthrough call when it goes live'],
       },
       { type: 'faq', heading: 'Reigate businesses<br><em>often ask</em>' },
       {
@@ -291,14 +291,14 @@ export const TOWN_PAGES = {
     faqs: [
       { q: 'My business runs on word of mouth. Is a website worth it?', a: 'Usually, yes. People who are recommended to you still check you online before they call, and a clear site turns more of those recommendations into enquiries. It also reaches people who search for what you do without a name in mind.' },
       { q: 'Do you cover Redhill, Horley and the rest of the borough?', a: 'Yes, and Merstham, Earlswood and Banstead. Most of the work runs over phone and video, and I can meet in person in Reigate if you prefer.' },
-      { q: 'How long until my site is live?', a: 'Two to three weeks on Starter, three to four on Growth and four to six on Bookings &amp; Ordering, once I have your deposit, the content call is done and I have your photos.' },
+      { q: 'How long until my site is live?', a: 'Two to three weeks on Starter, three to four on Growth and four to six on Bookings &amp; Ordering, once I have your deposit, the content call is done, and I have your photos and any logins I need.' },
     ],
     cta: { heading: 'Ready for people<br><em>who have not heard of you yet?</em>', line: 'Reigate, Redhill and the borough &middot; Prices on the site' },
   },
 
   /* ------------------------------------------------------------ WIMBLEDON */
   wimbledon: {
-    proof: 'Two of my clients work across Wimbledon: C&amp;S Cleaning look after blocks of flats here, and Deep Cleaning by Renata clean homes from Wimbledon to Barnes. <a href="portfolio.html">See their sites</a>',
+    proof: 'Two of my clients work in Wimbledon, though neither is based there: C&amp;S Cleaning look after blocks of flats here, and Deep Cleaning by Renata clean homes from Wimbledon to Barnes. <a href="portfolio.html">See their sites</a>',
     sections: [
       {
         type: 'areas', heading: 'Wimbledon is <em>several places at once</em>',
@@ -347,8 +347,8 @@ export const TOWN_PAGES = {
     ],
     faqs: [
       { q: 'Do you cover Raynes Park, Morden and the rest of Merton?', a: 'Yes, along with Wimbledon Park, South Wimbledon and Colliers Wood. If you serve several of these, the Growth package gives each one its own page.' },
-      { q: 'Do you have clients in Wimbledon?', a: 'Two of my clients work here. Deep Cleaning by Renata clean homes across Wimbledon, Putney, Richmond and Barnes, and C&amp;S Cleaning Services look after communal areas in blocks of flats in Wimbledon. Both sites are on my portfolio page.' },
-      { q: 'Can my site take bookings?', a: 'Yes. The Bookings &amp; Ordering package adds online booking with card payments, at £1,197 (' + LAUNCH + ').' },
+      { q: 'Do you have clients in Wimbledon?', a: 'Two of my clients work in Wimbledon, though neither is based there. Deep Cleaning by Renata clean homes in the area, and C&amp;S Cleaning Services look after communal areas in blocks of flats. Both sites are on my portfolio page.' },
+      { q: 'Can my site take bookings?', a: `Yes. The Bookings &amp; Ordering package adds online booking with card payments, at ${until('bookings')}.` },
     ],
     cta: { heading: 'A business in Wimbledon<br><em>or anywhere in Merton?</em>', line: 'I can meet in person in Wimbledon &middot; Prices on the site' },
   },
@@ -356,7 +356,7 @@ export const TOWN_PAGES = {
   /* ------------------------------------------------------------ BYFLEET
      SEO-led page: it ranks for "seo west byfleet". */
   byfleet: {
-    proof: 'Local SEO from £199 a month, with a report every month showing what was done and what it changed. <a href="seo-services.html">How my SEO works</a>',
+    proof: 'Local SEO from £150 a month, with a report every month showing what was done and what it changed. <a href="seo-services.html">How my SEO works</a>',
     sections: [
       {
         type: 'searches', heading: 'What people in the Byfleets <em>actually search for</em>',
@@ -371,12 +371,12 @@ export const TOWN_PAGES = {
       {
         type: 'seo', heading: 'Local SEO <em>for the Byfleets</em>',
         paragraphs: [
-          'Local SEO is a list of practical jobs: making sure Google understands what you do and where, building pages that answer the searches above, keeping your Google Business Profile complete and active, and fixing anything technical that stops pages being found.',
-          'On the SEO Retainer I do that every month: I look at which searches your site appears for, write or improve one page where it will help most, check the site for problems, post to your Google Business Profile, and send you a short report you can read in two minutes.',
+          'Local SEO is a list of practical jobs: making sure Google understands what you do and where, building pages that answer the searches above, keeping your Google Business Profile complete and active, and fixing problems, such as slow pages or broken links, that stop pages being found.',
+          'With monthly SEO I do that every month. The first month is research into the searches above, checks on your site and one existing page improved. After that, I add a new page or improve one where it will help most, check for problems, post to your Google Business Profile, add one local listing or link request, and send you a short report you can read in two minutes.',
           '<strong>I do not promise a position on Google</strong>, because nobody outside Google controls that. I promise the work, and if a month passes without it, you do not pay for that month.',
         ],
-        asideTitle: 'The SEO Retainer',
-        aside: ['£199 a month, no VAT added', 'A 3-month first term, then monthly with 30 days&rsquo; notice', 'Up to an hour of site changes each month', 'Got a site I did not build? A free audit comes first'],
+        asideTitle: 'Get found on Google (SEO)',
+        aside: SEO_ASIDE,
       },
       {
         type: 'areas', heading: 'Where I help <em>around the Byfleets</em>',
@@ -400,9 +400,9 @@ export const TOWN_PAGES = {
     faqs: [
       { q: 'Is Byfleet big enough for SEO to be worth it?', a: 'It depends on your business more than the size of the village. If people search for what you do in Byfleet, West Byfleet or nearby, being found for those searches is worth having. I look at real search data before recommending anything, and if the monthly plan is not worth it for you, I will say so.' },
       { q: 'Do you cover West Byfleet as well as Byfleet?', a: 'Yes. They are separate villages and people search for them separately, so if you serve both, your site should target both rather than blurring them into one.' },
-      { q: 'Can you do SEO on a website someone else built?', a: 'Yes, after a free audit. I will tell you plainly whether the site can be worked with. If it can, the retainer is the same £199 a month; if it is holding you back, I will recommend a rebuild instead.' },
+      { q: 'Can you do SEO on a website someone else built?', a: `Yes, after a free audit. I will tell you plainly whether the site can be worked with; if it is holding you back, I will recommend a rebuild instead. ${SEO_TERMS}` },
     ],
-    cta: { heading: 'Want to be found<br><em>in Byfleet and West Byfleet?</em>', line: 'A free look at where you stand now &middot; £199 a month if we go ahead' },
+    cta: { heading: 'Want to be found<br><em>in Byfleet and West Byfleet?</em>', line: 'A free look at where you stand now &middot; From £150 a month if we go ahead' },
   },
 
   /* ------------------------------------------------------------ WOKING */
@@ -423,18 +423,18 @@ export const TOWN_PAGES = {
         type: 'prose', heading: 'A borough of <em>villages as well as a town</em>',
         paragraphs: [
           'Woking is more than the town centre around Victoria Place and the Peacocks. Most of the borough lives in places like Horsell, Knaphill, St Johns, Goldsworth Park, Sheerwater and Old Woking, and people search for those names.',
-          'For a business that covers several of them, the Growth package adds a page for each area you genuinely serve, planned from keyword research. A page per village with only the name changed would not help, so each one says something real about the work you do there.',
+          'For a business that covers several of them, the Growth package adds a page for each area you genuinely serve, planned around what people in each place type into Google. A page per village with only the name changed would not help, so each one says something real about the work you do there.',
         ],
       },
       {
         type: 'seo', heading: 'Ongoing SEO <em>for Woking businesses</em>',
         paragraphs: [
-          'A new website gets the setup right. Staying visible takes regular work, and that is what the SEO Retainer is for. Each month I check which Woking searches your site turns up for, add or improve the page most likely to bring in enquiries, fix anything broken or slow, and keep your Google Business Profile active.',
+          'A new website gets the setup right. Staying visible takes regular work, and that is what monthly SEO is for. Each month I check which Woking searches your site turns up for, add or improve the page most likely to bring in enquiries, fix anything broken or slow, keep your Google Business Profile active, and add one local listing or link request.',
           'You get a short monthly report: clicks, enquiries and what I am doing next. I will not guarantee a ranking, but I do guarantee the work: miss a month and it is free.',
           'More on how it works: <a href="seo-services.html">my local SEO services</a>, or nearby, <a href="web-design-byfleet.html">local SEO in Byfleet and West Byfleet</a>.',
         ],
         asideTitle: 'At a glance',
-        aside: ['£199 a month, not VAT registered', 'First term 3 months, then rolling with 30 days&rsquo; notice', 'An hour of site changes a month included', 'Free audit for a site I did not build'],
+        aside: SEO_ASIDE,
       },
       {
         type: 'checklist', heading: 'Example: <em>a Woking plumber</em>',
@@ -458,8 +458,8 @@ export const TOWN_PAGES = {
     ],
     faqs: [
       { q: 'Do you work with businesses across the Borough of Woking?', a: 'Yes, including Horsell, Knaphill, St Johns, Sheerwater, Byfleet and West Byfleet. Most of the work happens over phone and video, and I can meet in person in Woking if you would rather.' },
-      { q: 'Should my site have a page for every village I cover?', a: 'Only for the ones you genuinely serve and can say something useful about. A page per village with the name swapped is thin content, and Google treats it that way. I plan these pages from keyword research, so each one targets searches people actually make.' },
-      { q: 'Do you offer ongoing SEO for Woking businesses?', a: 'Yes. The SEO Retainer is £199 a month, with a 3-month first term and then 30 days&rsquo; notice. Each month: a look at your search data, one new or improved page, technical checks, Google Business Profile posts and a report. If a month passes without that work, that month is free.' },
+      { q: 'Should my site have a page for every village I cover?', a: 'Only for the ones you genuinely serve and can say something useful about. A page per village with the name swapped is thin content, and Google treats it that way. I plan these pages around what people actually type into Google, so each one targets real searches.' },
+      { q: 'Do you offer ongoing SEO for Woking businesses?', a: `Yes. ${SEO_TERMS} Each month: a look at your search data, one new or improved page, checks for problems, Google Business Profile posts, a local listing or link request, and a report. If a month passes without that work, that month is free.` },
     ],
     cta: { heading: 'Woking or one of<br><em>its villages?</em>', line: 'Websites and local SEO &middot; Prices on the site &middot; I can meet in Woking' },
   },
@@ -498,12 +498,12 @@ export const TOWN_PAGES = {
       {
         type: 'seo', heading: 'Local SEO <em>in Kingston upon Thames</em>',
         paragraphs: [
-          'Getting found in Kingston upon Thames takes more than one good page. On the SEO Retainer, every month I look at the searches your site is appearing for across the borough, publish or rewrite the page with the best chance of bringing in work, run checks for anything broken or slow, and post to your Google Business Profile.',
+          'Getting found in Kingston upon Thames takes more than one good page. With monthly SEO, every month I look at the searches your site is appearing for across the borough, publish or rewrite the page with the best chance of bringing in work, run checks for anything broken or slow, and post to your Google Business Profile. Each month also brings one local directory listing, or one request for a link from a relevant local website.',
           'The monthly report shows what was done and what it changed, in plain terms. Nobody can promise you a place on Google, and I do not; if I miss a month&rsquo;s work, that month costs nothing.',
           'See <a href="seo-services.html">my local SEO services</a>, or nearby, <a href="web-design-surbiton.html">local SEO in Surbiton</a>.',
         ],
-        asideTitle: 'The retainer in short',
-        aside: ['£199 a month, with nothing added for VAT', '3 months to start, then 30 days&rsquo; notice', 'Up to 1 hour of changes to your site a month', 'A free audit first if I did not build your site'],
+        asideTitle: 'Monthly SEO in short',
+        aside: SEO_ASIDE,
       },
       { type: 'faq', heading: 'Questions from<br><em>Kingston businesses</em>' },
       {
@@ -516,7 +516,7 @@ export const TOWN_PAGES = {
     faqs: [
       { q: 'Do you cover Surbiton, New Malden and the rest of the borough?', a: 'Yes, across the Royal Borough of Kingston upon Thames, including Norbiton, Tolworth and Chessington, and into Richmond and Wimbledon. Most of the work runs over phone and video, and I can meet in Kingston if you prefer.' },
       { q: 'Should my site say &ldquo;Kingston&rdquo; or &ldquo;Kingston upon Thames&rdquo;?', a: 'Both, naturally. People search with the full name as well as the short one, so the site should use the full name where it reads well, such as in headings and your Google Business Profile, and name the parts of the borough you cover.' },
-      { q: 'Do you offer ongoing SEO for Kingston upon Thames businesses?', a: 'Yes, on the SEO Retainer at £199 a month: a monthly review of your search data, one new or improved page, checks for problems, Google Business Profile posts and a short report. The first term is 3 months, then 30 days&rsquo; notice.' },
+      { q: 'Do you offer ongoing SEO for Kingston upon Thames businesses?', a: `Yes. ${SEO_TERMS} Each month: a review of your search data, one new or improved page, checks for problems, Google Business Profile posts, a local listing or link request, and a short report.` },
     ],
     cta: { heading: 'A business in<br><em>Kingston upon Thames?</em>', line: 'Websites and local SEO across the Royal Borough &middot; Prices on the site' },
   },
@@ -554,12 +554,12 @@ export const TOWN_PAGES = {
       {
         type: 'seo', heading: 'Local SEO <em>in Richmond upon Thames</em>',
         paragraphs: [
-          'People search for SEO help here by name: &ldquo;SEO Richmond&rdquo;, &ldquo;SEO services Richmond&rdquo;, &ldquo;SEO Richmond upon Thames&rdquo;. If your own customers search the same way for what you sell, that is what the SEO Retainer is for.',
-          'Every month I review how your site is doing in search, write a new page or improve one that is close to bringing in work, check for technical problems, and keep your Google Business Profile up to date with posts and reviews. You get a short report on what changed.',
+          'People search for SEO help here by name: &ldquo;SEO Richmond&rdquo;, &ldquo;SEO services Richmond&rdquo;, &ldquo;SEO Richmond upon Thames&rdquo;. If your own customers search the same way for what you sell, that is what monthly SEO is for.',
+          'Every month I review how your site is doing in search, write a new page or improve one that is close to bringing in work, check for problems such as slow pages and broken links, add one local listing or link request, and keep your Google Business Profile up to date with posts and reviews. You get a short report on what changed.',
           'There is no ranking guarantee, from me or anyone honest. The guarantee is the work: if I miss a month, you do not pay for it. <a href="seo-services.html">More on my local SEO</a>, or see <a href="web-design-kingston.html">web design in Kingston upon Thames</a> next door.',
         ],
         asideTitle: 'What it costs',
-        aside: ['£199 a month; I am not VAT registered', 'First 3 months, then monthly with 30 days&rsquo; notice', 'Up to an hour of website changes included', 'Free audit for websites I did not build'],
+        aside: SEO_ASIDE,
       },
       { type: 'faq', heading: 'Richmond businesses<br><em>ask me</em>' },
       {
@@ -572,14 +572,14 @@ export const TOWN_PAGES = {
     faqs: [
       { q: 'Is a Google Business Profile more important than a website?', a: 'For shops, cafés and restaurants, they matter about equally, and they work best when they agree. I set up or tidy your profile as part of every website, and on its own it costs £149.' },
       { q: 'Do you cover Twickenham, Kew and the rest of the borough?', a: 'Yes, including Teddington, Ham, Barnes and East Sheen. Most of the work runs over phone and video, and I can meet in person in Richmond if you prefer.' },
-      { q: 'Do you offer ongoing SEO for Richmond businesses?', a: 'Yes. The SEO Retainer is £199 a month after a 3-month first term, then 30 days&rsquo; notice: search data reviewed, one new or improved page, technical checks, Google Business Profile posts and a short monthly report.' },
+      { q: 'Do you offer ongoing SEO for Richmond businesses?', a: `Yes. ${SEO_TERMS} Each month: search data reviewed, one new or improved page, checks for problems, Google Business Profile posts, a local listing or link request, and a short report.` },
     ],
     cta: { heading: 'Richmond, Kew<br><em>or Twickenham?</em>', line: 'Websites, Google Business Profiles and local SEO &middot; Prices on the site' },
   },
 
   /* ------------------------------------------------------------ SURBITON */
   surbiton: {
-    proof: 'Websites from £299, with the words written for you and the setup Google needs included. <a href="pricing.html">See the packages</a>',
+    proof: 'Websites from £349 with the New Year launch offer, with the words written for you and the setup Google needs included. <a href="pricing.html">See the packages</a>',
     sections: [
       {
         type: 'prose', heading: 'Where Surbiton <em>and Kingston overlap</em>',
@@ -599,17 +599,17 @@ export const TOWN_PAGES = {
       {
         type: 'seo', heading: 'Local SEO <em>in Surbiton</em>',
         paragraphs: [
-          'The website gives you the groundwork. To keep moving up for Surbiton searches, the SEO Retainer adds monthly work: I review your Google Search Console and Bing data, publish one new page or rewrite an existing one where it will help most, check the site for problems, and keep your Google Business Profile active.',
+          'The website gives you the groundwork. To keep moving up for Surbiton searches, monthly SEO adds regular work: I review Google&rsquo;s free tool showing how people find your site (Search Console), publish one new page or improve an existing one where it will help most, check the site for problems, add one local listing or link request, and keep your Google Business Profile active.',
           'Each month you get a short report on clicks, enquiries and what is next. I do not promise rankings, because nobody outside Google controls them. I promise the work, and a month without it is a month you do not pay for.',
           '<a href="seo-services.html">More about my local SEO services</a>.',
         ],
-        asideTitle: 'The SEO Retainer at a glance',
-        aside: ['£199 a month, and I am not VAT registered', 'A 3-month first term, then rolling monthly with 30 days&rsquo; notice', 'Up to 1 hour of site changes a month included', 'Free audit first for a site I did not build'],
+        asideTitle: 'Monthly SEO at a glance',
+        aside: SEO_ASIDE,
       },
       { type: 'faq', heading: 'Questions from<br><em>Surbiton businesses</em>' },
       {
         type: 'links', groups: [
-          { heading: 'Related', items: [['pricing.html', 'Packages and prices', 'From £299'], ['web-design-for-trades.html', 'Websites for trades', 'Quote-ready sites for local trades']] },
+          { heading: 'Related', items: [['pricing.html', 'Packages and prices', 'From £349'], ['web-design-for-trades.html', 'Websites for trades', 'Quote-ready sites for local trades']] },
           { heading: 'The rest of the borough', items: [['web-design-kingston.html', 'Web design in Kingston upon Thames', 'The town centre and beyond'], ['web-design-richmond.html', 'Web design in Richmond', 'Up the river']] },
         ],
       },
@@ -617,8 +617,8 @@ export const TOWN_PAGES = {
     faqs: [
       { q: 'Should my site target Surbiton or Kingston?', a: 'The areas you genuinely serve. If that is both, the site can cover both with separate pages on the Growth package, each written for the searches people make there.' },
       { q: 'Do you cover Tolworth, Berrylands and the Dittons?', a: 'Yes, and Long Ditton, Thames Ditton and the rest of the Royal Borough. I can meet in person in Surbiton if you prefer, though most of the work runs over phone and video.' },
-      { q: 'Do you offer ongoing SEO for Surbiton businesses?', a: 'Yes. The SEO Retainer is £199 a month: a monthly review of your search data, one new or improved page, a technical pass, Google Business Profile posts and review management, and a report. The first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. <a href="seo-services.html">More about local SEO</a>.' },
+      { q: 'Do you offer ongoing SEO for Surbiton businesses?', a: `Yes. ${SEO_TERMS} Each month: a review of your search data, one new or improved page, checks for problems, Google Business Profile posts and help with reviews, a local listing or link request, and a report. <a href="seo-services.html">More about local SEO</a>.` },
     ],
-    cta: { heading: 'An independent<br><em>in Surbiton?</em>', line: 'From £299 &middot; The words written for you &middot; One person from start to finish' },
+    cta: { heading: 'An independent<br><em>in Surbiton?</em>', line: 'From £349 until 28 February 2027 &middot; The words written for you &middot; One person from start to finish' },
   },
 };

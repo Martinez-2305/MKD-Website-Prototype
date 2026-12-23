@@ -1,6 +1,9 @@
 /* MartKam Digital: cookie consent, Google Analytics 4 and Microsoft Clarity.
  *
- * Nothing loads until the visitor presses "Accept". "Reject" is just as
+ * Consent covers analytics and advertising measurement (Google Ads conversions:
+ * ad_storage and ad_user_data). Ad personalisation always stays denied.
+ *
+ * Nothing loads, and nothing is sent, until the visitor presses "Accept". "Reject" is just as
  * prominent, and "Cookie settings" (added to every footer) lets them change
  * their mind at any time; withdrawing deletes the analytics cookies and stops
  * further tracking. The choice itself is kept in localStorage, which is
@@ -17,10 +20,9 @@
   var GA4_ID = 'G-6CDVY5X27E';  // GA4 Measurement ID
   var CLARITY_ID = '';  // Microsoft Clarity project ID, e.g. 'abcd1234ef'
 
-  var KEY = 'mk-consent-v1';
-  // The banner names only the tools that are switched on.
-  var TOOL_LIST = [GA4_ID && 'Google Analytics', CLARITY_ID && 'Microsoft Clarity'].filter(Boolean);
-  var TOOLS = TOOL_LIST.join(' and '), TOOL_COUNT = TOOL_LIST.length;
+  // v2: consent now covers advertising measurement, so anyone who accepted
+  // analytics only under v1 is asked again.
+  var KEY = 'mk-consent-v2';
   var ACCEPT = 'accepted', REJECT = 'rejected';
   if (!GA4_ID && !CLARITY_ID) return;
 
@@ -34,8 +36,8 @@
     if (GA4_ID) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
-      // Analytics only: advertising storage and ad personalisation stay off.
-      window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      // Set only after Accept: analytics and advertising measurement on, ad personalisation off.
+      window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });
       window.gtag('js', new Date());
       window.gtag('config', GA4_ID);
       var g = document.createElement('script');
@@ -49,19 +51,19 @@
       c.async = true;
       c.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(CLARITY_ID);
       document.head.appendChild(c);
-      // Tell Clarity the visitor consented (analytics yes, advertising no).
-      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+      // Tell Clarity the visitor consented to analytics and advertising measurement.
+      window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
     }
   }
 
-  // Delete GA4 and Clarity cookies on this host and the parent domain.
+  // Delete GA4, Google Ads (_gcl) and Clarity cookies on this host and the parent domain.
   function clearCookies() {
     var host = location.hostname, parts = host.split('.');
     var domains = ['', host, '.' + host];
     if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
-      if (!/^(_ga|_gid|_gat|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM)/.test(name)) return;
+      if (!/^(_ga|_gid|_gat|_gcl|_clck|_clsk|CLID|ANONCHK|MR|MUID|SM)/.test(name)) return;
       domains.forEach(function (d) {
         document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
       });
@@ -78,7 +80,7 @@
       banner.setAttribute('role', 'region');
       banner.setAttribute('aria-label', 'Cookie choices');
       banner.innerHTML =
-        '<p class="cc-text"><strong>Can I use analytics cookies?</strong> With your permission, ' + TOOLS + ' show' + (TOOL_COUNT === 1 ? 's' : '') + ' me how people use this site, so I can improve it. Nothing loads unless you accept. <a href="privacy-policy.html#cookies">Cookie policy</a></p>' +
+        '<p class="cc-text"><strong>Can I use analytics and advertising measurement cookies?</strong> With your permission, Google tools show me how people use this site and which of my adverts lead to enquiries, so I can improve both. They are never used to personalise ads. Nothing loads unless you accept. <a href="privacy-policy.html#cookies">Cookie policy</a></p>' +
         '<div class="cc-btns"><button type="button" class="cc-btn" data-cc="reject">Reject</button><button type="button" class="cc-btn" data-cc="accept">Accept</button></div>';
       document.body.appendChild(banner);
       banner.addEventListener('click', function (e) {

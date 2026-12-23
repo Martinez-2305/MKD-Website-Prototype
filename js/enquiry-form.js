@@ -5,6 +5,11 @@
  * Formspree endpoint, and a hidden form_source field tells you in the email
  * which form and page an enquiry came from.
  *
+ * Campaign details: gclid, utm_source and utm_campaign are read from the
+ * current page address and added as hidden fields, so they show in the
+ * Formspree email. They are never stored (no cookies, no localStorage); if the
+ * visitor moves to another page first, they are simply not sent.
+ *
  * Submits in place, and only shows success once Formspree confirms it
  * accepted the enquiry. Without JS each form still posts the normal way.
  *
@@ -24,7 +29,24 @@
     } catch (e) {}
   }
 
+  // gclid / utm_* from this page's address, added to every enquiry form
+  const CAMPAIGN_KEYS = ['gclid', 'utm_source', 'utm_campaign'];
+  function addCampaignFields(form) {
+    let params;
+    try { params = new URLSearchParams(location.search); } catch (e) { return; }
+    CAMPAIGN_KEYS.forEach(key => {
+      const value = (params.get(key) || '').trim().slice(0, 200);
+      if (!value || form.elements.namedItem(key)) return;
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = value;
+      form.appendChild(input);
+    });
+  }
+
   function setup(form) {
+    addCampaignFields(form);
     form.noValidate = true; // our messages replace the browser's bubbles
 
     const card     = form.closest('.hf-card') || form.parentNode;
