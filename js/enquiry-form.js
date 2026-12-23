@@ -143,6 +143,8 @@
           if (res.ok && data.ok !== false) {
             // accepted: swap the form for the confirmation
             track('enquiry_form_submit_success', formId, { enquiry_type: fields.service.value });
+            setSending(false);
+            form.reset();
             form.hidden = true;
             if (desc) desc.hidden = true;
             success.hidden = false;

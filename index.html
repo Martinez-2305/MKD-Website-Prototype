@@ -510,6 +510,8 @@ main section[id], #prices { scroll-margin-top:72px; }
 .hf-card h2, .hf-card h3 { font-family:var(--head); font-weight:800; font-size:1.375rem; line-height:1.3; letter-spacing:-0.01em; margin-bottom:8px; }
 .hf-desc { font-size:0.9375rem; line-height:1.6; color:var(--ink-muted); margin-bottom:22px; }
 .hf-card form { display:flex; flex-direction:column; gap:16px; }
+/* display:flex above would otherwise beat the hidden attribute after a successful send */
+.hf-card form[hidden] { display:none; }
 .hf-field { display:flex; flex-direction:column; gap:6px; }
 .hf-field label { font-size:0.875rem; font-weight:600; }
 .hf-opt { font-weight:400; color:var(--ink-muted); }
