@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { TOWNS } from './location-content.mjs';
 import { SEO_AREAS } from './seo-area-content.mjs';
 import { TOWN_PAGES } from './town-sections.mjs';
-import { PRICE_SENTENCE, SEO_NAME, SEO_TERMS, SEO_MONTHLY, OFFER_END_ISO } from './offer-terms.mjs';
+import { PRICE_SENTENCE, SEO_NAME, SEO_TERMS, SEO_MONTHLY, OFFER_END, OFFER_END_ISO } from './offer-terms.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://www.martkamdigital.com';
@@ -211,7 +211,7 @@ ${SEO_DROP(active === 'seo')}
     <a href="pricing.html" class="tl-item">Pricing</a>
     <a href="/#contact" class="tl-item">Contact</a>
   </div>
-  <a href="#enquire" class="nav-cta">Start your project</a>
+  <a href="#enquire" class="nav-cta">Get a free quote</a>
   <button class="ham-btn" id="hamBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
     <span></span><span></span><span></span>
   </button>
@@ -228,7 +228,7 @@ ${SEO_DROP(active === 'seo')}
 ${SEO_MOB}
     <a href="pricing.html" class="mob-item">Pricing</a>
     <a href="/#contact" class="mob-item">Contact</a>
-    <a href="#enquire" class="mob-cta">Start your project</a>
+    <a href="#enquire" class="mob-cta">Get a free quote</a>
   </div>
 </div>
 `;
@@ -329,6 +329,11 @@ document.querySelectorAll('.faq-btn').forEach(btn => {
 <script src="js/consent.js" defer></script>
 <script src="js/enquiry-form.js" defer></script>`;
 
+/* Under the hero button on town and SEO pages: a free audit (preselects the
+   form option) and the phone number. Taps on tel: links are reported to GA4 by
+   js/consent.js, only once cookies are accepted. */
+const heroAlt = `      <p class="hero-alt"><a href="#enquire" data-preselect="Free website audit">Already have a website? Get a free audit.</a><span class="hero-alt-sep" aria-hidden="true">&middot;</span><a href="tel:+447456848388">Or call 07456 848388</a></p>`;
+
 /* The short enquiry form: identical everywhere; form_source says where it was sent from. */
 const enquiryCard = (formId, subject, source) => `    <div class="hf-card" id="enquire">
       <h2 id="hf-title">Tell me about your project</h2>
@@ -359,6 +364,7 @@ const enquiryCard = (formId, subject, source) => `    <div class="hf-card" id="e
           <label for="hf-service">What do you need help with?</label>
           <select name="service" id="hf-service" required aria-describedby="hf-service-error">
             <option value="" disabled selected>Please choose&hellip;</option>
+            <option>Free website audit</option>
             <option>New website</option>
             <option>Website redesign</option>
             <option>Bookings or ordering website</option>
@@ -635,8 +641,10 @@ ${navBlock(t.focus === 'seo' ? 'seo' : '')}
       <p class="lp-crumbs"><a href="/">Home</a><span aria-hidden="true">&rsaquo;</span><a href="/#areas">Areas I cover</a><span aria-hidden="true">&rsaquo;</span>${t.crumb}</p>
       <h1>${t.h1}</h1>
       <p class="lp-benefit">${t.benefit}</p>
+      <p class="hero-offer"><a href="${X.sections.some(s => s.id === 'prices' || s.type === 'price') ? '#prices' : 'pricing.html'}"><strong>New Year offer:</strong> websites from £349 until ${OFFER_END}, with your domain and hosting included for 12 months.</a></p>
       <p class="hero-lede">${t.heroCopy}</p>
-      <a href="#enquire" class="btn-hero-primary hero-jump">Start your project</a>
+      <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
+${heroAlt}
       <div class="hero-trust">
         <div class="hero-by">
           <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital" class="hero-by-photo">
@@ -663,7 +671,7 @@ ${X.sections.map((sec, i) => townSection(sec, i, faqs)).join('\n\n')}
 <section class="cta-banner">
   <h2>${X.cta.heading}</h2>
   <p>${X.cta.line}</p>
-  <a href="#enquire" class="btn-cta">Start your project</a>
+  <a href="#enquire" class="btn-cta">Get a free quote</a>
 </section>
 
 </main>
@@ -943,7 +951,8 @@ ${navBlock('seo')}
       <h1>Local SEO services for small businesses</h1>
       <p class="lp-benefit">More of the people searching for what you do, finding your business rather than someone else&rsquo;s.</p>
       <p class="hero-lede">I research what your customers type into Google, then build and improve the pages that answer those searches, month after month. You see exactly what was done and what it changed. I&rsquo;m based in Epsom, and I can work with businesses anywhere in the UK by phone and video.</p>
-      <a href="#enquire" class="btn-hero-primary hero-jump">Start your project</a>
+      <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
+${heroAlt}
       <div class="hero-trust">
         <div class="hero-by">
           <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital" class="hero-by-photo">
@@ -1131,7 +1140,7 @@ ${SEO_FAQS.map((f, i) => `        <div class="faq-item">
 <section class="cta-banner">
   <h2>Tell me about<br><em>your business and your area.</em></h2>
   <p>Free audit for existing sites &middot; Prices published &middot; One person doing the work</p>
-  <a href="#enquire" class="btn-cta">Start your project</a>
+  <a href="#enquire" class="btn-cta">Get a free quote</a>
 </section>
 
 </main>
@@ -1258,7 +1267,8 @@ ${navBlock('seo')}
       <h1>${a.h1}</h1>
       <p class="lp-benefit">${a.benefit}</p>
       <p class="hero-lede">${a.heroCopy}</p>
-      <a href="#enquire" class="btn-hero-primary hero-jump">Start your project</a>
+      <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
+${heroAlt}
       <div class="hero-trust">
         <div class="hero-by">
           <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital" class="hero-by-photo">
@@ -1429,7 +1439,7 @@ ${others.map(([h, l]) => `          <li><a href="${h}">${l}</a></li>`).join('\n'
 <section class="cta-banner">
   <h2>Tell me about<br><em>your ${a.town} business.</em></h2>
   <p>Free audit for existing sites &middot; Prices published &middot; One person doing the work</p>
-  <a href="#enquire" class="btn-cta">Start your project</a>
+  <a href="#enquire" class="btn-cta">Get a free quote</a>
 </section>
 
 </main>
