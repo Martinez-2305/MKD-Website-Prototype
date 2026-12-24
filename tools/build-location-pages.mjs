@@ -121,6 +121,15 @@ const PROJECTS = {
     attrib: 'Renata &middot; Owner',
     links: [{ href: 'https://deepcleaningbyrenata.co.uk/', label: 'Visit the live site', ext: true }],
   },
+  amica: {
+    name: 'Amica Café',
+    sector: 'Café',
+    where: 'Upton, Northampton',
+    img: 'work-amica',
+    alt: 'Home page of the Amica Café website',
+    brief: 'A new café run by two friends, Anna and Anita, serving breakfast, lunch and fresh crepes. The site shows the full menu with prices and allergens, opening hours and directions, and the café&rsquo;s Google reviews, with a private hire page where groups can send an enquiry or call.',
+    links: [{ href: 'https://www.amicacafe.co.uk/', label: 'Visit the live site', ext: true }],
+  },
   talkingtv: {
     name: 'Talking TV',
     sector: 'Film &amp; television reviews',
