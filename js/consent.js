@@ -80,7 +80,7 @@
       banner.setAttribute('role', 'region');
       banner.setAttribute('aria-label', 'Cookie choices');
       banner.innerHTML =
-        '<p class="cc-text"><strong>Can I use analytics and advertising measurement cookies?</strong> With your permission, Google tools show me how people use this site and which of my adverts lead to enquiries, so I can improve both. They are never used to personalise ads. Nothing loads unless you accept. <a href="privacy-policy.html#cookies">Cookie policy</a></p>' +
+        '<p class="cc-text"><strong>Can I use Google cookies to see how people use this site and which adverts lead to enquiries?</strong> Nothing loads unless you accept. <a href="privacy-policy.html#cookies">Cookie policy</a></p>' +
         '<div class="cc-btns"><button type="button" class="cc-btn" data-cc="reject">Reject</button><button type="button" class="cc-btn" data-cc="accept">Accept</button></div>';
       document.body.appendChild(banner);
       banner.addEventListener('click', function (e) {

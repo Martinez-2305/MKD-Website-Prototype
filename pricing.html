@@ -609,6 +609,8 @@ body > footer {
 .pr-grid--three{grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
 .pr-card{position:relative;}
 .pr-card-badge{position:absolute;top:-11px;left:36px;background:var(--red);color:#fff;font-size:0.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 13px;border-radius:100px;white-space:nowrap;}
+/* 320px phones: the badge was 2px wider than the screen */
+@media (max-width:359px){ .pr-card-badge{left:16px !important;letter-spacing:0.5px;padding:5px 11px;} }
 .pr-card-plus{font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-light);margin:2px 0 12px;}
 .pr-sub{font-family:var(--sans);font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--red-text);margin:34px 0 16px;}
 .pr-steps{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:14px;margin-top:28px;}
