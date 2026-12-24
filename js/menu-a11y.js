@@ -16,7 +16,7 @@ document.addEventListener('click', function (e) {
   document.documentElement.classList.add('cv-all');
   e.preventDefault();
   if (location.hash !== hash) history.pushState(null, '', hash);
-  var go = function (smooth) { target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); };
+  var go = function (smooth) { target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' }); };
   // let the mobile menu close (it locks page scrolling while open) before scrolling
   setTimeout(function () {
     void document.body.offsetHeight;
@@ -30,6 +30,31 @@ document.addEventListener('click', function (e) {
     else setTimeout(fix, 1200);
   }, 0);
 }, true);
+
+// Arriving from another page with a hash (/#contact, /#enquire): the browser
+// scrolls before off-screen sections are laid out, so it stops short. Render
+// everything (cv-all), then correct the position as layout settles, unless the
+// visitor has started scrolling themselves.
+(function () {
+  if (location.hash.length < 2) return;
+  var target;
+  try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+  if (!target) return;
+  document.documentElement.classList.add('cv-all');
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true });
+  });
+  var fix = function () {
+    if (moved) return;
+    var margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    // 'instant': the site sets scroll-behavior:smooth, which would animate the whole page length
+    if (Math.abs(target.getBoundingClientRect().top - margin) > 4) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  };
+  requestAnimationFrame(function () { fix(); requestAnimationFrame(fix); });
+  [150, 400].forEach(function (ms) { setTimeout(fix, ms); });
+  window.addEventListener('load', function () { fix(); setTimeout(fix, 250); setTimeout(fix, 800); });
+})();
 
 (function () {
   var btn = document.getElementById('hamBtn');

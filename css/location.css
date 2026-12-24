@@ -314,6 +314,8 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
 /* ENQUIRY FORM: cream card, dark text (same as the homepage) */
 /* sector pages: the form in its own section, centred */
 .sector-enquire .hf-card { max-width:600px; margin:0 auto; border:1px solid rgba(245,234,234,0.14); }
+/* jump targets clear the fixed 68px top bar */
+main section[id] { scroll-margin-top:72px; }
 .hf-card { background:var(--ivory); color:var(--ivory-ink); border-radius:18px; padding:26px 28px 22px; scroll-margin-top:84px; }
 .hf-card h2 { font-family:var(--serif); font-size:1.45rem; font-weight:400; line-height:1.2; color:var(--ivory-ink); margin-bottom:6px; }
 .hf-desc { font-size:0.86rem; color:var(--ivory-muted); line-height:1.55; margin-bottom:14px; }
