@@ -448,6 +448,10 @@ body > nav {
 .srv-extra { margin-top:28px; display:flex; flex-direction:column; gap:8px; color:var(--ink-muted); font-size:0.9375rem; }
 .srv-extra a { color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:#D4D4D8; text-underline-offset:3px; }
 .srv-extra a:hover { text-decoration-color:var(--red-on-light); }
+/* Services sits on the dark raised background: light text and links */
+.sec--raised .srv p, .sec--raised .srv-extra { color:var(--muted); }
+.sec--raised .srv-extra a { color:#fff; text-decoration-color:var(--red-text); }
+.sec--raised .srv-extra a:hover { color:var(--red-text); }
 
 /* ===== PROCESS (timings, never step numbers) ===== */
 .steps { list-style:none; display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:16px; }
@@ -804,7 +808,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
 </section>
 
 <!-- SERVICES -->
-<section class="sec sec--white" id="services">
+<section class="sec sec--raised" id="services">
   <div class="wrap">
     <div class="sec-head sec-head--split">
       <div>
@@ -842,7 +846,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="sec sec--paper" id="how">
+<section class="sec sec--white" id="how">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">How it works</p>
