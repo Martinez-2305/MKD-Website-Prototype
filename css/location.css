@@ -293,7 +293,12 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
 .hero-offer a { display:inline-block; color:var(--ink); background:rgba(227,27,35,0.14); border:1px solid rgba(227,27,35,0.5); border-radius:12px; padding:10px 14px; transition:border-color .2s; }
 .hero-offer a:hover { border-color:var(--red-text); }
 .hero-offer strong { color:var(--red-text); font-weight:700; }
-/* Free audit and phone links under the hero button (town and SEO pages) */
+/* Hero buttons (town and SEO pages): quote button on phones and tablets,
+   outlined free audit button at every size */
+.hero-ctas { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:0 0 14px; }
+.hero-ctas .hero-jump { margin-bottom:0; }
+.hero-ctas .btn-outline { display:inline-block; }
+/* Phone link under the hero buttons (town and SEO pages) */
 .hero-alt { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:0 0 24px; font-size:0.9rem; line-height:1.5; }
 .hero-alt a { color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--red-text); text-underline-offset:3px; padding:4px 0; }
 .hero-alt a:hover { color:#fff; }
@@ -453,6 +458,15 @@ main section[id] { scroll-margin-top:72px; }
 @media(max-width:480px){
   .hero-grid { padding:0 16px; gap:32px; }
   .hero-jump { display:block; text-align:center; }
+  .hero-ctas { flex-direction:column; align-items:stretch; }
+  /* small phones: keep the H1, intro and quote button above the cookie banner */
+  .hero { padding-top:calc(68px + 14px); }
+  .lp-crumbs { margin-bottom:12px; }
+  .hero-intro h1 { margin-bottom:10px; }
+  .lp-benefit, .hero-offer { margin-bottom:12px; }
+  .hero-offer a { padding:8px 12px; }
+  .hero-lede { margin-bottom:16px; line-height:1.6; }
+  .hero-ctas .btn-outline { display:block; text-align:center; }
   .hero-alt { justify-content:center; text-align:center; }
   .hero-alt-sep { display:none; }
   .hf-card { padding:22px 18px 18px; border-radius:16px; }

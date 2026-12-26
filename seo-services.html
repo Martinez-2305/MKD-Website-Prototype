@@ -123,6 +123,14 @@
         },
         {
           "@type": "Question",
+          "name": "What’s in the monthly report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It comes with the monthly SEO service, Get found on Google. One page, in plain English: how many people found your site on Google and clicked through, the enquiries that came in, what I did that month and what changes next."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Can you do SEO on a website you did not build?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -253,8 +261,11 @@
       <h1>Local SEO services for small businesses</h1>
       <p class="lp-benefit">More of the people searching for what you do, finding your business rather than someone else&rsquo;s.</p>
       <p class="hero-lede">I research what your customers type into Google, then build and improve the pages that answer those searches, month after month. You see exactly what was done and what it changed. I&rsquo;m based in Epsom, and I can work with businesses anywhere in the UK by phone and video.</p>
-      <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
-      <p class="hero-alt"><a href="#enquire" data-preselect="Free website audit">Already have a website? Get a free audit.</a><span class="hero-alt-sep" aria-hidden="true">&middot;</span><a href="tel:+447456848388">Or call 07456 848388</a></p>
+      <div class="hero-ctas">
+        <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
+        <a href="#enquire" class="btn-outline" data-preselect="Free website audit">Get a free website audit</a>
+      </div>
+      <p class="hero-alt"><a href="tel:+447456848388">Or call 07456 848388</a></p>
       <div class="hero-trust">
         <div class="hero-by">
           <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital" class="hero-by-photo">
@@ -272,8 +283,8 @@
     </div>
 
     <div class="hf-card" id="enquire">
-      <h2 id="hf-title">Tell me about your project</h2>
-      <p class="hf-desc" id="hf-desc">Need a new website or help getting found on Google? Send me a few details and I&rsquo;ll reply personally with the next steps.</p>
+      <h2 id="hf-title">Get your free quote</h2>
+      <p class="hf-desc" id="hf-desc">Tell me what you need and I&rsquo;ll reply personally within one working day.</p>
       <form id="heroForm" class="js-enquiry" data-form-id="seo_hero" action="https://formspree.io/f/meepbpqw" method="POST" aria-labelledby="hf-title" aria-describedby="hf-desc">
         <input type="hidden" name="_subject" value="New SEO enquiry from the SEO services page">
         <input type="hidden" name="form_source" value="SEO services page">
@@ -309,15 +320,19 @@
           </select>
           <p class="hf-error" id="hf-service-error" hidden></p>
         </div>
+        <div class="hf-field hf-website" hidden>
+          <label for="hf-website">Website address <span class="hf-opt">(optional)</span></label>
+          <input type="text" name="website" id="hf-website" autocomplete="url" inputmode="url" spellcheck="false" autocapitalize="off" maxlength="200" disabled>
+        </div>
         <div class="hf-field">
           <label for="hf-message">Tell me a little about your project <span class="hf-opt">(optional)</span></label>
           <textarea name="message" id="hf-message" rows="2" maxlength="2000"></textarea>
         </div>
-        <button type="submit" class="hf-submit">Send my enquiry</button>
-        <p class="hf-reassure">No obligation. Your message comes directly to Martin.</p>
+        <button type="submit" class="hf-submit">Get my free quote</button>
+        <p class="hf-reassure"><strong>What happens next:</strong> I reply within one working day. If it sounds like a fit, we have a free 20-minute call, then you get a fixed price in writing. No obligation.</p>
         <p class="hf-privacy">How I use your details: <a href="privacy-policy.html">Privacy Policy</a></p>
       </form>
-      <p class="hf-success" id="hf-success" tabindex="-1" hidden>Thanks, your enquiry has been sent. I&rsquo;ll reply personally to the email address you provided.</p>
+      <p class="hf-success" id="hf-success" tabindex="-1" hidden>Thanks, your enquiry has been sent. I&rsquo;ll reply within one working day. Want to talk sooner? Call <a href="tel:+447456848388">07456 848388</a>.</p>
     </div>
   </div>
 </section>
@@ -502,46 +517,55 @@
         </div>
         <div class="faq-item">
           <button class="faq-btn" aria-expanded="false" aria-controls="faq-3">
-            <span class="faq-question">Can you do SEO on a website you did not build?</span>
+            <span class="faq-question">What&rsquo;s in the monthly report?</span>
             <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
           </button>
           <div class="faq-body" id="faq-3"><div class="faq-body-inner">
-            <p class="faq-answer">Yes, after a free audit. I look at the site and tell you plainly whether it can be worked with. If it can, it is £199 a month, as long as I can make changes to the site, with up to 1 hour of changes a month included. The first term is 3 months, then 30 days&rsquo; notice. If the site is holding you back, I will recommend a rebuild instead.</p>
+            <p class="faq-answer">It comes with the monthly SEO service, Get found on Google. One page, in plain English: how many people found your site on Google and clicked through, the enquiries that came in, what I did that month and what changes next.</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button class="faq-btn" aria-expanded="false" aria-controls="faq-4">
-            <span class="faq-question">What is the difference between the SEO setup and monthly SEO?</span>
+            <span class="faq-question">Can you do SEO on a website you did not build?</span>
             <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
           </button>
           <div class="faq-body" id="faq-4"><div class="faq-body-inner">
-            <p class="faq-answer">The setup is included in every website I build: page titles and descriptions, behind-the-scenes details that help Google understand your site, telling Google your site is ready, Search Console set up and your Google Business Profile. Monthly SEO is the ongoing work after launch: research, new and improved pages, checks, local listings and a report.</p>
+            <p class="faq-answer">Yes, after a free audit. I look at the site and tell you plainly whether it can be worked with. If it can, it is £199 a month, as long as I can make changes to the site, with up to 1 hour of changes a month included. The first term is 3 months, then 30 days&rsquo; notice. If the site is holding you back, I will recommend a rebuild instead.</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button class="faq-btn" aria-expanded="false" aria-controls="faq-5">
-            <span class="faq-question">Can I buy Google Business Profile optimisation on its own?</span>
+            <span class="faq-question">What is the difference between the SEO setup and monthly SEO?</span>
             <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
           </button>
           <div class="faq-body" id="faq-5"><div class="faq-body-inner">
-            <p class="faq-answer">Yes. A standalone Google Business Profile setup or clean-up is £149, one-off. It is also included with every website package.</p>
+            <p class="faq-answer">The setup is included in every website I build: page titles and descriptions, behind-the-scenes details that help Google understand your site, telling Google your site is ready, Search Console set up and your Google Business Profile. Monthly SEO is the ongoing work after launch: research, new and improved pages, checks, local listings and a report.</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button class="faq-btn" aria-expanded="false" aria-controls="faq-6">
-            <span class="faq-question">How long is the contract?</span>
+            <span class="faq-question">Can I buy Google Business Profile optimisation on its own?</span>
             <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
           </button>
           <div class="faq-body" id="faq-6"><div class="faq-body-inner">
-            <p class="faq-answer">If I built your website, there is no minimum term. You can cancel at any time by telling me at least 2 weeks before your next payment. For a website I did not build, the first term is 3 months, then it rolls monthly with 30 days&rsquo; notice.</p>
+            <p class="faq-answer">Yes. A standalone Google Business Profile setup or clean-up is £149, one-off. It is also included with every website package.</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button class="faq-btn" aria-expanded="false" aria-controls="faq-7">
-            <span class="faq-question">Are changes to my site included?</span>
+            <span class="faq-question">How long is the contract?</span>
             <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
           </button>
           <div class="faq-body" id="faq-7"><div class="faq-body-inner">
+            <p class="faq-answer">If I built your website, there is no minimum term. You can cancel at any time by telling me at least 2 weeks before your next payment. For a website I did not build, the first term is 3 months, then it rolls monthly with 30 days&rsquo; notice.</p>
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-8">
+            <span class="faq-question">Are changes to my site included?</span>
+            <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+          </button>
+          <div class="faq-body" id="faq-8"><div class="faq-body-inner">
             <p class="faq-answer">If I built your website, monthly SEO does not add more hours: the 1 hour of changes a month that comes with your website, and later with the Care Plan, is the total. For a website I did not build, up to 1 hour of changes a month is included in the £199. Beyond that it is £45 an hour, and new pages beyond the monthly one are £195 each.</p>
           </div></div>
         </div>
