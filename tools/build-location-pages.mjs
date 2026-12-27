@@ -634,7 +634,9 @@ ${JSON.stringify(graph, null, 2)}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${BASE}/img/og-image-2026.jpg">
 
-<link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
+${t.photoHero ? `<link rel="preload" as="image" type="image/avif" href="img/hero-services-1536.avif" media="(min-width:1200px)">
+<link rel="preload" as="image" type="image/avif" href="img/hero-services-768.avif" media="(max-width:1199px)">
+` : ''}<link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:300 700;font-display:swap;src:url('fonts/jakarta-latin.woff2') format('woff2');}
@@ -646,7 +648,7 @@ ${JSON.stringify(graph, null, 2)}
 <link rel="stylesheet" href="css/location.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="lp">
+<body class="lp${t.photoHero ? ' lp-photo' : ''}">
 
 ${navBlock(t.focus === 'seo' ? 'seo' : '')}
 <main id="main">

@@ -268,7 +268,9 @@ export const TOWNS = [
       'Web design and local SEO for businesses in Epsom and Ewell, Surrey.',
 
     crumb: 'Web design in Epsom',
-    h1: 'Web design in Epsom, from a local web designer',
+    h1: 'Web design in Epsom, <em>from a local web designer</em>',
+    // Photo behind the hero and red second lines in headings, like the homepage
+    photoHero: true,
     benefit: 'A website that helps people in Epsom and Ewell find you, trust you and get in touch.',
     heroCopy:
       'I&rsquo;m Martin, a web designer based in Epsom. I build websites for small businesses in Epsom and Ewell. I write the words, set up your Google listing and give you a fixed price before we start. Meeting in person is easy.',

@@ -566,3 +566,25 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
   .lp-searches li { grid-template-columns:1fr; gap:4px; }
 }
 @media(max-width:520px){ .lp-areas { grid-template-columns:1fr; } }
+
+/* =====================================================================
+   PHOTO HERO + RED HEADINGS (body.lp-photo): matches the homepage.
+   Switched on per town with photoHero in tools/location-content.mjs.
+   ===================================================================== */
+.lp-photo h1 em, .lp-photo .section-title em, .lp-photo .faq-title em { color:#E01717; } /* the homepage red */
+.lp-photo .cta-banner h2 em { color:#fff; } /* red would vanish on the red banner */
+.lp-photo .hero { position:relative; overflow:hidden; }
+.lp-photo .hero-grid { position:relative; z-index:1; }
+.lp-photo .hero::before { content:''; position:absolute; z-index:0; top:108px; left:0; right:0; height:460px; opacity:0.3;
+  background:url('../img/hero-services-768.webp') 88% center/cover no-repeat;
+  background-image:image-set(url('../img/hero-services-768.avif') type('image/avif'), url('../img/hero-services-768.webp') type('image/webp'));
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 22%, #000 50%, transparent 100%); mask-image:linear-gradient(to bottom, transparent 0%, #000 22%, #000 50%, transparent 100%); }
+@media (min-width:1200px) {
+  .lp-photo .hero::before { width:82vw; height:auto; aspect-ratio:1536/864; left:-8vw; right:auto; top:calc(50% + 34px); transform:translateY(-50%); opacity:1;
+    background:url('../img/hero-services-1536.webp') center/cover no-repeat;
+    background-image:image-set(url('../img/hero-services-1536.avif') type('image/avif'), url('../img/hero-services-1536.webp') type('image/webp'));
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 98%); mask-image:linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 98%); }
+  .lp-photo .hero::after { content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:linear-gradient(90deg, rgba(12,2,2,0.96) 0%, rgba(12,2,2,0.9) 34%, rgba(12,2,2,0.3) 43%, rgba(12,2,2,0) 51%, rgba(12,2,2,0) 64%, rgba(12,2,2,0.85) 71%, var(--white) 76%); }
+  .lp-photo .hero-grid { max-width:none; padding:0 4vw; grid-template-columns:minmax(0, min(35vw, 560px)) clamp(380px, 27vw, 430px); justify-content:space-between; }
+}
