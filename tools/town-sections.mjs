@@ -242,7 +242,7 @@ export const TOWN_PAGES = {
     faqs: [
       { q: 'Do you cover Godalming, Cranleigh and the rest of west Surrey?', a: 'Yes, along with Woking and the villages around Guildford. If you serve several of them, the Growth package adds a page for each area you genuinely cover.' },
       { q: 'My fees are quoted per client. Should the website show prices?', a: 'It helps to explain how pricing works, even if you do not publish fixed fees: what affects the cost, typical ranges if you are comfortable sharing them, and what is included. People who understand your pricing are more likely to get in touch.' },
-      { q: 'Do you have Guildford clients I can look at?', a: 'Not yet. My nearest client work is in Epsom, Sutton and Cheam, all on my <a href="portfolio.html">portfolio page</a>, with results for three of them.' },
+      { q: 'Do you have Guildford clients I can look at?', a: 'Not yet. My nearest client work is in Epsom, Sutton and Cheam. You can see those projects on my <a href="portfolio.html">portfolio page</a>, including results for three clients.' },
     ],
     cta: { heading: 'Guildford business?<br><em>Let&rsquo;s plan your site.</em>', line: 'One call to start &middot; The words written for you &middot; Prices on the site' },
   },
@@ -471,7 +471,7 @@ export const TOWN_PAGES = {
         type: 'prose', heading: 'Kingston is more than <em>the town centre</em>',
         paragraphs: [
           'Customers search by area as well as by town. If you cover Surbiton, New Malden, Tolworth or Chessington, your website should say so, so people there know you&rsquo;ll come to them.',
-          'Kingston businesses are not all shopfronts near the Bentall Centre and the Market Place. Plenty run from a van or a small office and cover Surbiton, New Malden, Tolworth and Chessington, and their site needs to say so plainly.',
+          'Kingston businesses are not all shopfronts near the Bentall Centre and the Market Place. Plenty run from a van or a small office.',
         ],
       },
       {

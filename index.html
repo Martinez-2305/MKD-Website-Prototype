@@ -88,7 +88,7 @@
       "name": "How long will it take?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two to six weeks, depending on the package. We agree the date before I start. If I miss it, you pay nothing more until your website is online."
+        "text": "Two to six weeks, depending on the package. We agree the date before I start. If I miss it, you pay nothing more until your website is online and working."
       }
     },
     {
@@ -488,6 +488,7 @@ body > nav {
 .contact-copy a:focus-visible { outline-color:#fff; }
 .hf-card { background:var(--white); color:var(--ink); border-radius:var(--radius); padding:32px; scroll-margin-top:96px; box-shadow:0 30px 80px rgba(0,0,0,0.45); }
 .hf-card--contact { box-shadow:none; }
+.hf-card.hf-card--contact h3 { margin-bottom:22px; } /* no intro line under this title, so the gap sits here */
 /* jump links land below the sticky nav */
 main section[id], #prices, #how { scroll-margin-top:72px; }
 .hf-card h2, .hf-card h3 { font-family:var(--head); font-weight:800; font-size:1.375rem; line-height:1.3; letter-spacing:-0.01em; margin-bottom:8px; }
@@ -618,6 +619,67 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
   footer { padding:48px 20px 24px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+/* ===== 27 Dec: hero balance, results cards, matching client cards =====
+   Keep this block after the responsive rules. */
+
+/* Hero, when the form sits beside the copy */
+@media (min-width:981px) {
+  .hero-grid { align-items:stretch; }
+  .hero-copy { gap:34px; }
+  .hero-label { margin-bottom:20px; }
+  .hero-lede { font-size:1.25rem; }
+  .hero-by { margin-top:auto; padding-top:24px; border-top:1px solid var(--line-2); }
+  .hero .hf-card { padding:28px 30px; }
+  .hero .hf-card form { gap:13px; }
+  .hero .hf-field { gap:5px; }
+  .hero .hf-field input, .hero .hf-field select { min-height:46px; padding-top:8px; padding-bottom:8px; }
+  .hero .hf-field textarea { min-height:76px; height:76px; }
+}
+@media (min-width:1200px) {
+  .hero { padding:48px 0 64px; }
+  .hero-label { white-space:nowrap; }
+  .hero h1 { font-size:clamp(3rem, 4.1vw, 4.75rem); line-height:1.06; }
+}
+@media (min-width:1200px) and (max-width:1365px) {
+  .hero-btns { gap:10px; flex-wrap:nowrap; }
+  .hero-btns .btn { padding-left:18px; padding-right:18px; white-space:nowrap; }
+}
+
+/* Results strip: one card per result */
+.strip-grid { gap:16px; padding-top:32px; padding-bottom:32px; }
+.strip-ba { background:var(--raised); border:1px solid var(--line); border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; gap:12px; }
+.strip-ba > span, .strip-ba > em { margin-top:0; }
+.strip-ba > em { margin-top:auto; font-size:0.9375rem; }
+.strip-link.strip-ba { transition:border-color .2s; }
+.strip-link.strip-ba:hover { border-color:var(--red-text); }
+.strip-ba .ba-now { padding-top:12px; border-top:1px solid var(--line-2); }
+.strip-ba .ba-plain { font-size:1.0625rem; line-height:1.5; color:#E4E4E7; }
+.logos { padding-top:28px; }
+
+@media (max-width:640px) {
+  .strip-grid { grid-template-columns:minmax(0,1fr); gap:12px; padding-top:28px; padding-bottom:28px; }
+  .strip-ba { position:relative; padding:18px; gap:10px; }
+  .strip-ba strong { position:relative; padding-right:28px; }
+  .strip-ba strong::after { content:'\2192' / ''; position:absolute; right:0; top:0; color:var(--red-on-dark); }
+  /* the link words stay for screen readers; the arrow shows instead */
+  .strip-ba > em { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+}
+
+/* Matching rows: every Before, Now and link lines up across the cards, and
+   each row is as tall as its longest text. Older browsers keep the flex layout. */
+@supports (grid-template-rows:subgrid) {
+  @media (min-width:641px) {
+    .strip-ba { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:12px; }
+    .strip-ba .ba-plain { grid-row:2 / span 2; }
+  }
+  @media (min-width:981px) {
+    .work-grid { row-gap:0; }
+    .case { display:grid; grid-row:span 6; grid-template-rows:subgrid; }
+    .case-body { display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:14px; }
+    .case-ba { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:12px; }
+    .case h3 { min-height:0; margin-top:-4px; }
+  }
+}
 </style>
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -695,7 +757,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
       <p class="hero-alt"><a href="tel:+447456848388">Or call 07456 848388</a></p>
       <div class="hero-by">
         <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital">
-        <p><strong>Martin Kaminski</strong><br>You work with me from the first call to the monthly report.</p>
+        <p><strong>Martin Kaminski</strong><br>You&rsquo;ll always deal directly with me.</p>
       </div>
     </div>
 
@@ -763,7 +825,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
     <a class="strip-link strip-ba" href="case-study-st-pauls-cleaning.html"><strong>St Paul&rsquo;s Cleaning Services, Epsom</strong><span class="ba-before"><i>Before</i>Up against bigger cleaning firms with polished websites</span><span class="ba-now"><i>Now</i>10 enquiries in two months. 2 became booked jobs</span><em>Read the case study &rarr;</em></a>
     <a class="strip-link strip-ba" href="case-study-cs-cleaning.html"><strong>C&amp;S Cleaning Services, Sutton</strong><span class="ba-before"><i>Before</i>No website and nothing on Google</span><span class="ba-now"><i>Now</i>Showing up on Google, with enquiries coming in</span><em>Read the case study &rarr;</em></a>
     <a class="strip-link strip-ba" href="case-study-modernus.html"><strong>Modernus Decoration Projects, Cheam</strong><span class="ba-before"><i>Before</i>Relied on word of mouth</span><span class="ba-now"><i>Now</i>&ldquo;&hellip;we&rsquo;ve already had more enquiries come through.&rdquo; Kamil</span><em>Read the case study &rarr;</em></a>
-    <p class="strip-ba"><strong>Looked after from launch</strong><span class="ba-plain">Hosting, backups and small changes are included for your first year.</span></p>
+    <a class="strip-link strip-ba" href="pricing.html#included"><strong>Looked after from launch</strong><span class="ba-plain">Hosting, backups and small changes are included for your first year.</span><em>See what&rsquo;s included &rarr;</em></a>
   </div>
 </section>
 
@@ -1053,7 +1115,6 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
         <a href="#contact" class="btn btn--ghost">Enquire about Growth</a>
       </div>
       <div class="plan plan--feature">
-        <span class="plan-badge">Book, order or pay online</span>
         <h3>Bookings &amp; Ordering</h3>
         <p class="plan-label">Take bookings and payments online</p>
         <p class="plan-for">Customers book a slot, order or pay upfront on your website, without calling. Ideal for salons, clinics, takeaways, paid consultations and small product ranges.</p>
@@ -1140,7 +1201,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
       </details>
       <details>
         <summary>How long will it take?</summary>
-        <p>Two to six weeks, depending on the package. We agree the date before I start. If I miss it, you pay nothing more until your website is online.</p>
+        <p>Two to six weeks, depending on the package. We agree the date before I start. If I miss it, you pay nothing more until your website is online and working.</p>
       </details>
       <details>
         <summary>What if I need something changed later?</summary>
@@ -1169,8 +1230,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
     </div>
     <div class="hf-card hf-card--contact">
       <h3 id="cf-title">Get your free quote</h3>
-      <p class="hf-desc" id="cf-desc">Tell me what you need and I&rsquo;ll reply personally within one working day.</p>
-      <form class="js-enquiry" data-form-id="homepage_contact" action="https://formspree.io/f/meepbpqw" method="POST" aria-labelledby="cf-title" aria-describedby="cf-desc">
+      <form class="js-enquiry" data-form-id="homepage_contact" action="https://formspree.io/f/meepbpqw" method="POST" aria-labelledby="cf-title">
         <input type="hidden" name="_subject" value="New enquiry from the homepage contact form">
         <input type="hidden" name="form_source" value="Homepage contact section">
         <div class="hf-hp" aria-hidden="true">
