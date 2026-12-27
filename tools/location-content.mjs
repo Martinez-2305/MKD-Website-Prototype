@@ -253,24 +253,25 @@ export const TOWNS = [
     geoRegion: 'GB-SRY',
     focus: 'design',
 
-    // 2026-10-29, from Search Console: the HOMEPAGE ranks about 1.7 for "web
-    // design epsom" and this page about 20, so this page was competing with
-    // it. Re-angled as a supporting page (case studies and pricing for Epsom
-    // businesses) that links to the homepage. Do not re-add exact-match
-    // "Web Design Epsom" / "Web Designer in Epsom" wording to the title.
-    title: 'Web Design for Epsom Businesses: Case Studies & Pricing | MartKam Digital',
+    // 2026-12-27, from Search Console: this is the page Google shows for "web
+    // design epsom" (about 14 in the week to 25 Dec, up from about 40 in
+    // April), so it targets that search again. The homepage's old position of
+    // 1 to 2 looks like the Google Maps listing, not an ordinary result, and it
+    // went in mid October. This replaces the 2026-10-29 "case studies and
+    // pricing" angle. Leave the title and H1 alone for 6 to 8 weeks.
+    title: 'Web Design Epsom | Local Web Designer | MartKam Digital',
     description:
-      'Local case studies, published prices and what is included, for businesses in Epsom, Ewell, Stoneleigh and Tadworth. See the work and the costs before you call.',
+      'Web design in Epsom from a local designer. Websites from £349 with the words written for you, Google setup included and a real Epsom client to look at.',
     ogDescription:
       'Websites and local SEO for businesses in Epsom and Ewell, from a web designer based in the town.',
     schemaDescription:
       'Web design and local SEO for businesses in Epsom and Ewell, Surrey.',
 
-    crumb: 'Epsom businesses',
-    h1: 'Web design for Epsom businesses',
-    benefit: 'See what a website costs, and what one did for an Epsom business.',
+    crumb: 'Web design in Epsom',
+    h1: 'Web design in Epsom, from a local web designer',
+    benefit: 'A website that helps people in Epsom and Ewell find you, trust you and get in touch.',
     heroCopy:
-      'I build websites that help Epsom and Ewell businesses get more enquiries. I write the words, set up your Google listing and give you a fixed price before we start. I&rsquo;m based here, so meeting in person is easy.',
+      'I&rsquo;m Martin, a web designer based in Epsom. I build websites for small businesses in Epsom and Ewell. I write the words, set up your Google listing and give you a fixed price before we start. Meeting in person is easy.',
     role: 'Based in Epsom, working with local businesses',
 
     relatedAreas: ['sutton', 'cheam', 'kingston', 'reigate'],

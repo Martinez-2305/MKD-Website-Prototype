@@ -56,7 +56,7 @@ export const SEO_AREAS = [
     // One client per area page: the Epsom client.
     projects: ['stpauls'],
 
-    webDesignPage: { href: 'web-design-epsom.html', label: 'Epsom case studies &amp; prices', note: 'Need a website too? Packages, prices and Epsom work' },
+    webDesignPage: { href: 'web-design-epsom.html', label: 'Web design in Epsom', note: 'Need a website too? Packages, prices and Epsom work' },
 
     faqs: [
       {

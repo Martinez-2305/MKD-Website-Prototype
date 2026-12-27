@@ -24,8 +24,8 @@ import { until, SEO_TERMS, SEO_ASIDE } from './offer-terms.mjs';
 
 export const TOWN_PAGES = {
   /* ------------------------------------------------------------ EPSOM
-     Supporting page: case studies and prices. The homepage owns "web
-     design epsom", so this page links back to it and stays on its angle. */
+     Main page for "web design epsom" since 2026-12-27. See the note in
+     location-content.mjs before changing its title, H1 or angle. */
   epsom: {
     proof: 'St Paul&rsquo;s Cleaning Services, an Epsom cleaning business, had 10 enquiries through their new website in its first two months, and two became booked jobs. <a href="case-study-st-pauls-cleaning.html">Read the case study</a>',
     sections: [
@@ -39,6 +39,30 @@ export const TOWN_PAGES = {
         quote: '&ldquo;I highly recommend Martin from MartKam Digital, he created an amazing website for my cleaning business and I&rsquo;ve been getting online enquiries every month!&rdquo;',
         attrib: 'Andreza, Director, from her Google review',
         links: [{ href: 'case-study-st-pauls-cleaning.html', label: 'Read the full case study' }, { href: 'https://www.stpaulscleaningservices.co.uk/', label: 'Visit their site', ext: true }],
+      },
+      {
+        type: 'cards', heading: 'What a good website does <em>for an Epsom business</em>',
+        intro: 'What yours needs depends on how people choose you.',
+        items: [
+          ['Trades and cleaning companies', 'People compare two or three firms before they call. Your site needs photos of real jobs, reviews, a page for each main service and a call button that is easy to find on a phone. <a href="web-design-for-trades.html">Websites for trades</a>'],
+          ['Salons, clinics and studios', 'Clear prices, opening hours and what to expect at a first visit, with online booking so people can choose a time while you are with a client. <a href="web-design-for-ecommerce.html">Booking websites</a>'],
+          ['Shops, cafés and local services', 'The basics, right first time: where you are, when you are open and what you sell, matching your Google listing so nobody turns up to a closed door.'],
+        ],
+      },
+      {
+        type: 'checklist', heading: 'Being found <em>in Epsom and Ewell</em>',
+        paragraphs: [
+          'A good-looking website is only useful if people can find it. When someone searches for what you do in Epsom, Google can show a map with local businesses as well as ordinary website results, so I set up both parts.',
+          'Every website I build comes with page titles and descriptions written around what your customers search for, and your Google Business Profile set up or tidied up. If you want to keep building after launch, there is monthly <a href="seo-epsom.html">SEO in Epsom</a> from £150 a month.',
+        ],
+        listTitle: 'Included with every website',
+        items: [
+          'The words on every page, written for you',
+          'Pages that load quickly and work well on a phone',
+          'Google Business Profile set up or tidied up',
+          'Site submitted to Google and Bing at launch',
+          'Domain and hosting for the first 12 months',
+        ],
       },
       {
         type: 'price', heading: 'What a website costs <em>for an Epsom business</em>',
@@ -67,17 +91,18 @@ export const TOWN_PAGES = {
           ['Ashtead', 'Village businesses along the A24'],
           ['Tadworth', 'Tadworth, Kingswood and Walton on the Hill'],
         ],
-        after: 'For a general overview of what I do, start with my main page on <a href="/">web design in Epsom</a>.',
       },
       { type: 'faq', heading: 'Questions from<br><em>Epsom businesses</em>' },
       {
         type: 'links', groups: [
-          { heading: 'More for Epsom businesses', items: [['/', 'Web design in Epsom', 'My main page: everything I offer'], ['seo-epsom.html', 'SEO in Epsom', 'Ongoing local SEO, from £150 a month'], ['case-study-st-pauls-cleaning.html', 'St Paul&rsquo;s case study', 'The Epsom client in full']] },
+          { heading: 'More for Epsom businesses', items: [['pricing.html', 'Packages and prices', 'What each website includes'], ['seo-epsom.html', 'SEO in Epsom', 'Ongoing local SEO, from £150 a month'], ['case-study-st-pauls-cleaning.html', 'St Paul&rsquo;s case study', 'The Epsom client in full']] },
           { heading: 'Nearby towns', items: [['web-design-sutton.html', 'Web design in Sutton', 'Where C&amp;S Cleaning are based'], ['web-design-cheam.html', 'Web design in Cheam', 'Village businesses next door'], ['web-design-reigate.html', 'Web design in Reigate', 'Further into Surrey']] },
         ],
       },
     ],
     faqs: [
+      { q: 'How much does web design cost in Epsom?', a: `Starter is ${until('starter')}, Growth is ${until('growth')}, and Bookings &amp; Ordering is ${until('bookings')}. The words, domain and first 12 months of hosting are included.` },
+      { q: 'How long does a new website take?', a: 'A Starter website takes 2 to 3 weeks and Growth takes 3 to 4 weeks. Bookings &amp; Ordering takes 4 to 6 weeks, because the booking or payment system needs setting up and testing.' },
       { q: 'Can we meet in person in Epsom?', a: 'Yes. I am based in Epsom, so I can come to you or meet somewhere in town. Most of the work still happens over phone and video, but the first call can easily be in person.' },
       { q: 'Do you cover Ewell, Stoneleigh and Ashtead too?', a: 'Yes, and Tadworth, Epsom Downs and Leatherhead. On the Growth package, if you serve several of these, the site gets a page for each one you genuinely cover, written for the searches people make there.' },
       { q: 'Do you have a client in Epsom I can look at?', a: 'Yes: St Paul&rsquo;s Cleaning Services, an Epsom domestic cleaner. Their site brought in 10 enquiries in its first two months, and two became booked jobs. The case study and their live site are linked on this page.' },
@@ -128,7 +153,7 @@ export const TOWN_PAGES = {
       {
         type: 'links', groups: [
           { heading: 'Related', items: [['case-study-cs-cleaning.html', 'C&amp;S Cleaning case study', 'The Sutton client in full'], ['web-design-for-cleaning-companies.html', 'Websites for cleaning companies', 'Domestic, commercial and communal'], ['pricing.html', 'Packages and prices', 'Starter, Growth and Bookings &amp; Ordering']] },
-          { heading: 'Next door', items: [['web-design-cheam.html', 'Web design in Cheam', 'Part of the same borough'], ['web-design-epsom.html', 'Epsom case studies &amp; prices', 'Where I am based'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'Across into Merton']] },
+          { heading: 'Next door', items: [['web-design-cheam.html', 'Web design in Cheam', 'Part of the same borough'], ['web-design-epsom.html', 'Web design in Epsom', 'Where I am based'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'Across into Merton']] },
         ],
       },
     ],
@@ -184,7 +209,7 @@ export const TOWN_PAGES = {
       {
         type: 'links', groups: [
           { heading: 'Related', items: [['case-study-modernus.html', 'Modernus case study', 'The Cheam client in full'], ['web-design-for-trades.html', 'Websites for trades', 'Builders, decorators, electricians and more']] },
-          { heading: 'Nearby', items: [['web-design-sutton.html', 'Web design in Sutton', 'The rest of the borough'], ['web-design-epsom.html', 'Epsom case studies &amp; prices', 'Ten minutes away, where I am based']] },
+          { heading: 'Nearby', items: [['web-design-sutton.html', 'Web design in Sutton', 'The rest of the borough'], ['web-design-epsom.html', 'Web design in Epsom', 'Ten minutes away, where I am based']] },
         ],
       },
     ],
@@ -284,7 +309,7 @@ export const TOWN_PAGES = {
       {
         type: 'links', groups: [
           { heading: 'Related', items: [['portfolio.html', 'Client portfolio', 'Businesses that started from word of mouth'], ['pricing.html', 'Full pricing', 'What each package includes']] },
-          { heading: 'Nearby', items: [['web-design-epsom.html', 'Epsom case studies &amp; prices', 'Up the A217'], ['web-design-sutton.html', 'Web design in Sutton', 'Past Banstead']] },
+          { heading: 'Nearby', items: [['web-design-epsom.html', 'Web design in Epsom', 'Up the A217'], ['web-design-sutton.html', 'Web design in Sutton', 'Past Banstead']] },
         ],
       },
     ],

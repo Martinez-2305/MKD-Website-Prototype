@@ -32,9 +32,7 @@ const BASE = 'https://www.martkamdigital.com';
 /* Every area page that exists, with the label it is linked by. Related-area
    links only ever point at these, so no link lands on an unrelated page. */
 const AREA_PAGES = {
-  // Not "Web design in Epsom": that wording belongs to the homepage, which
-  // ranks for it (Search Console, 2026-10-29). See location-content.mjs.
-  epsom: 'Epsom case studies & prices',
+  epsom: 'Web design in Epsom',
   sutton: 'Web design in Sutton',
   cheam: 'Web design in Cheam',
   kingston: 'Web design in Kingston',

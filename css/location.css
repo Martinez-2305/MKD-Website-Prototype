@@ -382,8 +382,8 @@ main section[id] { scroll-margin-top:72px; }
 .lp-intro-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:64px; align-items:start; margin-top:8px; }
 .lp-prose p { font-size:1rem; color:var(--ink-light); line-height:1.8; margin-bottom:18px; }
 .lp-prose p strong { color:var(--ink); font-weight:600; }
-.lp-prose a, .lp-note a, .lp-plan a, .lp-small a { color:var(--ink); text-decoration:underline; text-decoration-color:rgba(245,234,234,0.35); text-underline-offset:3px; }
-.lp-prose a:hover, .lp-note a:hover, .lp-plan a:hover, .lp-small a:hover { text-decoration-color:var(--red-text); }
+.lp-prose a, .lp-note a, .lp-plan a, .lp-small a, .lp-box a { color:var(--ink); text-decoration:underline; text-decoration-color:rgba(245,234,234,0.35); text-underline-offset:3px; }
+.lp-prose a:hover, .lp-note a:hover, .lp-plan a:hover, .lp-small a:hover, .lp-box a:hover { text-decoration-color:var(--red-text); }
 .lp-aside { display:flex; flex-direction:column; gap:18px; }
 .lp-note { background:var(--mist); border:1px solid var(--border); border-radius:14px; padding:22px 24px; }
 .lp-note h3 { font-size:0.75rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--red-text); margin-bottom:10px; }
