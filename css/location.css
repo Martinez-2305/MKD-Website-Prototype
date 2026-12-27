@@ -588,3 +588,29 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
     background:linear-gradient(90deg, rgba(12,2,2,0.96) 0%, rgba(12,2,2,0.9) 34%, rgba(12,2,2,0.3) 43%, rgba(12,2,2,0) 51%, rgba(12,2,2,0) 64%, rgba(12,2,2,0.85) 71%, var(--white) 76%); }
   .lp-photo .hero-grid { max-width:none; padding:0 4vw; grid-template-columns:minmax(0, min(35vw, 560px)) clamp(380px, 27vw, 430px); justify-content:space-between; }
 }
+
+/* ADVICE GUIDES (body.lp-guide) */
+.lp-guide .hero::before, .lp-guide .hero::after { display:none; }
+.gd-hero, .gd-prose { max-width:860px; }
+.gd-hero .hero-intro { max-width:none; }
+.gd-answer { font-size:1.12rem; line-height:1.7; color:var(--ink); margin:0 0 28px; padding-left:18px; border-left:3px solid var(--red); }
+.gd-prose h3 { font-size:1.1rem; font-weight:600; color:var(--ink); margin:28px 0 10px; }
+.gd-scroll { overflow-x:auto; margin:8px 0 18px; }
+.gd-table { width:100%; border-collapse:collapse; font-size:0.95rem; }
+.gd-table th, .gd-table td { text-align:left; vertical-align:top; padding:14px 14px 14px 0; border-bottom:1px solid var(--border); line-height:1.55; color:var(--ink-light); font-weight:400; }
+.gd-table thead th { font-size:0.8rem; font-weight:600; color:var(--red-text); }
+.gd-table tbody th { font-weight:600; color:var(--ink); }
+.gd-table .is-mine th, .gd-table .is-mine td { color:var(--ink); background:rgba(227,27,35,0.12); padding-left:12px; }
+.gd-prose .gd-source { font-size:0.88rem; }
+.gd-list { margin:0 0 18px; padding-left:22px; display:flex; flex-direction:column; gap:12px; }
+ul.gd-list { list-style:disc; } ol.gd-list { list-style:decimal; }
+.gd-list li { color:var(--ink-light); line-height:1.7; padding-left:4px; }
+.gd-list li::marker { color:var(--red-text); }
+.gd-list strong { color:var(--ink); font-weight:600; }
+@media (max-width:640px) {
+  .gd-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .gd-table tr { display:block; padding:12px 0; border-bottom:1px solid var(--border); }
+  .gd-table th, .gd-table td { display:block; padding:2px 0; border:0; }
+  .gd-table .is-mine { background:rgba(227,27,35,0.12); padding:12px; }
+  .gd-table .is-mine th, .gd-table .is-mine td { background:none; padding-left:0; }
+}
