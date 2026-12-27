@@ -198,7 +198,7 @@ export const TOWN_PAGES = {
 
   /* ------------------------------------------------------------ GUILDFORD */
   guildford: {
-    proof: `Every price is on my pricing page before you get in touch: Starter is ${until('starter')}, with the New Year launch offer on all three packages. <a href="pricing.html">See the prices</a>`,
+    proof: 'St Paul&rsquo;s Cleaning Services, an Epsom cleaning business, had 10 enquiries through their new website in its first two months. Two became booked jobs. <a href="case-study-st-pauls-cleaning.html">Read the case study</a>',
     sections: [
       {
         type: 'cards', heading: 'Guildford customers <em>compare before they call</em>',
@@ -242,14 +242,14 @@ export const TOWN_PAGES = {
     faqs: [
       { q: 'Do you cover Godalming, Cranleigh and the rest of west Surrey?', a: 'Yes, along with Woking and the villages around Guildford. If you serve several of them, the Growth package adds a page for each area you genuinely cover.' },
       { q: 'My fees are quoted per client. Should the website show prices?', a: 'It helps to explain how pricing works, even if you do not publish fixed fees: what affects the cost, typical ranges if you are comfortable sharing them, and what is included. People who understand your pricing are more likely to get in touch.' },
-      { q: 'Do you have Guildford clients I can look at?', a: 'Not yet. My nearest client work is in Epsom, Sutton and Cheam, all on my <a href="portfolio.html">portfolio page</a>, with real results on each.' },
+      { q: 'Do you have Guildford clients I can look at?', a: 'Not yet. My nearest client work is in Epsom, Sutton and Cheam. You can see those projects on my <a href="portfolio.html">portfolio page</a>, including results for three clients.' },
     ],
     cta: { heading: 'Guildford business?<br><em>Let&rsquo;s plan your site.</em>', line: 'One call to start &middot; The words written for you &middot; Prices on the site' },
   },
 
   /* ------------------------------------------------------------ REIGATE */
   reigate: {
-    proof: 'Most of my clients came to me after years of word of mouth. Their stories, with real numbers, are on my <a href="portfolio.html">portfolio page</a>.',
+    proof: 'St Paul&rsquo;s Cleaning Services, an Epsom cleaning business, had 10 enquiries through their new website in its first two months. Two became booked jobs. <a href="case-study-st-pauls-cleaning.html">Read the case study</a>',
     sections: [
       {
         type: 'prose', heading: 'When word of mouth <em>starts to slow</em>',
@@ -356,7 +356,7 @@ export const TOWN_PAGES = {
   /* ------------------------------------------------------------ BYFLEET
      SEO-led page: it ranks for "seo west byfleet". */
   byfleet: {
-    proof: 'Local SEO from £150 a month, with a report every month showing what was done and what it changed. <a href="seo-services.html">How my SEO works</a>',
+    proof: 'St Paul&rsquo;s Cleaning Services, an Epsom cleaning business, had 10 enquiries through their new website in its first two months. Two became booked jobs. <a href="case-study-st-pauls-cleaning.html">Read the case study</a>',
     sections: [
       {
         type: 'searches', heading: 'What people in the Byfleets <em>actually search for</em>',
@@ -407,14 +407,13 @@ export const TOWN_PAGES = {
 
   /* ------------------------------------------------------------ WOKING */
   woking: {
-    proof: 'My client sites appear in Google search thousands of times a month, starting from pages written for the searches people make. <a href="portfolio.html">See the results</a>',
+    proof: 'St Paul&rsquo;s Cleaning Services, an Epsom cleaning business, had 10 enquiries through their new website in its first two months. Two became booked jobs. <a href="case-study-st-pauls-cleaning.html">Read the case study</a>',
     sections: [
       {
         type: 'searches', heading: 'How people in Woking <em>look for a business</em>',
         intro: 'People search for a service and a place. These are searches Woking businesses need to appear for, and what the website needs to answer each one.',
         items: [
-          ['&ldquo;web design woking&rdquo;', 'A business owner looking for a local designer, who wants to see real work and prices'],
-          ['&ldquo;seo woking&rdquo;', 'Someone with a website that brings in nothing, looking for help getting found'],
+          ['&ldquo;physio woking&rdquo;', 'Someone in pain who wants to see prices, times and a way to book'],
           ['&ldquo;plumber horsell&rdquo;', 'A homeowner with a problem now, who needs a phone number on the first screen'],
           ['&ldquo;cleaner knaphill&rdquo;', 'Someone comparing two or three local cleaners on price and reviews'],
         ],
@@ -469,10 +468,10 @@ export const TOWN_PAGES = {
     proof: 'C&amp;S Cleaning look after blocks of flats in Kingston, and their new site appeared in Google search over 5,000 times in its first three months. <a href="case-study-cs-cleaning.html">Read the case study</a>',
     sections: [
       {
-        type: 'prose', heading: 'Kingston upon Thames, <em>not just &ldquo;Kingston&rdquo;</em>',
+        type: 'prose', heading: 'Kingston is more than <em>the town centre</em>',
         paragraphs: [
-          'People searching here type the full name: &ldquo;web design Kingston upon Thames&rdquo;, &ldquo;website design Kingston upon Thames&rdquo;. A site that only ever says &ldquo;Kingston&rdquo; can miss them, and so can one that never mentions the parts of the borough it covers.',
-          'Kingston businesses are not all shopfronts near the Bentall Centre and the Market Place. Plenty run from a van or a small office and cover Surbiton, New Malden, Tolworth and Chessington, and their site needs to say so plainly.',
+          'Customers search by area as well as by town. If you cover Surbiton, New Malden, Tolworth or Chessington, your website should say so, so people there know you&rsquo;ll come to them.',
+          'Kingston businesses are not all shopfronts near the Bentall Centre and the Market Place. Plenty run from a van or a small office.',
         ],
       },
       {
@@ -523,7 +522,7 @@ export const TOWN_PAGES = {
 
   /* ------------------------------------------------------------ RICHMOND */
   richmond: {
-    proof: 'Deep Cleaning by Renata, one of my clients, serve homes in Richmond and Barnes, with a site in both English and Polish. <a href="portfolio.html">See their site</a>',
+    proof: 'St Paul&rsquo;s Cleaning Services, an Epsom cleaning business, had 10 enquiries through their new website in its first two months. Two became booked jobs. <a href="case-study-st-pauls-cleaning.html">Read the case study</a>',
     sections: [
       {
         type: 'checklist', heading: 'Regulars <em>and first-time visitors</em>',
@@ -550,11 +549,12 @@ export const TOWN_PAGES = {
           ['Ham and Petersham', 'Between Richmond and Kingston'],
           ['Barnes and East Sheen', 'The north-east of the borough'],
         ],
+        after: 'Deep Cleaning by Renata, one of my clients, serve homes in Richmond and Barnes, with a site in both English and Polish. <a href="portfolio.html">See their site</a>',
       },
       {
         type: 'seo', heading: 'Local SEO <em>in Richmond upon Thames</em>',
         paragraphs: [
-          'People search for SEO help here by name: &ldquo;SEO Richmond&rdquo;, &ldquo;SEO services Richmond&rdquo;, &ldquo;SEO Richmond upon Thames&rdquo;. If your own customers search the same way for what you sell, that is what monthly SEO is for.',
+          'Regulars know your name. New customers search for what you do and where you are, such as &lsquo;hairdresser Twickenham&rsquo; or &lsquo;plumber Kew&rsquo;. Monthly SEO helps you show up for more of those searches.',
           'Every month I review how your site is doing in search, write a new page or improve one that is close to bringing in work, check for problems such as slow pages and broken links, add one local listing or link request, and keep your Google Business Profile up to date with posts and reviews. You get a short report on what changed.',
           'There is no ranking guarantee, from me or anyone honest. The guarantee is the work: if I miss a month, you do not pay for it. <a href="seo-services.html">More on my local SEO</a>, or see <a href="web-design-kingston.html">web design in Kingston upon Thames</a> next door.',
         ],
@@ -579,7 +579,7 @@ export const TOWN_PAGES = {
 
   /* ------------------------------------------------------------ SURBITON */
   surbiton: {
-    proof: 'Websites from £349 with the New Year launch offer, with the words written for you and the setup Google needs included. <a href="pricing.html">See the packages</a>',
+    proof: 'St Paul&rsquo;s Cleaning Services, an Epsom cleaning business, had 10 enquiries through their new website in its first two months. Two became booked jobs. <a href="case-study-st-pauls-cleaning.html">Read the case study</a>',
     sections: [
       {
         type: 'prose', heading: 'Where Surbiton <em>and Kingston overlap</em>',

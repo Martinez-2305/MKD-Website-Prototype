@@ -268,7 +268,7 @@ export const TOWNS = [
 
     crumb: 'Epsom businesses',
     h1: 'Web design for Epsom businesses',
-    benefit: 'Local case studies and published prices, for businesses in Epsom and Ewell.',
+    benefit: 'See what a website costs, and what one did for an Epsom business.',
     heroCopy:
       'I build websites that help Epsom and Ewell businesses get more enquiries. I write the words, set up your Google listing and give you a fixed price before we start. I&rsquo;m based here, so meeting in person is easy.',
     role: 'Based in Epsom, working with local businesses',

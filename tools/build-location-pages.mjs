@@ -338,15 +338,21 @@ document.querySelectorAll('.faq-btn').forEach(btn => {
 <script src="js/consent.js" defer></script>
 <script src="js/enquiry-form.js" defer></script>`;
 
-/* Under the hero button on town and SEO pages: a free audit (preselects the
-   form option) and the phone number. Taps on tel: links are reported to GA4 by
-   js/consent.js, only once cookies are accepted. */
-const heroAlt = `      <p class="hero-alt"><a href="#enquire" data-preselect="Free website audit">Already have a website? Get a free audit.</a><span class="hero-alt-sep" aria-hidden="true">&middot;</span><a href="tel:+447456848388">Or call 07456 848388</a></p>`;
+/* Hero buttons on town and SEO pages: Get a free quote (phones and tablets
+   only; on desktop the form sits beside it), an outlined Get a free website
+   audit (preselects that option in the form), then the phone number. Taps on
+   tel: links are reported to GA4 by js/consent.js, only once cookies are
+   accepted. */
+const heroCtas = `      <div class="hero-ctas">
+        <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
+        <a href="#enquire" class="btn-outline" data-preselect="Free website audit">Get a free website audit</a>
+      </div>
+      <p class="hero-alt"><a href="tel:+447456848388">Or call 07456 848388</a></p>`;
 
 /* The short enquiry form: identical everywhere; form_source says where it was sent from. */
 const enquiryCard = (formId, subject, source) => `    <div class="hf-card" id="enquire">
-      <h2 id="hf-title">Tell me about your project</h2>
-      <p class="hf-desc" id="hf-desc">Need a new website or help getting found on Google? Send me a few details and I&rsquo;ll reply personally with the next steps.</p>
+      <h2 id="hf-title">Get your free quote</h2>
+      <p class="hf-desc" id="hf-desc">Tell me what you need and I&rsquo;ll reply personally within one working day.</p>
       <form id="heroForm" class="js-enquiry" data-form-id="${formId}" action="https://formspree.io/f/meepbpqw" method="POST" aria-labelledby="hf-title" aria-describedby="hf-desc">
         <input type="hidden" name="_subject" value="${subject}">
         <input type="hidden" name="form_source" value="${source}">
@@ -382,15 +388,19 @@ const enquiryCard = (formId, subject, source) => `    <div class="hf-card" id="e
           </select>
           <p class="hf-error" id="hf-service-error" hidden></p>
         </div>
+        <div class="hf-field hf-website" hidden>
+          <label for="hf-website">Website address <span class="hf-opt">(optional)</span></label>
+          <input type="text" name="website" id="hf-website" autocomplete="url" inputmode="url" spellcheck="false" autocapitalize="off" maxlength="200" disabled>
+        </div>
         <div class="hf-field">
           <label for="hf-message">Tell me a little about your project <span class="hf-opt">(optional)</span></label>
           <textarea name="message" id="hf-message" rows="2" maxlength="2000"></textarea>
         </div>
-        <button type="submit" class="hf-submit">Send my enquiry</button>
-        <p class="hf-reassure">No obligation. Your message comes directly to Martin.</p>
+        <button type="submit" class="hf-submit">Get my free quote</button>
+        <p class="hf-reassure"><strong>What happens next:</strong> I reply within one working day. If it sounds like a fit, we have a free 20-minute call, then you get a fixed price in writing. No obligation.</p>
         <p class="hf-privacy">How I use your details: <a href="privacy-policy.html">Privacy Policy</a></p>
       </form>
-      <p class="hf-success" id="hf-success" tabindex="-1" hidden>Thanks, your enquiry has been sent. I&rsquo;ll reply personally to the email address you provided.</p>
+      <p class="hf-success" id="hf-success" tabindex="-1" hidden>Thanks, your enquiry has been sent. I&rsquo;ll reply within one working day. Want to talk sooner? Call <a href="tel:+447456848388">07456 848388</a>.</p>
     </div>`;
 
 /* ---------- Town pages: every town has its own sections, order and copy
@@ -652,8 +662,7 @@ ${navBlock(t.focus === 'seo' ? 'seo' : '')}
       <p class="lp-benefit">${t.benefit}</p>
       <p class="hero-offer"><a href="${X.sections.some(s => s.id === 'prices' || s.type === 'price') ? '#prices' : 'pricing.html'}"><strong>New Year offer:</strong> websites from £349 until ${OFFER_END}, with your domain and hosting included for 12 months.</a></p>
       <p class="hero-lede">${t.heroCopy}</p>
-      <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
-${heroAlt}
+${heroCtas}
       <div class="hero-trust">
         <div class="hero-by">
           <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital" class="hero-by-photo">
@@ -839,6 +848,11 @@ const SEO_FAQS = [
     a: SEO_TIME_ANSWER,
   },
   {
+    /* Moved here from the homepage FAQ (December 2026). */
+    q: 'What&rsquo;s in the monthly report?',
+    a: 'It comes with the monthly SEO service, Get found on Google. One page, in plain English: how many people found your site on Google and clicked through, the enquiries that came in, what I did that month and what changes next.',
+  },
+  {
     q: 'Can you do SEO on a website you did not build?',
     a: 'Yes, after a free audit. I look at the site and tell you plainly whether it can be worked with. If it can, it is £199 a month, as long as I can make changes to the site, with up to 1 hour of changes a month included. The first term is 3 months, then 30 days&rsquo; notice. If the site is holding you back, I will recommend a rebuild instead.',
   },
@@ -960,8 +974,7 @@ ${navBlock('seo')}
       <h1>Local SEO services for small businesses</h1>
       <p class="lp-benefit">More of the people searching for what you do, finding your business rather than someone else&rsquo;s.</p>
       <p class="hero-lede">I research what your customers type into Google, then build and improve the pages that answer those searches, month after month. You see exactly what was done and what it changed. I&rsquo;m based in Epsom, and I can work with businesses anywhere in the UK by phone and video.</p>
-      <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
-${heroAlt}
+${heroCtas}
       <div class="hero-trust">
         <div class="hero-by">
           <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital" class="hero-by-photo">
@@ -1276,8 +1289,7 @@ ${navBlock('seo')}
       <h1>${a.h1}</h1>
       <p class="lp-benefit">${a.benefit}</p>
       <p class="hero-lede">${a.heroCopy}</p>
-      <a href="#enquire" class="btn-hero-primary hero-jump">Get a free quote</a>
-${heroAlt}
+${heroCtas}
       <div class="hero-trust">
         <div class="hero-by">
           <img decoding="async" width="240" height="240" src="img/martin-face-240.webp" alt="Martin Kaminski, founder of MartKam Digital" class="hero-by-photo">

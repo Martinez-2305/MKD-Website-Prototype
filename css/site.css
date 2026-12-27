@@ -62,7 +62,7 @@ main:focus { outline: none; }
 }
 .offer-bar-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
 .offer-bar-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-/* Room for the "Most businesses want this one" flag above the cards */
+/* Room for the "Best for getting found locally" flag above the cards */
 .offer-bar + .hp-prices-grid, .offer-bar + .lp-plans { margin-top: 44px; }
 .hp-prices-head + .offer-bar { margin-top: 0; }
 
@@ -227,3 +227,9 @@ h1 em, h2 em, h3 em, .section-title em, .faq-title em { font-style:normal; }
   body > nav { padding-left:12px !important; padding-right:12px !important; }
   body > nav .nav-cta { font-size:0.78rem; padding:9px 12px; }
 }
+
+/* Enquiry forms: the Website address row is shown only for some options
+   (js/enquiry-form.js). Pages give .hf-field display:flex, which would
+   otherwise override the hidden attribute. */
+.hf-field[hidden] { display:none !important; }
+.hf-reassure strong { font-weight:600; }

@@ -20,6 +20,9 @@
  */
 (function () {
   const FALLBACK = 'Sorry, your enquiry could not be sent. Please try again, or email me at <a href="mailto:contact@martkamdigital.com">contact@martkamdigital.com</a>.';
+  const AUDIT = 'Free website audit';
+  const AUDIT_WORDING = { title: 'Get your free website audit', button: 'Get my free audit' };
+  const WEBSITE_FOR = [AUDIT, 'Website redesign', 'SEO / Google visibility'];
 
   function track(event, formId, params) {
     const data = Object.assign({ form_id: formId, page_path: location.pathname }, params || {});
@@ -54,7 +57,7 @@
     const success  = card.querySelector('.hf-success');
     const desc     = card.querySelector('.hf-desc');
     const submit   = form.querySelector('.hf-submit');
-    const label    = submit.textContent;
+    const title    = document.getElementById(form.getAttribute('aria-labelledby'));
     const formId   = form.dataset.formId || 'enquiry';
     const fields   = {
       name:    form.elements.namedItem('name'),
@@ -62,6 +65,34 @@
       service: form.elements.namedItem('service')
     };
     const errorFor = el => document.getElementById(el.getAttribute('aria-describedby'));
+
+    // The heading and button follow the chosen option: the quote wording from
+    // the page, or the audit wording when "Free website audit" is chosen (by a
+    // link, a button or the dropdown). label is what the button returns to
+    // after "Sending…" and after an error, so it always matches the choice.
+    const QUOTE = { title: title ? title.textContent : '', button: submit.textContent };
+    let label = QUOTE.button;
+
+    // "Website address" only shows for the options where I need to see the
+    // current site. Hidden means cleared and disabled, so it is not sent.
+    const websiteRow   = form.querySelector('.hf-website');
+    const websiteInput = form.elements.namedItem('website');
+
+    function syncChoice() {
+      const choice = fields.service.value;
+      const wording = choice === AUDIT ? AUDIT_WORDING : QUOTE;
+      if (title) title.textContent = wording.title;
+      label = wording.button;
+      if (!submit.disabled) submit.textContent = label;
+      if (websiteRow && websiteInput) {
+        const show = WEBSITE_FOR.indexOf(choice) !== -1;
+        websiteRow.hidden = !show;
+        websiteInput.disabled = !show;
+        if (!show) websiteInput.value = '';
+      }
+    }
+    fields.service.addEventListener('change', syncChoice);
+    syncChoice(); // also covers a choice the browser restores on Back
 
     let started = false;
     function markStarted() {
@@ -174,9 +205,10 @@
 
   document.querySelectorAll('form.js-enquiry').forEach(setup);
 
-  // Links such as "Already have a website? Get a free audit." carry
-  // data-preselect="Free website audit": choose that option in the form they
-  // jump to, then put the cursor in the name field once the scroll has landed.
+  // Buttons and links such as "Get a free website audit" carry
+  // data-preselect="<option text>": choose that option in the form they jump
+  // to (which also updates the heading, button and website field), then put
+  // the cursor in the name field once the scroll has landed.
   document.addEventListener('click', e => {
     const link = e.target.closest && e.target.closest('a[data-preselect]');
     if (!link) return;
