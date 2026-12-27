@@ -652,6 +652,8 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
 
 @media (max-width:640px) {
   .strip-grid { grid-template-columns:minmax(0,1fr); gap:12px; padding-top:28px; padding-bottom:28px; }
+  /* One review per row on every phone: two columns squeeze the names under the Google logo */
+  .reviews-grid { grid-template-columns:minmax(0,1fr); }
   .strip-ba { position:relative; padding:18px; gap:10px; }
   .strip-ba strong { position:relative; padding-right:28px; }
   .strip-ba strong::after { content:'\2192' / ''; position:absolute; right:0; top:0; color:var(--red-on-dark); }
