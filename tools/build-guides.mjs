@@ -1,16 +1,9 @@
-// Builds the advice guides. Run: node tools/build-guides.mjs
-// The menu, footer and scripts are taken from web-design-epsom.html so guides
-// always match the rest of the site. Prices come from offer-terms.mjs.
-import { readFileSync, writeFileSync } from 'node:fs';
+// Builds the advice guides and the Guides page that lists them. Add a guide to
+// GUIDES (newest first) and it is listed automatically. Run: node tools/build-guides.mjs
+// Prices come from offer-terms.mjs.
+import { writeFileSync } from 'node:fs';
 import { PRICES, OFFER_END } from './offer-terms.mjs';
-
-const SITE = 'https://www.martkamdigital.com';
-const shell = readFileSync('web-design-epsom.html', 'utf8');
-const between = (a, b) => shell.slice(shell.indexOf(a), shell.indexOf(b));
-const toContact = s => s.replaceAll('href="#enquire"', 'href="/#contact"');
-const fonts = shell.slice(shell.indexOf('<link rel="preload" href="fonts/'), shell.indexOf('</head>'));
-const nav = toContact(between('<a class="skip-link"', '<main id="main">'));
-const tail = toContact(shell.slice(shell.indexOf('<footer>')));
+import { SITE, head, nav, tail, plain, portrait, crumbs } from './page-shell.mjs';
 
 const P = k => ({ now: PRICES[k].now, after: PRICES[k].after });
 const [starter, growth, bookings] = ['starter', 'growth', 'bookings'].map(P);
@@ -21,6 +14,7 @@ export const GUIDES = [{
   description: 'What a small business website costs in the UK: typical DIY, freelancer and agency prices, yearly running costs and what to ask before you pay.',
   h1: 'How much does a small business website cost <em>in the UK?</em>',
   crumb: 'Website cost guide',
+  summary: 'Typical prices from doing it yourself to hiring an agency, the yearly costs people often miss, and seven questions to ask before you pay anyone.',
   published: '2026-12-28',
   modified: '2026-12-28',
   checked: 'December 2026',
@@ -131,60 +125,30 @@ export const GUIDES = [{
   cta: { h: 'Want a fixed price<br><em>for yours?</em>', p: 'Tell me what you need and I will reply within one working day.' },
 }];
 
-const plain = s => s.replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '’').replace(/&amp;/g, '&');
 const longDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const minutes = g => Math.max(1, Math.round(plain(g.answer + g.body).split(/\s+/).length / 220));
 
 function page(g) {
   const url = `${SITE}/${g.file}`;
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: g.crumb, item: url }] },
+    { ...crumbs([['Home', ''], ['Guides', 'guides.html'], [g.crumb, g.file]]), '@id': `${url}#breadcrumb` },
     { '@type': 'Article', '@id': `${url}#article`, headline: plain(g.h1), description: g.description, url,
       mainEntityOfPage: url, inLanguage: 'en-GB', datePublished: g.published, dateModified: g.modified,
       image: `${SITE}/img/og-image-2026.jpg`,
       author: { '@type': 'Person', name: 'Martin Kaminski', url: `${SITE}/about.html` },
       publisher: { '@id': `${SITE}/#business` }, isPartOf: { '@id': `${SITE}/#website` } }] };
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  return `${head({ file: g.file, title: g.title, description: g.description, ogTitle: plain(g.h1), ogType: 'article', ld })}<body class="lp lp-photo lp-guide">
 
-<title>${g.title}</title>
-<meta name="description" content="${g.description}">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="${url}">
-<script type="application/ld+json">
-${JSON.stringify(ld, null, 2)}
-</script>
-
-<meta property="og:type" content="article">
-<meta property="og:url" content="${url}">
-<meta property="og:title" content="${plain(g.h1)}">
-<meta property="og:description" content="${g.description}">
-<meta property="og:image" content="${SITE}/img/og-image-2026.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A laptop and phone showing a website built by MartKam Digital">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}/img/og-image-2026.jpg">
-
-${fonts}</head>
-<body class="lp lp-photo lp-guide">
-
-${nav}<main id="main">
+${nav('guides.html')}<main id="main">
 
 <section class="hero">
   <div class="wrap gd-hero">
-    <p class="lp-crumbs"><a href="/">Home</a><span aria-hidden="true">&rsaquo;</span>${g.crumb}</p>
+    <p class="lp-crumbs"><a href="/">Home</a><span aria-hidden="true">&rsaquo;</span><a href="guides.html">Guides</a><span aria-hidden="true">&rsaquo;</span>${g.crumb}</p>
     <div class="hero-intro"><h1>${g.h1}</h1></div>
     <p class="gd-answer">${g.answer}</p>
     <div class="hero-by">
-      <img class="hero-by-photo" src="${shell.match(/class="hero-by-photo"[^>]*src="([^"]+)"/)?.[1] ?? shell.match(/src="([^"]+)"[^>]*class="hero-by-photo"/)[1]}" width="104" height="104" alt="Martin Kaminski">
+      ${portrait}
       <div class="hero-by-text"><span class="hero-by-name">By Martin Kaminski, web designer in Epsom</span><span class="hero-by-role">Updated ${longDate(g.modified)}. Prices checked ${g.checked}.</span></div>
     </div>
   </div>
@@ -199,10 +163,71 @@ ${g.body}
 
 </main>
 
-${tail}`;
+${tail()}`;
+}
+
+/* Topics being written next, in order. Remove one when its guide goes live. */
+const NEXT = ['How to show up on Google Maps when you work from home', 'Do I need a website if I have Facebook or Checkatrade?', 'How to ask customers for Google reviews'];
+
+const RESULTS = [
+  ['case-study-st-pauls-cleaning.html', 'St Paul&rsquo;s Cleaning Services', 'An Epsom cleaning business that had 10 enquiries through its new website in two months.'],
+  ['case-study-modernus.html', 'Modernus Decoration Projects', 'A decorating company that went from word of mouth to appearing on Google over 5,000 times in three months.'],
+  ['case-study-cs-cleaning.html', 'C&amp;S Cleaning Services', 'A communal cleaning company that went from no online presence to over 5,000 appearances in Google search.'],
+];
+
+function indexPage() {
+  const file = 'guides.html', url = `${SITE}/${file}`;
+  const title = 'Website &amp; SEO Guides for Small Businesses | MartKam';
+  const description = 'Plain English guides to websites, Google and getting found, written for small businesses in the UK by Martin Kaminski, a web designer in Epsom.';
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { ...crumbs([['Home', ''], ['Guides', file]]), '@id': `${url}#breadcrumb` },
+    { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: 'Website and SEO guides', description, inLanguage: 'en-GB',
+      isPartOf: { '@id': `${SITE}/#website` }, publisher: { '@id': `${SITE}/#business` },
+      mainEntity: { '@type': 'ItemList', itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: plain(g.h1), url: `${SITE}/${g.file}` })) } }] };
+  return `${head({ file, title, description, ogTitle: 'Website and SEO guides for small businesses', ld })}<body class="lp lp-photo lp-guide">
+
+${nav(file)}<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="lp-crumbs"><a href="/">Home</a><span aria-hidden="true">&rsaquo;</span>Guides</p>
+    <div class="hero-intro"><h1>Straight answers about websites <em>and getting found</em></h1></div>
+    <p class="hero-lede gi-lede">I write these for people who run a small business and don&rsquo;t have time to become an expert in websites. I link to my sources, so you can check them yourself.</p>
+  </div>
+</section>
+
+<section class="section gi-list">
+  <div class="wrap">
+    <h2 class="visually-hidden">All guides</h2>
+${GUIDES.map(g => `    <article class="gi-card">
+      <div><h3><a href="${g.file}">${plain(g.h1)}</a></h3><p>${g.summary}</p></div>
+      <p class="gi-meta">${minutes(g)} minute read<br>Updated ${longDate(g.modified)}</p>
+    </article>`).join('\n')}
+    <div class="gi-next">
+      <h2>What I&rsquo;m writing next</h2>
+      <ul>${NEXT.map(t => `<li>${t}</li>`).join('')}</ul>
+      <p>Is there something you would like explained? <a href="/#contact">Send me your question</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section lp-inc">
+  <div class="wrap">
+    <h2 class="section-title">See it in practice, <em>with real numbers</em></h2>
+    <div class="lp-cols3">
+${RESULTS.map(([h, n, t]) => `      <div class="lp-box"><h3>${n}</h3><p>${t} <a href="${h}">Read the case study</a></p></div>`).join('\n')}
+    </div>
+  </div>
+</section>
+
+</main>
+
+${tail()}`;
 }
 
 for (const g of GUIDES) {
   writeFileSync(g.file, page(g));
   console.log('built', g.file);
 }
+writeFileSync('guides.html', indexPage());
+console.log('built guides.html');

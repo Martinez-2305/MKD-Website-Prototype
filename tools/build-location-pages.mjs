@@ -216,6 +216,7 @@ const navBlock = (active = '') => `<a class="skip-link" href="#main">Skip to con
     <a href="services.html" class="tl-item${active === 'services' ? ' active' : ''}"${active === 'services' ? ' aria-current="page"' : ''}>Services</a>
 ${SEO_DROP(active === 'seo')}
     <a href="pricing.html" class="tl-item">Pricing</a>
+    <a href="guides.html" class="tl-item">Guides</a>
     <a href="/#contact" class="tl-item">Contact</a>
   </div>
   <a href="#enquire" class="nav-cta">Get a free quote</a>
@@ -234,6 +235,7 @@ ${SEO_DROP(active === 'seo')}
     <a href="services.html" class="mob-item">Services</a>
 ${SEO_MOB}
     <a href="pricing.html" class="mob-item">Pricing</a>
+    <a href="guides.html" class="mob-item">Guides</a>
     <a href="/#contact" class="mob-item">Contact</a>
     <a href="#enquire" class="mob-cta">Get a free quote</a>
   </div>
@@ -266,10 +268,12 @@ const footerBlock = () => `<footer>
         <li><a href="services.html">All services</a></li>
         <li><a href="pricing.html">Packages &amp; prices</a></li>
         <li><a href="web-design-for-trades.html">Trades &amp; construction</a></li>
+        <li><a href="websites-for-roofers.html">Websites for roofers</a></li>
         <li><a href="web-design-for-cleaning-companies.html">Cleaning companies</a></li>
         <li><a href="web-design-for-ecommerce.html">Bookings &amp; ordering</a></li>
         <li><a href="seo-services.html">Local SEO services</a></li>
         <li><a href="portfolio.html">Client portfolio</a></li>
+        <li><a href="guides.html">Guides</a></li>
         <li><a href="case-study-cs-cleaning.html">C&amp;S Cleaning case study</a></li>
         <li><a href="case-study-modernus.html">Modernus case study</a></li>
         <li><a href="case-study-st-pauls-cleaning.html">St Paul&rsquo;s case study</a></li>
@@ -645,8 +649,8 @@ ${t.photoHero ? `<link rel="preload" as="image" type="image/avif" href="img/hero
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/location.css?v=20261228b">
+<link rel="stylesheet" href="css/site.css?v=20261228b">
 </head>
 <body class="lp${t.photoHero ? ' lp-photo' : ''}">
 
@@ -777,8 +781,8 @@ ${JSON.stringify(graph, null, 2)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/location.css?v=20261228b">
+<link rel="stylesheet" href="css/site.css?v=20261228b">
 </head>
 <body class="lp">
 
@@ -958,8 +962,8 @@ ${JSON.stringify(graph, null, 2)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/location.css?v=20261228b">
+<link rel="stylesheet" href="css/site.css?v=20261228b">
 </head>
 <body class="lp">
 
@@ -1288,8 +1292,8 @@ ${JSON.stringify(graph, null, 2)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/location.css?v=20261228b">
+<link rel="stylesheet" href="css/site.css?v=20261228b">
 </head>
 <body class="lp">
 

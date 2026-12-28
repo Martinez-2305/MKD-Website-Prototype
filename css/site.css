@@ -249,3 +249,9 @@ h1 em, h2 em, h3 em, .section-title em, .faq-title em { font-style:normal; }
    otherwise override the hidden attribute. */
 .hf-field[hidden] { display:none !important; }
 .hf-reassure strong { font-weight:600; }
+
+/* Nine menu links: tighten them on smaller laptops so they clear the logo and button */
+@media (min-width: 981px) and (max-width: 1200px) {
+  .tubelight-nav .tl-item { padding-left: 9px !important; padding-right: 9px !important; font-size: 0.8rem !important; }
+  nav .nav-cta { padding-left: 15px !important; padding-right: 15px !important; }
+}
