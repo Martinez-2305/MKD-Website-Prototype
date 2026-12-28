@@ -866,7 +866,7 @@ const SEO_FAQS = [
   },
   {
     q: 'How long is the contract?',
-    a: 'If I built your website, there is no minimum term. You can cancel at any time by telling me at least 2 weeks before your next payment. For a website I did not build, the first term is 3 months, then it rolls monthly with 30 days&rsquo; notice.',
+    a: 'If I built your website, there is no minimum term. You can cancel at any time by telling me at least 2 weeks before your next payment. If you tell me later than that, the next payment still goes out, you still get that full month of SEO, and no more payments are taken after it. For a website I did not build, the first term is 3 months, then it rolls monthly with 30 days&rsquo; notice.',
   },
   {
     q: 'Are changes to my site included?',
@@ -893,7 +893,7 @@ function seoPage() {
         '@id': `${url}#service`,
         name: 'Local SEO services for small businesses',
         serviceType: 'Search engine optimisation',
-        description: 'Monthly SEO for small businesses: research into what customers search for, new and improved pages, checks for problems, Google Business Profile posts, local listings and plain-English reports.',
+        description: 'Monthly SEO for small businesses: research into what customers search for, new and improved pages, checks for problems, Google Business Profile posts, local listings and plain-English reports. Covers SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO).',
         url,
         provider: { '@id': `${BASE}/#business` },
         areaServed: [{ '@type': 'Place', name: 'Surrey' }, { '@type': 'Place', name: 'South West London' }, { '@type': 'Country', name: 'United Kingdom' }],
@@ -1038,6 +1038,20 @@ ${monthly.map(([h, p]) => `      <div class="lp-box"><h3>${h}</h3><p>${p}</p></d
   </div>
 </section>
 
+<!-- GOOGLE AND AI -->
+<section class="section" id="ai-search">
+  <div class="wrap">
+    <h2 class="section-title">SEO, AEO and GEO: <em>Google and AI tools</em></h2>
+    <p class="section-intro">Some of your customers now ask ChatGPT, Gemini or Google&rsquo;s AI results who to use. I work on all three as one job, as part of the same monthly service.</p>
+    <div class="lp-cols3">
+      <div class="lp-box"><h3>SEO: found on Google</h3><p>Search engine optimisation. A clear page for each service and town, a site without technical problems, and a complete Google listing.</p></div>
+      <div class="lp-box"><h3>AEO: used as the answer</h3><p>Answer engine optimisation. The questions your customers ask, answered clearly on your pages, so search engines and AI assistants can use them.</p></div>
+      <div class="lp-box"><h3>GEO: mentioned by AI tools</h3><p>Generative engine optimisation. Clear facts about your business, real reviews and matching details across the web, so AI tools can understand and mention you.</p></div>
+    </div>
+    <div class="lp-prose" style="margin-top:32px;"><p>The three overlap, and <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">Google describes work on its AI results as still being SEO</a>. As with rankings, nobody outside these companies controls what their tools say. Building or buying a website? My <a href="small-business-website-cost.html">website cost guide</a> explains why design and search work belong together.</p></div>
+  </div>
+</section>
+
 <!-- RESULTS -->
 <section class="work" id="results">
   <div class="wrap">
@@ -1092,6 +1106,7 @@ ${projectCard('cs')}
           <li>Everything in &ldquo;each month&rdquo; above</li>
           <li>No minimum term</li>
           <li>Cancel at any time, with 2 weeks&rsquo; notice before your next payment</li>
+          <li>Cancel later than that and the next month is your last: you pay for it and get the full month</li>
         </ul>
       </div>
       <div class="lp-plan">
