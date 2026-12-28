@@ -866,7 +866,7 @@ const SEO_FAQS = [
   },
   {
     q: 'How long is the contract?',
-    a: 'If I built your website, there is no minimum term. You can cancel at any time by telling me at least 2 weeks before your next payment. If you tell me later than that, the next payment still goes out, you still get that full month of SEO, and no more payments are taken after it. For a website I did not build, the first term is 3 months, then it rolls monthly with 30 days&rsquo; notice.',
+    a: 'If I built your website, there is no minimum term. You can cancel at any time by telling me at least 2 weeks before your next payment. If you tell me later than that, the next payment still goes out, you still get that full month of SEO, and no more payments are taken after it. For a website I did not build, the first term is 3 months, then it rolls monthly with 30 days&rsquo; notice. To finish at the end of month 3, tell me by the start of month 3; later than that, you pay for one extra month and get the full month of SEO. Either way, please give notice by email.',
   },
   {
     q: 'Are changes to my site included?',
