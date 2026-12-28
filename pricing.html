@@ -296,6 +296,7 @@
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:300 700;font-display:swap;src:url('fonts/jakarta-latin.woff2') format('woff2');}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:300 600;font-display:swap;src:url('fonts/inter-latin.woff2') format('woff2');}
 #seo, #care-plan, #included, #photos, #monthly, #guarantee { scroll-margin-top:90px; }
+.pay-switch { margin-top:30px; }
 </style>
 
 <style>
@@ -703,7 +704,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
 .pr-basic a { color:var(--red-text); font-weight:600; }
 @media (max-width:900px){ .pr-basics { grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261228">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -774,14 +775,16 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
 
   <div class="pr-sec pr-sec--cards">
     <h2 class="visually-hidden">The three packages</h2>
-    <div class="pay-toggle" role="group" aria-label="Show prices as" hidden>
-      <button type="button" data-pay-btn="full" aria-pressed="true">Pay in full</button>
-      <button type="button" data-pay-btn="monthly" aria-pressed="false" id="monthly">Pay monthly<span>0% interest</span></button>
+    <div class="pay-switch" id="monthly">
+      <span class="pay-switch-label" data-pay-set="full">Pay in full</span>
+      <button type="button" class="pay-switch-btn" role="switch" aria-checked="false" aria-labelledby="payMonthlyLabel"><span class="pay-switch-knob"></span></button>
+      <span class="pay-switch-label" data-pay-set="monthly"><span id="payMonthlyLabel">Pay monthly</span><small>0% interest</small></span>
     </div>
     <div class="pr-grid pr-grid--three">
 
       <div class="pr-card">
         <div class="pr-card-name">Starter Site</div>
+        <div class="pay-swap">
         <div data-pay="full">
           <div class="pr-price">&pound;349<span class="price-save">with the New Year offer</span></div>
           <div class="pr-cost">&pound;499 from 1 March 2027. &pound;174.50 deposit, balance on launch.</div>
@@ -789,6 +792,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
         <div data-pay="monthly" hidden>
           <div class="pr-price">&pound;58.16<span> a month</span><span class="price-save">with the New Year offer</span></div>
           <div class="pr-cost">6 payments, no interest and no fees: <strong>&pound;348.96 in total</strong>. The price is &pound;499 from 1 March 2027. The first payment books your slot.</div>
+        </div>
         </div>
         <p class="pr-card-label">Look professional online</p>
         <div class="pr-card-sub">A simple website that shows your work, what you do and how to reach you. Ideal if most of your work comes from word of mouth and people want to look you up first.</div>
@@ -810,6 +814,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
       <div class="pr-card feature">
         <div class="pr-card-badge">Best for getting found locally</div>
         <div class="pr-card-name">Growth Site</div>
+        <div class="pay-swap">
         <div data-pay="full">
           <div class="pr-price">&pound;599<span class="price-save">with the New Year offer</span></div>
           <div class="pr-cost">&pound;999 from 1 March 2027. &pound;299.50 deposit, balance on launch.</div>
@@ -817,6 +822,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
         <div data-pay="monthly" hidden>
           <div class="pr-price">&pound;99.83<span> a month</span><span class="price-save">with the New Year offer</span></div>
           <div class="pr-cost">6 payments, no interest and no fees: <strong>&pound;598.98 in total</strong>. The price is &pound;999 from 1 March 2027. The first payment books your slot.</div>
+        </div>
         </div>
         <p class="pr-card-label">Get found locally</p>
         <div class="pr-card-sub">Everything in Starter, plus a page for each main service and town you cover. Someone searching &ldquo;bathroom fitter Epsom&rdquo; is looking for that exact thing, and a page about it gives you a better chance of showing up than one general page.</div>
@@ -835,6 +841,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
 
       <div class="pr-card">
         <div class="pr-card-name">Bookings &amp; Ordering Site</div>
+        <div class="pay-swap">
         <div data-pay="full">
           <div class="pr-price">&pound;1,197<span class="price-save">with the New Year offer</span></div>
           <div class="pr-cost">&pound;1,995 from 1 March 2027. &pound;598.50 deposit, balance on launch.</div>
@@ -842,6 +849,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
         <div data-pay="monthly" hidden>
           <div class="pr-price">&pound;199.50<span> a month</span><span class="price-save">with the New Year offer</span></div>
           <div class="pr-cost">6 payments, no interest and no fees: <strong>&pound;1,197.00 in total</strong>. The price is &pound;1,995 from 1 March 2027. The first payment books your slot.</div>
+        </div>
         </div>
         <p class="pr-card-label">Take bookings and payments online</p>
         <div class="pr-card-sub">Customers book a slot, order or pay upfront on your website, without calling. Ideal for salons, clinics, takeaways, paid consultations and small product ranges.</div>
@@ -1203,26 +1211,7 @@ document.querySelectorAll('.mob-item, .mob-cta').forEach(item => {
   item.addEventListener('click', () => { hamBtn.classList.remove('open'); mobMenu.classList.remove('open'); });
 });
 </script>
-<script>
-/* Pay in full / pay monthly switch. Without JavaScript the full prices show. */
-(function () {
-  var toggle = document.querySelector('.pay-toggle');
-  if (!toggle) return;
-  var buttons = toggle.querySelectorAll('[data-pay-btn]');
-  function show(mode) {
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pay-btn') === mode ? 'true' : 'false'); });
-    document.querySelectorAll('[data-pay]').forEach(function (el) { el.hidden = el.getAttribute('data-pay') !== mode; });
-  }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-pay-btn')); }); });
-  toggle.hidden = false;
-  // links to #monthly land on the switch with the monthly prices showing
-  function fromHash() { if (location.hash === '#monthly') show('monthly'); }
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
-  // same-page links (the jump script scrolls without changing the address)
-  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#monthly"]')) show('monthly'); });
-})();
-</script>
+<script src="js/pay-switch.js" defer></script>
 <script src="js/menu-a11y.js" defer></script>
 <script src="js/consent.js" defer></script>
 </body>

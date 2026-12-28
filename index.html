@@ -439,6 +439,10 @@ body > nav {
 .plan-price { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; }
 .plan-price b { font-family:var(--head); font-weight:800; font-size:3rem; line-height:1; color:#fff; }
 .plan-price s { font-size:1rem; color:var(--muted); }
+.plan-price span { font-size:1.0625rem; line-height:1; font-weight:600; color:var(--muted); }
+.plan--feature .plan-price span { color:var(--ink-muted); }
+.plan-pay { display:flex; flex-direction:column; gap:16px; }
+.pay-switch { margin-bottom:32px; scroll-margin-top:90px; }
 .plan-terms { font-size:0.875rem; color:var(--muted); }
 .plan ul { padding-left:18px; display:flex; flex-direction:column; gap:10px; font-size:0.9375rem; line-height:1.55; color:#D4D4D8; }
 .plan .btn { margin-top:auto; padding:14px; font-size:1rem; }
@@ -677,7 +681,7 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
   }
 }
 </style>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261228">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -1076,13 +1080,26 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
       <h2 class="sec-title">Fixed prices. No surprises.</h2>
       <p class="sec-intro">New Year prices until 28 February 2027. Pay half to book and half at launch, or spread it over six interest-free payments. Your first year of hosting, backups and small changes is included.</p>
     </div>
+    <div class="pay-switch" id="monthly">
+      <span class="pay-switch-label" data-pay-set="full">Pay in full</span>
+      <button type="button" class="pay-switch-btn" role="switch" aria-checked="false" aria-labelledby="payMonthlyLabel"><span class="pay-switch-knob"></span></button>
+      <span class="pay-switch-label" data-pay-set="monthly"><span id="payMonthlyLabel">Pay monthly</span><small>0% interest</small></span>
+    </div>
     <div class="price-grid">
       <div class="plan">
         <h3>Starter</h3>
         <p class="plan-label">Look professional online</p>
         <p class="plan-for">A simple website that shows your work, what you do and how to reach you. Ideal if most of your work comes from word of mouth and people want to look you up first.</p>
-        <p class="plan-price"><b>&pound;349</b></p>
-        <p class="plan-terms">&pound;499 from 1 March 2027 &middot; or 6 interest-free payments of &pound;58.16</p>
+        <div class="pay-swap">
+          <div class="plan-pay" data-pay="full">
+            <p class="plan-price"><b>&pound;349</b></p>
+            <p class="plan-terms">&pound;499 from 1 March 2027 &middot; or 6 interest-free payments of &pound;58.16</p>
+          </div>
+          <div class="plan-pay" data-pay="monthly" hidden>
+            <p class="plan-price"><b>&pound;58.16</b><span>a month</span></p>
+            <p class="plan-terms">6 payments, &pound;348.96 in total, no interest or fees. &pound;499 from 1 March 2027</p>
+          </div>
+        </div>
         <ul><li>Up to 5 pages, in a simple design styled to your brand</li><li>Your Google listing set up</li><li>Help getting good photos</li><li>The words written for you</li><li>Live in 2&ndash;3 weeks</li></ul>
         <a href="#contact" class="btn btn--ghost">Enquire about Starter</a>
       </div>
@@ -1090,8 +1107,16 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
         <h3>Growth</h3>
         <p class="plan-label">Get found locally</p>
         <p class="plan-for">Everything in Starter, plus a page for each main service and town you cover. Someone searching &ldquo;bathroom fitter Epsom&rdquo; is looking for that exact thing, and a page about it gives you a better chance of showing up than one general page.</p>
-        <p class="plan-price"><b>&pound;599</b></p>
-        <p class="plan-terms">&pound;999 from 1 March 2027 &middot; or 6 interest-free payments of &pound;99.83</p>
+        <div class="pay-swap">
+          <div class="plan-pay" data-pay="full">
+            <p class="plan-price"><b>&pound;599</b></p>
+            <p class="plan-terms">&pound;999 from 1 March 2027 &middot; or 6 interest-free payments of &pound;99.83</p>
+          </div>
+          <div class="plan-pay" data-pay="monthly" hidden>
+            <p class="plan-price"><b>&pound;99.83</b><span>a month</span></p>
+            <p class="plan-terms">6 payments, &pound;598.98 in total, no interest or fees. &pound;999 from 1 March 2027</p>
+          </div>
+        </div>
         <ul><li>Up to 10 custom-designed pages</li><li>Planned around what your customers type into Google</li><li>Pages for your services and towns</li><li>Live in 3&ndash;4 weeks</li></ul>
         <a href="#contact" class="btn btn--ghost">Enquire about Growth</a>
       </div>
@@ -1099,8 +1124,16 @@ html.cv-all main > section, html.cv-all body > footer { content-visibility:visib
         <h3>Bookings &amp; Ordering</h3>
         <p class="plan-label">Take bookings and payments online</p>
         <p class="plan-for">Customers book a slot, order or pay upfront on your website, without calling. Ideal for salons, clinics, takeaways, paid consultations and small product ranges.</p>
-        <p class="plan-price"><b>&pound;1,197</b></p>
-        <p class="plan-terms">&pound;1,995 from 1 March 2027 &middot; or 6 interest-free payments of &pound;199.50</p>
+        <div class="pay-swap">
+          <div class="plan-pay" data-pay="full">
+            <p class="plan-price"><b>&pound;1,197</b></p>
+            <p class="plan-terms">&pound;1,995 from 1 March 2027 &middot; or 6 interest-free payments of &pound;199.50</p>
+          </div>
+          <div class="plan-pay" data-pay="monthly" hidden>
+            <p class="plan-price"><b>&pound;199.50</b><span>a month</span></p>
+            <p class="plan-terms">6 payments, &pound;1,197.00 in total, no interest or fees. &pound;1,995 from 1 March 2027</p>
+          </div>
+        </div>
         <ul><li>Everything in Growth</li><li>One booking or ordering system</li><li>Card payments through Stripe</li><li>Live in 4&ndash;6 weeks</li></ul>
         <a href="#contact" class="btn btn--red">Enquire about Bookings &amp; Ordering</a>
       </div>
@@ -1405,6 +1438,7 @@ document.getElementById("heroCta").addEventListener("click", () => {
 })();
 </script>
 <script src="js/enquiry-form.js" defer></script>
+<script src="js/pay-switch.js" defer></script>
 <script src="js/menu-a11y.js" defer></script>
 <script src="js/consent.js" defer></script>
 </body>

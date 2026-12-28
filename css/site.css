@@ -81,19 +81,34 @@ main:focus { outline: none; }
 .price-monthly { font-size: 0.86rem; color: var(--ink-light, #c4a8a8); margin: 0 0 12px; line-height: 1.5; }
 .price-monthly strong { color: var(--ink, #f5eaea); font-weight: 600; }
 
-/* Pay in full / pay monthly switch on the pricing page */
-.pay-toggle {
-  display: inline-flex; gap: 4px; padding: 5px; margin-top: 30px;
-  border: 1px solid rgba(245, 234, 234, 0.16); border-radius: 100px; background: rgba(255, 255, 255, 0.04);
+/* Pay in full / pay monthly switch (homepage and pricing page, js/pay-switch.js) */
+.pay-switch { display: flex; align-items: center; gap: 14px; width: fit-content; visibility: hidden; }
+.pay-switch.is-ready { visibility: visible; }
+.pay-switch-label {
+  font-size: 1.0625rem; font-weight: 600; line-height: 1.3; color: var(--ink-light, #a1a1aa);
+  cursor: pointer; user-select: none; -webkit-user-select: none; transition: color .2s ease;
 }
-.pay-toggle button {
-  font: 600 0.9rem/1 'DM Sans', sans-serif; color: var(--ink-light, #c4a8a8);
-  background: none; border: 0; border-radius: 100px; padding: 12px 20px; min-height: 44px; cursor: pointer;
-  transition: background-color .2s ease, color .2s ease;
+.pay-switch-label small { display: block; font-size: 0.8125rem; font-weight: 500; }
+.pay-switch:has([aria-checked="false"]) [data-pay-set="full"],
+.pay-switch:has([aria-checked="true"]) [data-pay-set="monthly"] { color: #fff; }
+.pay-switch-btn {
+  position: relative; flex-shrink: 0; width: 84px; height: 46px; padding: 0; cursor: pointer;
+  border: 2px solid #8b8b94; border-radius: 100px; background: #27272a; touch-action: pan-y;
+  transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.pay-toggle button span { font-weight: 500; font-size: 0.78rem; opacity: 0.85; margin-left: 4px; }
-.pay-toggle button[aria-pressed="true"] { background: #fff; color: #1a1010; }
-.pay-toggle button:focus-visible { outline: 2px solid #ff3b41; outline-offset: 2px; }
+.pay-switch-btn[aria-checked="true"] { background: #e01717; border-color: #ff6b6b; box-shadow: 0 0 26px rgba(239, 59, 59, 0.55); }
+.pay-switch-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.pay-switch-knob {
+  position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+.pay-switch-btn[aria-checked="true"] .pay-switch-knob { transform: translateX(38px); }
+/* Both prices share one space, so the cards keep their height when switched */
+.pay-swap { display: grid; }
+.pay-swap > [data-pay] { grid-area: 1 / 1; transition: opacity .25s ease; }
+.pay-swap .pr-cost { flex: 1; }
+.pay-swap > [data-pay]:has(.pr-cost) { display: flex; flex-direction: column; }
+.pay-swap > [data-pay][hidden] { visibility: hidden; opacity: 0; }
 
 /* Notes inside a pricing card: a divider, not a box inside the box */
 .pr-card .pr-note {
@@ -104,6 +119,7 @@ main:focus { outline: none; }
 /* Reduced motion: keep every state change, drop the movement */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .pay-switch *, .pay-swap > [data-pay] { transition: none !important; }
   .fade-up, .fade-up.visible { opacity: 1 !important; transform: none !important; transition: none !important; }
   .ticker-track, .process-inner { animation: none !important; }
   /* The process strip becomes a still, wrapping row of its four steps */
