@@ -21,31 +21,41 @@ export const GUIDES = [{
   description: 'What a small business website costs in the UK: typical DIY, freelancer and agency prices, yearly running costs and what to ask before you pay.',
   h1: 'How much does a small business website cost <em>in the UK?</em>',
   crumb: 'Website cost guide',
-  published: '2026-12-27',
-  modified: '2026-12-27',
+  published: '2026-12-28',
+  modified: '2026-12-28',
   checked: 'December 2026',
-  answer: `A small business website in the UK usually costs between £500 and £6,000 to have built, plus running costs each year. Building it yourself costs about £10 to £50 a month and a lot of your own time. My own websites start at ${starter.now} until ${OFFER_END}, then ${starter.after}.`,
+  answer: `Most published UK prices for a five-page small business website fall between about £300 and £2,000. Larger agencies usually charge £2,000 to £4,600. An AI tool or website builder costs about £10 to £50 a month, and you do the work yourself. My own websites start at ${starter.now} until ${OFFER_END}, then ${starter.after}.`,
   body: `
 <section class="section">
   <div class="wrap lp-prose gd-prose">
     <h2 class="section-title">Typical UK prices <em>in one table</em></h2>
-    <p>These are the going rates for a simple website of around five pages. My prices are in the last row so you can compare them.</p>
+    <p>These are published prices for a website of around five pages. The middle price is the halfway point, so half of the prices were lower and half were higher.</p>
     <div class="gd-scroll"><table class="gd-table">
-      <thead><tr><th scope="col">Who builds it</th><th scope="col">Typical price</th><th scope="col">Suits you if</th></tr></thead>
+      <thead><tr><th scope="col">Who builds it</th><th scope="col">Typical price</th><th scope="col">Middle price</th><th scope="col">Suits you if</th></tr></thead>
       <tbody>
-        <tr><th scope="row">You, with Wix or Squarespace</th><td>£10 to £50 a month</td><td>You have more time than money and enjoy doing it</td></tr>
-        <tr><th scope="row">Fixed-price package</th><td>Around £400 to £900</td><td>You need a clear, simple site at a known price</td></tr>
-        <tr><th scope="row">Freelancer, priced for you</th><td>£1,500 to £3,000</td><td>You want something designed around your business</td></tr>
-        <tr><th scope="row">Agency</th><td>£3,000 to £5,000</td><td>You need a team, or several people have to sign it off</td></tr>
-        <tr><th scope="row">Online shop</th><td>£5,000 to £20,000 or more</td><td>You sell products with stock, sizes and shipping</td></tr>
-        <tr class="is-mine"><th scope="row">MartKam Digital (me)</th><td>${starter.now} to ${bookings.now} until ${OFFER_END}, then ${starter.after} to ${bookings.after}</td><td>You run a small local business and want the words written for you</td></tr>
+        <tr><th scope="row">You, with an AI tool or website builder</th><td>£10 to £50 a month</td><td class="gd-na-cell"><span class="gd-na">Paid monthly</span></td><td>You have more time than money and enjoy doing it</td></tr>
+        <tr><th scope="row">Freelancer</th><td>£275 to £2,000</td><td data-label="Middle price: ">£513</td><td>You want one person who knows your business</td></tr>
+        <tr><th scope="row">Local agency</th><td>£449 to £1,973</td><td data-label="Middle price: ">£949</td><td>You want a small team nearby</td></tr>
+        <tr><th scope="row">Larger agency</th><td>£2,050 to £4,594</td><td data-label="Middle price: ">£2,950</td><td>Several people have to sign it off, or you need a lot of custom work</td></tr>
+        <tr class="is-mine"><th scope="row">MartKam Digital (me)</th><td>${starter.now} to ${growth.now} until ${OFFER_END}, then ${starter.after} to ${growth.after}</td><td class="gd-na-cell"><span class="gd-na">Fixed prices</span></td><td>You run a small local business and want the words written for you</td></tr>
       </tbody>
     </table></div>
-    <p class="gd-source">The first five rows come from <a href="https://whito.co.uk/research/website-design-costs-uk/" target="_blank" rel="noopener">Whito&rsquo;s UK website cost research</a>. I last checked the figures in December 2026. The package row is the middle half of the 28 published packages they looked at. <a href="https://startups.co.uk/websites/how-much-does-a-website-cost" target="_blank" rel="noopener">Startups.co.uk</a> gives a wider range of £1,500 to £10,000 for a typical small business site built by a professional.</p>
+    <p class="gd-source">Freelancer and agency prices come from <a href="https://cellsior.com/uk-web-design-pricing-study" target="_blank" rel="noopener">Cellsior&rsquo;s study of UK web design prices</a>, which looked at 309 providers in July 2026. The range is the middle half of the prices it found, before VAT. Cellsior sells websites too. The builder price comes from <a href="https://whito.co.uk/research/website-design-costs-uk/" target="_blank" rel="noopener">Whito</a>. I checked both in December 2026.</p>
+    <p>A website designed from scratch around your business usually costs more than a published package. Whito puts that at £1,500 to £3,000 with a freelancer. In the same Cellsior study, the middle price for an online shop was £599 with a freelancer, £1,999 with a local agency and £8,295 with a larger one.</p>
   </div>
 </section>
 
 <section class="section lp-inc">
+  <div class="wrap lp-prose gd-prose">
+    <h2 class="section-title">Have AI builders <em>made websites cheaper?</em></h2>
+    <p><strong>Doing it yourself is cheaper and quicker than it was. Paying someone has not clearly become cheaper.</strong> With tools such as Lovable, you describe the website you want and get a working first version. <a href="https://lovable.dev/pricing" target="_blank" rel="noopener">Lovable&rsquo;s Pro plan</a> costs $25 a month, and you need a paid plan to use your own domain.</p>
+    <p>Professional prices have not dropped in the same way. In the Cellsior study, 73% of the 181 agencies asked said no client had ever requested a discount because of AI. The study also looked back at five UK companies that charge monthly for websites. Three had raised their starting price since 2022, two had kept it the same and none had cut it.</p>
+    <p>AI can give you a good-looking page. You still have to decide what to say, check that it is true, add real photos and reviews, set up your Google listing and keep it all up to date. If you have the time for that, an AI builder is a sensible way to start. If you would rather hand it over, that work is what you are paying for.</p>
+    <p>Nobody can say for certain what prices will do in 2027. I will check these figures again during the year and update this page if they change.</p>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap lp-prose gd-prose">
     <h2 class="section-title">Why quotes for the same site <em>can be so far apart</em></h2>
     <p>If you ask three people for a price, you may well get three very different answers. These are the things that usually explain it:</p>
@@ -59,7 +69,7 @@ export const GUIDES = [{
   </div>
 </section>
 
-<section class="section">
+<section class="section lp-inc">
   <div class="wrap lp-prose gd-prose">
     <h2 class="section-title">What it costs to run <em>each year</em></h2>
     <p>The build is only part of the bill. A website also needs a domain name, somewhere to live and somebody to look after it.</p>
@@ -73,13 +83,13 @@ export const GUIDES = [{
       </tbody>
     </table></div>
     <p class="gd-source">Source: <a href="https://whito.co.uk/research/website-design-costs-uk/" target="_blank" rel="noopener">Whito</a>. Not every website needs every item.</p>
-    <p>On my packages, the domain, hosting, one email address and up to an hour of changes a month are included for the first 12 months. After that, the <a href="pricing.html">Care Plan</a> is £20 a month or £200 a year, or I transfer everything to you for free.</p>
+    <p>On my packages, the domain, hosting and up to an hour of changes a month are included for the first 12 months. After that, the <a href="pricing.html">Care Plan</a> is £20 a month or £200 a year, or I transfer everything to you for free.</p>
     <h3>A three-year example</h3>
     <p>A better way to compare quotes is to add up three years. With me, a Starter site at ${starter.now} plus two years of the Care Plan paid yearly comes to £749. At the normal price of ${starter.after} it comes to £899. A website builder at £10 to £50 a month comes to between £360 and £1,800, and you do the work yourself.</p>
   </div>
 </section>
 
-<section class="section lp-inc">
+<section class="section">
   <div class="wrap lp-prose gd-prose">
     <h2 class="section-title">Seven questions to ask <em>before you pay anyone</em></h2>
     <ol class="gd-list">
@@ -95,7 +105,7 @@ export const GUIDES = [{
   </div>
 </section>
 
-<section class="section">
+<section class="section lp-inc">
   <div class="wrap lp-prose gd-prose">
     <h2 class="section-title">Do you need to spend <em>that much?</em></h2>
     <p><strong>Not always.</strong> If you are testing an idea, or all your work comes from people who already know you, a free Google Business Profile and a simple page may be enough for now.</p>

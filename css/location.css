@@ -601,6 +601,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
 .gd-table thead th { font-size:0.8rem; font-weight:600; color:var(--red-text); }
 .gd-table tbody th { font-weight:600; color:var(--ink); }
 .gd-table .is-mine th, .gd-table .is-mine td { color:var(--ink); background:rgba(227,27,35,0.12); padding-left:12px; }
+.gd-na { opacity:0.85; }
 .gd-prose .gd-source { font-size:0.88rem; }
 .gd-list { margin:0 0 18px; padding-left:22px; display:flex; flex-direction:column; gap:12px; }
 ul.gd-list { list-style:disc; } ol.gd-list { list-style:decimal; }
@@ -611,6 +612,8 @@ ul.gd-list { list-style:disc; } ol.gd-list { list-style:decimal; }
   .gd-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   .gd-table tr { display:block; padding:12px 0; border-bottom:1px solid var(--border); }
   .gd-table th, .gd-table td { display:block; padding:2px 0; border:0; }
+  .gd-table td[data-label]::before { content:attr(data-label); }
+  .gd-table .gd-na-cell { display:none; }
   .gd-table .is-mine { background:rgba(227,27,35,0.12); padding:12px; }
   .gd-table .is-mine th, .gd-table .is-mine td { background:none; padding-left:0; }
 }

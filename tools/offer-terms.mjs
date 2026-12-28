@@ -21,7 +21,7 @@ export const until = k => `${PRICES[k].now} until ${OFFER_END}, then ${PRICES[k]
 
 export const PRICE_SENTENCE = `With the New Year launch offer, Starter is ${until('starter')}. Growth is ${until('growth')}. Bookings &amp; Ordering is ${until('bookings')}.`;
 
-export const FIRST_YEAR = 'Every package includes your domain, hosting, one email address and up to 1 hour of changes a month for the first 12 months. After that, the Care Plan is £20 a month or £200 a year.';
+export const FIRST_YEAR = 'Every package includes your domain, hosting and up to 1 hour of changes a month for the first 12 months. After that, the Care Plan is £20 a month or £200 a year.';
 
 export const SEO_NAME = 'Get found on Google (SEO)';
 
