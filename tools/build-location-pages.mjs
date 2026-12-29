@@ -188,10 +188,13 @@ const SEO_DROP = (isActive = false) => `    <div class="tl-drop">
 ${SEO_LINKS.map(([h, l]) => `        <a href="${h}">${l}</a>`).join('\n')}
       </div>
     </div>`;
-const SEO_MOB = `    <a href="seo-services.html" class="mob-item">SEO</a>
-    <div class="mob-sub">
-${SEO_LINKS.slice(1).map(([h, l]) => `      <a href="${h}" class="mob-item mob-sub-item">${l.replace('SEO in ', '')}</a>`).join('\n')}
-    </div>`;
+const SEO_MOB = `    <details class="mob-drop">
+      <summary class="mob-item">SEO<span class="tl-caret" aria-hidden="true"></span></summary>
+      <div class="mob-sub">
+  <a href="seo-services.html" class="mob-item mob-sub-item">Local SEO services</a>
+  ${SEO_LINKS.slice(1).map(([h, l]) => `      <a href="${h}" class="mob-item mob-sub-item">${l.replace('SEO in ', '')}</a>`).join('\n')}
+      </div>
+    </details>`;
 const SEO_FOOTER_COL = (tag = 'h3') => `    <div class="footer-col">
       <${tag}>SEO Services</${tag}>
       <ul>
@@ -323,7 +326,7 @@ function setMenu(open) {
   document.body.style.overflow = open ? 'hidden' : '';
 }
 hamBtn.addEventListener('click', () => setMenu(!mobMenu.classList.contains('open')));
-document.querySelectorAll('.mob-item, .mob-cta').forEach(item => item.addEventListener('click', () => setMenu(false)));
+document.querySelectorAll('a.mob-item, .mob-cta').forEach(item => item.addEventListener('click', () => setMenu(false)));
 document.querySelectorAll('.faq-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.closest('.faq-item'), body = item.querySelector('.faq-body');
@@ -649,8 +652,8 @@ ${t.photoHero ? `<link rel="preload" as="image" type="image/avif" href="img/hero
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css?v=20261228b">
-<link rel="stylesheet" href="css/site.css?v=20261228b">
+<link rel="stylesheet" href="css/location.css?v=20261229a">
+<link rel="stylesheet" href="css/site.css?v=20261229a">
 </head>
 <body class="lp${t.photoHero ? ' lp-photo' : ''}">
 
@@ -781,8 +784,8 @@ ${JSON.stringify(graph, null, 2)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css?v=20261228b">
-<link rel="stylesheet" href="css/site.css?v=20261228b">
+<link rel="stylesheet" href="css/location.css?v=20261229a">
+<link rel="stylesheet" href="css/site.css?v=20261229a">
 </head>
 <body class="lp">
 
@@ -962,8 +965,8 @@ ${JSON.stringify(graph, null, 2)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css?v=20261228b">
-<link rel="stylesheet" href="css/site.css?v=20261228b">
+<link rel="stylesheet" href="css/location.css?v=20261229a">
+<link rel="stylesheet" href="css/site.css?v=20261229a">
 </head>
 <body class="lp">
 
@@ -1292,8 +1295,8 @@ ${JSON.stringify(graph, null, 2)}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 </style>
 
-<link rel="stylesheet" href="css/location.css?v=20261228b">
-<link rel="stylesheet" href="css/site.css?v=20261228b">
+<link rel="stylesheet" href="css/location.css?v=20261229a">
+<link rel="stylesheet" href="css/site.css?v=20261229a">
 </head>
 <body class="lp">
 

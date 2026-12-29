@@ -167,11 +167,17 @@ main:focus { outline: none; }
 .tl-menu a:hover, .tl-menu a:focus-visible { color: var(--red-text, #ff3b41); background: rgba(227, 27, 35, 0.08); }
 .tl-menu a[aria-current="page"] { color: var(--red-text, #ff3b41); }
 
-/* Mobile menu: SEO areas listed under "SEO", smaller and indented. The menu
-   scrolls if a short phone cannot fit every item. */
+/* Mobile menu: "SEO" is a <details> that opens on tap, like the desktop
+   dropdown. The menu scrolls if a short phone cannot fit every item. */
 .mob-menu { overflow-y: auto; justify-content: flex-start; }
 .mob-menu-inner { margin: auto 0; padding: 72px 0 40px; }
-.mob-sub { display: flex; flex-direction: column; align-items: center; margin: -6px 0 6px; }
+.mob-drop { text-align: center; }
+.mob-drop > summary { position: relative; display: inline-block; list-style: none; cursor: pointer; user-select: none; }
+.mob-drop > summary::-webkit-details-marker { display: none; }
+/* the arrow sits outside the word, so "SEO" stays centred with the other items */
+.mob-drop .tl-caret { position: absolute; right: 12px; top: 50%; margin: -3px 0 0; border-width: 7px 6px 0; opacity: 0.8; transition: transform .2s ease; }
+.mob-drop[open] .tl-caret { transform: rotate(180deg); }
+.mob-sub { display: flex; flex-direction: column; align-items: center; margin: 0 0 6px; }
 .mob-item.mob-sub-item {
   font-size: 1.05rem; padding: 6px 32px; color: var(--ink-light, #c4a8a8);
 }

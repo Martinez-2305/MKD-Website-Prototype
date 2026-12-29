@@ -704,7 +704,7 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
 .pr-basic a { color:var(--red-text); font-weight:600; }
 @media (max-width:900px){ .pr-basics { grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="css/site.css?v=20261228b">
+<link rel="stylesheet" href="css/site.css?v=20261229a">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -743,12 +743,15 @@ p, li, .faq-answer { text-wrap:pretty; } /* no single dangling word on a paragra
     <a href="reviews.html" class="mob-item">Reviews</a>
     <a href="about.html" class="mob-item">About Me</a>
     <a href="services.html" class="mob-item">Services</a>
-    <a href="seo-services.html" class="mob-item">SEO</a>
-    <div class="mob-sub">
-      <a href="web-design-byfleet.html" class="mob-item mob-sub-item">Byfleet &amp; West Byfleet</a>
-      <a href="seo-epsom.html" class="mob-item mob-sub-item">Epsom</a>
-      <a href="seo-wimbledon.html" class="mob-item mob-sub-item">Wimbledon</a>
-    </div>
+    <details class="mob-drop">
+      <summary class="mob-item">SEO<span class="tl-caret" aria-hidden="true"></span></summary>
+      <div class="mob-sub">
+        <a href="seo-services.html" class="mob-item mob-sub-item">Local SEO services</a>
+        <a href="web-design-byfleet.html" class="mob-item mob-sub-item">Byfleet &amp; West Byfleet</a>
+        <a href="seo-epsom.html" class="mob-item mob-sub-item">Epsom</a>
+        <a href="seo-wimbledon.html" class="mob-item mob-sub-item">Wimbledon</a>
+      </div>
+    </details>
     <a href="pricing.html" class="mob-item">Pricing</a>
     <a href="guides.html" class="mob-item">Guides</a>
     <a href="/#contact" class="mob-item">Contact</a>
@@ -1211,7 +1214,7 @@ if (activeItem) requestAnimationFrame(() => movePill(activeItem));
 const hamBtn = document.getElementById('hamBtn');
 const mobMenu = document.getElementById('mobMenu');
 hamBtn.addEventListener('click', () => { hamBtn.classList.toggle('open'); mobMenu.classList.toggle('open'); });
-document.querySelectorAll('.mob-item, .mob-cta').forEach(item => {
+document.querySelectorAll('a.mob-item, .mob-cta').forEach(item => {
   item.addEventListener('click', () => { hamBtn.classList.remove('open'); mobMenu.classList.remove('open'); });
 });
 </script>
