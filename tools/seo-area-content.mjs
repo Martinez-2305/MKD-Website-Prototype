@@ -99,7 +99,8 @@ export const SEO_AREAS = [
 
     introHeading: 'Local SEO <em>for Wimbledon businesses</em>',
     intro: [
-      'Local SEO is a list of specific jobs: making sure Google understands what you do and where, building pages that answer the searches people really make, keeping your Google Business Profile complete and active, and fixing problems, such as slow pages and broken links, that stop pages being found.',
+      'Looking for an SEO agency in Wimbledon? MartKam Digital is one person, not a big agency. I&rsquo;m Martin, based in Epsom, and I do the work myself: the research, the pages, your Google Business Profile and the monthly report.',
+      'Local SEO (search engine optimisation for a particular area) is a list of specific jobs: making sure Google understands what you do and where, building pages that answer the searches people really make, keeping your Google Business Profile complete and active, and fixing problems, such as slow pages and broken links, that stop pages being found.',
       'Wimbledon Village, the town centre, South Wimbledon and Raynes Park are searched for by name, and so are the neighbouring parts of Merton. If you cover several, your site should say so plainly, on pages written for those searches.',
       '<strong>I do not promise a ranking position</strong>, and nobody honest can. What I can show you is the work and the numbers: which searches you appear for and how many people click, from Google Search Console (Google&rsquo;s free tool showing how people find your site), and how many enquiries arrive through your website.',
     ],
@@ -110,7 +111,7 @@ export const SEO_AREAS = [
       'Businesses with a website that looks fine but brings in few enquiries',
     ],
     areas:
-      'Wimbledon Village, Wimbledon town centre, South Wimbledon, Raynes Park, Merton Park, Morden, Colliers Wood, Southfields and the rest of South West London and Surrey. I am based in Epsom, so meeting in person is easy if you would like to. Most of the work runs over phone and video.',
+      'Wimbledon Village, Wimbledon town centre, Wimbledon Park, the streets around Wimbledon Common, South Wimbledon, Raynes Park, Merton Park, Morden, Colliers Wood, Southfields and the rest of South West London and Surrey. I am based in Epsom, so meeting in person is easy if you would like to. Most of the work runs over phone and video.',
 
     resultsHeading: 'Real numbers, <em>from a real client</em>',
     resultsIntro: [
@@ -130,6 +131,10 @@ export const SEO_AREAS = [
       {
         q: 'Do you have clients in Wimbledon?',
         a: 'Two of my clients work in Wimbledon, though neither is based there. Deep Cleaning by Renata clean homes in the area, and C&amp;S Cleaning Services look after communal areas in blocks of flats.',
+      },
+      {
+        q: 'Should I choose an SEO agency or one SEO specialist?',
+        a: 'Either can work. An agency makes sense if you need a team on several things at once, such as a national website and large advertising campaigns. One specialist suits a local business that wants to know exactly who is doing the work. With me, the person you speak to is the person who does it, the prices are published, and you get a plain-English report every month. Whoever you choose, ask what will be done each month, and be wary of anyone who guarantees a ranking.',
       },
       {
         q: 'Do I need a new website for SEO?',
