@@ -113,6 +113,7 @@ export const TOWN_PAGES = {
   /* ------------------------------------------------------------ SUTTON */
   sutton: {
     proof: 'C&amp;S Cleaning Services, based in Sutton, went from no Google presence to over 5,000 appearances in Google search in three months. <a href="case-study-cs-cleaning.html">Read the case study</a>',
+    proofFirst: 'St Paul&rsquo;s Cleaning Services in Epsom had 10 enquiries through their new website in its first two months. <a href="case-study-st-pauls-cleaning.html">Read the St Paul&rsquo;s case study</a>',
     sections: [
       {
         type: 'prose', heading: 'A Sutton business <em>that started from nothing online</em>',
@@ -324,6 +325,7 @@ export const TOWN_PAGES = {
   /* ------------------------------------------------------------ WIMBLEDON */
   wimbledon: {
     proof: 'Two of my clients work in Wimbledon, though neither is based there: C&amp;S Cleaning look after blocks of flats here, and Deep Cleaning by Renata clean homes from Wimbledon to Barnes. <a href="portfolio.html">See their sites</a>',
+    proofFirst: 'St Paul&rsquo;s Cleaning Services in Epsom had 10 enquiries through their new website in its first two months. <a href="case-study-st-pauls-cleaning.html">Read the St Paul&rsquo;s case study</a>',
     sections: [
       {
         type: 'areas', heading: 'Wimbledon is <em>several places at once</em>',
@@ -491,6 +493,7 @@ export const TOWN_PAGES = {
   /* ------------------------------------------------------------ KINGSTON */
   kingston: {
     proof: 'C&amp;S Cleaning look after blocks of flats in Kingston, and their new site appeared in Google search over 5,000 times in its first three months. <a href="case-study-cs-cleaning.html">Read the case study</a>',
+    proofFirst: 'St Paul&rsquo;s Cleaning Services in Epsom had 10 enquiries through their new website in its first two months. <a href="case-study-st-pauls-cleaning.html">Read the St Paul&rsquo;s case study</a>',
     sections: [
       {
         type: 'prose', heading: 'Kingston is more than <em>the town centre</em>',

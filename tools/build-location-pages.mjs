@@ -678,7 +678,7 @@ ${heroCtas}
             <span class="hero-by-role">${t.role}</span>
           </span>
         </div>
-        <p class="hero-proof">${X.proof}</p>
+${X.proofFirst ? `        <p class="hero-proof">${X.proofFirst}</p>\n` : ''}        <p class="hero-proof">${X.proof}</p>
         <div class="hero-links">
           <a href="pricing.html">See packages &amp; prices</a>
           <a href="portfolio.html">See client work</a>
