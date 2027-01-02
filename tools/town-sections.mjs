@@ -533,7 +533,7 @@ export const TOWN_PAGES = {
       {
         type: 'links', groups: [
           { heading: 'Related', items: [['case-study-cs-cleaning.html', 'C&amp;S case study', 'A client working in Kingston'], ['web-design-for-ecommerce.html', 'Bookings and ordering websites', 'For clinics, salons and studios']] },
-          { heading: 'In and around the borough', items: [['web-design-surbiton.html', 'Web design in Surbiton', 'Part of the Royal Borough'], ['web-design-richmond.html', 'Web design in Richmond', 'Upriver'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'East along the A3']] },
+          { heading: 'In and around the borough', items: [['web-design-surbiton.html', 'Web design in Surbiton', 'Part of the Royal Borough'], ['web-design-richmond.html', 'Web design in Richmond', 'Downriver'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'East along the A3']] },
         ],
       },
     ],
@@ -590,7 +590,7 @@ export const TOWN_PAGES = {
       {
         type: 'links', groups: [
           { heading: 'Related', items: [['services.html', 'Google Business Profile setup', 'Also available on its own, £149'], ['web-design-for-ecommerce.html', 'Bookings and ordering websites', 'Take bookings online']] },
-          { heading: 'Nearby', items: [['web-design-kingston.html', 'Web design in Kingston upon Thames', 'Downriver'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'Across Richmond Park'], ['web-design-surbiton.html', 'Web design in Surbiton', 'Just past Kingston']] },
+          { heading: 'Nearby', items: [['web-design-kingston.html', 'Web design in Kingston upon Thames', 'Upriver'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'Across Richmond Park'], ['web-design-surbiton.html', 'Web design in Surbiton', 'Just past Kingston']] },
         ],
       },
     ],
