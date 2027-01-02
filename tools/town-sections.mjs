@@ -366,7 +366,7 @@ export const TOWN_PAGES = {
       {
         type: 'links', groups: [
           { heading: 'Related', items: [['seo-wimbledon.html', 'SEO in Wimbledon', 'Ongoing local SEO for Wimbledon businesses'], ['web-design-for-ecommerce.html', 'Bookings and ordering websites', 'Take bookings and payments online']] },
-          { heading: 'Nearby', items: [['web-design-kingston.html', 'Web design in Kingston upon Thames', 'West along the A3'], ['web-design-richmond.html', 'Web design in Richmond', 'Richmond, Kew and Twickenham']] },
+          { heading: 'Nearby', items: [['web-design-kingston.html', 'Web design in Kingston upon Thames', 'West along the A3'], ['web-design-richmond.html', 'Web design in Richmond', 'Richmond, Kew and Twickenham'], ['web-design-surbiton.html', 'Web design in Surbiton', 'Surbiton, Tolworth and the Dittons']] },
         ],
       },
     ],
@@ -590,7 +590,7 @@ export const TOWN_PAGES = {
       {
         type: 'links', groups: [
           { heading: 'Related', items: [['services.html', 'Google Business Profile setup', 'Also available on its own, £149'], ['web-design-for-ecommerce.html', 'Bookings and ordering websites', 'Take bookings online']] },
-          { heading: 'Nearby', items: [['web-design-kingston.html', 'Web design in Kingston upon Thames', 'Downriver'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'Across Richmond Park']] },
+          { heading: 'Nearby', items: [['web-design-kingston.html', 'Web design in Kingston upon Thames', 'Downriver'], ['web-design-wimbledon.html', 'Web design in Wimbledon', 'Across Richmond Park'], ['web-design-surbiton.html', 'Web design in Surbiton', 'Just past Kingston']] },
         ],
       },
     ],
